@@ -17,16 +17,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # 作る工程と配信の工程を別のジョブに分ける（GitHub 公式の型）。
+  # 1つのジョブで続けて回すと、アップロードの0.2秒後に deploy-pages が成果物を探しに行き、
+  # GitHub 側の一覧が追いつかず「Found 0 artifact(s)」で落ちる（11/24・12/9 に発生）。
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
