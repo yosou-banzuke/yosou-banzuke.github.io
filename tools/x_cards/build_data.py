@@ -33,7 +33,7 @@ def counted(f):
     return not (f.get("cancelled") or f.get("no_score") or f["id"] in event_only) and f.get("winner_id") \
         and f.get("result_method") and f["result_method"] not in ("DRAW", "NC")
 live = {}
-career = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(SITE, "data", "career", "*.json")))]
+career = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(SITE, "data", "career", "m_*.json")))]   # index.json（一覧）は除く
 ids = ",".join(d["member_id"] for d in career)
 for p in rest(f"predictions?select=member_id,fight_id,winner_id&member_id=in.({ids})"):
     f = fights.get(p["fight_id"])
@@ -59,7 +59,10 @@ for p in preds:
         "id": p["member_id"], "who": m["name"], "pick": p["winner_id"], "method": p.get("method"),
         "rate": r.get("rate"), "n": r.get("n")})
 
-rank = sorted(rates.values(), key=lambda x: (-x["rate"], -x["n"]))
+# ランキングに出さない予想者（app.js の RANK_HIDDEN）は画像にも出さない＝サイトの順位と食い違わせない（12/9）
+app = open(os.path.join(SITE, "js", "app.js"), encoding="utf-8").read()
+hidden = set(re.findall(r'"(m_[A-Za-z0-9_]+)"', re.search(r"RANK_HIDDEN\s*=\s*\[([^\]]*)\]", app).group(1)))
+rank = sorted((r for r in rates.values() if r["id"] not in hidden), key=lambda x: (-x["rate"], -x["n"]))
 with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as fp:
     fp.write("window.XDATA=" + json.dumps({"picks": picks, "rank": rank}, ensure_ascii=False) + ";\n")
 print(f"picks: {sum(len(v) for v in picks.values())}件／{len(picks)}試合　rank: {len(rank)}人")
