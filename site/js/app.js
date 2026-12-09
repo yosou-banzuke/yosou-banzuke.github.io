@@ -321,7 +321,7 @@
             // 名前の札＝自分のページへ（Gaku 11/18「ログインした人は自分の名前…自分のプロフィールも簡単に見れる」）。切替・ログアウトは自分のページの中へ
             ? `<a class="member-chip${chipPaint(me)}" href="predictor.html?id=${encodeURIComponent(mid)}" title="自分のページ">${esc(memberName)}</a>`
             // まだ名前の無い人＝ログインと新規登録（Gaku 11/18「右上にログインと新規登録ボタン」）。新規登録は TOP の名前の欄へ
-            : `<a class="hdr-btn ghost" href="login.html">ログイン</a><a class="hdr-btn" href="index.html#join">新規登録</a>`}
+            : `<a class="hdr-btn ghost" href="index.html#login">ログイン</a><a class="hdr-btn" href="index.html#join">新規登録</a>`}
         </div>
       </div>`;
   };
@@ -589,7 +589,7 @@
         (isFriend
           ? "<b>美食会のLINEに貼ってあるリンク</b>から開き直してください（そのまま予想できます）。"
           // パスワードを決めた人は別のブラウザからでも入れる（11/18 ログイン）
-          : 'この名前を作った端末・ブラウザで開くか、パスワードを決めてあれば<a href="login.html" style="color:#fff;font-weight:800;text-decoration:underline">ログイン</a>し直してください。') +
+          : 'この名前を作った端末・ブラウザで開くか、パスワードを決めてあれば<a href="index.html#login" style="color:#fff;font-weight:800;text-decoration:underline">ログイン</a>し直してください。') +
         (extra ? '<div style="margin-top:4px;font-weight:800;color:#ffe08a">' + esc(extra) + "</div>" : "");
       document.body.prepend(d);
     };

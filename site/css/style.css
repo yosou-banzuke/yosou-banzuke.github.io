@@ -953,11 +953,27 @@ tr.top .lb-rate { color: var(--gold-hot); }
 .back-box { max-width:460px; margin:16px auto 20px; padding:14px 16px 12px;
   background:#12121a; border:1px solid #2f2f3a; border-left:4px solid #c9a84a; border-radius:12px; }
 .back-ttl { font-weight:900; font-size:14px; color:#c9a84a; margin-bottom:10px; }
-/* 「前に参加した人はこちら」は登録欄の下に小さく（Gaku 11/11「主従が逆じゃない？」）。11/18 からログイン画面へ直行 */
-.back-more { max-width:460px; margin:22px auto 0; text-align:center; }
-.back-more a { display:inline-block; padding:9px 18px; border:1px solid #3a3a44; border-radius:999px;
-  font:900 13px/1.3 "Noto Sans JP",sans-serif; color:#e8e8ee; }
-.back-more a::after { content:" ›"; color:var(--red-hot); }
+/* 「前に参加した人はこちら」＝ログイン欄。登録欄の下に置く（Gaku 11/11「主従が逆じゃない？」）。
+   12/9 Gaku「ログインページ単体は設けないで。新規登録と一緒でTOPページ内に」＝login.html の中身をここへ */
+.lg-wrap { max-width:460px; margin:28px auto 0; padding-top:22px; border-top:1px solid #2a2a33; scroll-margin-top:72px; }
+.lg-ttl { display:flex; align-items:baseline; gap:10px; font:900 16px/1.3 "Noto Sans JP",sans-serif; color:#fff; }
+.lg-ttl span { font:700 12px/1 "Oswald",sans-serif; letter-spacing:.12em; color:var(--red-hot); }
+.lg-sub { margin:8px 0 0; font-size:13.5px; line-height:1.75; color:#d6d6de; }
+.lg-box { margin:14px 0 0; padding:16px; background:#131318; border:1px solid #2a2a33; border-radius:12px; }
+.lg-box label { display:block; font:900 13px/1 "Noto Sans JP",sans-serif; letter-spacing:.04em; color:#e4e4ea; }
+.lg-box label + input { margin-top:8px; }
+.lg-box input { display:block; width:100%; box-sizing:border-box; padding:12px; font-size:16px; border-radius:8px;
+  border:1px solid #3a3a44; background:#0d0d10; color:#fff; }
+.lg-box input + label { margin-top:16px; }
+.lg-go { display:block; width:100%; margin-top:18px; padding:13px; border:1px solid #5a5a66; border-radius:8px; background:#24242c; color:#fff;
+  font:900 15px/1 "Noto Sans JP",sans-serif; cursor:pointer; }
+.lg-go:disabled { opacity:.6; cursor:default; }
+.lg-msg { margin:12px 0 0; font-size:13.5px; line-height:1.7; color:#ff9aa4; font-weight:700; }
+.lg-msg:empty { display:none; }
+.lg-now { margin:12px 0 0; font-size:13.5px; line-height:1.7; color:#ffe08a; font-weight:700; }
+.lg-now:empty { display:none; }
+.lg-note { margin:12px 0 0; font-size:12.5px; line-height:1.75; color:#c4c4ce; }
+.lg-note b { color:#fff; }
 
 /* お詫びのお知らせ（2026-09-10） */
 #apology-modal { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
