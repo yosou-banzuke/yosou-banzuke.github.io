@@ -129,6 +129,11 @@
     async adminLogin() { return { ok: true }; },
     async adminSignUp() { return { ok: true }; },
     async adminLogout() {},
+    // ----- 名前＋パスワードのログイン（本番のみ。デモでは使えない） -----
+    async loginState() { return { uid: null, anonymous: true, email: null }; },
+    async setLoginPassword() { throw new Error("デモでは使えません"); },
+    async loginWithPassword() { return { ok: false, reason: "demo" }; },
+    async logout() {},
     async saveResult(fightId, result) {
       const db = demoLoad();
       const f = db.fights.find(x => x.id === fightId);
@@ -210,17 +215,33 @@
     // 端末ごとに見えないIDを1つ持たせる。名前もメールも要らず、利用者の体験は変わらない。
     // これがあって初めて「この予想は誰のものか」をDBが判定でき、
     // 他人の予想を書き換えられる穴（2026-08-31の監査）を塞げる。
-    // ダッシュボードで匿名サインインが未有効なら失敗するが、その場合も従来どおり動く。
+    // ★12/9 見るだけの人にはIDを作らない（11/24 監査）★
+    //   前は開いただけで匿名サインインが1回走っていた。Supabase の匿名サインインは同じ回線から1時間30回まで
+    //   （店のWi-Fi・携帯の回線共有で、大会の夜に31人目から保存できなくなる）で、見ただけの人も利用者数に数えられる。
+    //   AUTH_READY＝今あるセッションを読むだけ。IDが要る時（名前を作る・予想/応援を書く・LINEの鍵・パスワード）に ensureAuth() で作る
     window.AUTH_READY = (async () => {
       if (!cfg.ENABLE_ANON_AUTH) return null;   // SQLを流すまでOFF（上のconfig参照）
       try {
         const { data } = await client.auth.getSession();
-        if (data && data.session && data.session.user) return data.session.user.id;
-        const r = await client.auth.signInAnonymously();
-        if (r.error) { console.warn("[auth] 匿名サインイン未有効/失敗:", r.error.message); return null; }
-        return r.data && r.data.user ? r.data.user.id : null;
+        return data && data.session && data.session.user ? data.session.user.id : null;
       } catch (e) { console.warn("[auth]", e); return null; }
     })();
+    let signingIn = null;
+    window.ensureAuth = async () => {
+      const uid = await window.AUTH_READY;
+      if (uid || !cfg.ENABLE_ANON_AUTH) return uid;
+      signingIn = signingIn || (async () => {
+        try {
+          const r = await client.auth.signInAnonymously();
+          if (r.error) { console.warn("[auth] 匿名サインイン失敗:", r.error.message); return null; }
+          const id = r.data && r.data.user ? r.data.user.id : null;
+          if (id) window.AUTH_READY = Promise.resolve(id);
+          return id;
+        } catch (e) { console.warn("[auth]", e); return null; }
+        finally { signingIn = null; }
+      })();
+      return signingIn;
+    };
 
     return {
       isDemo: false,
@@ -246,14 +267,19 @@
         });
       },
       async upsertPrediction(pred) {
+        await window.ensureAuth();
         return q(client.from("predictions").upsert(
           { ...pred, updated_at: new Date().toISOString() },
           { onConflict: "member_id,fight_id" }
         ));
       },
       async deletePrediction(memberId, fightId) {
+        await window.ensureAuth();
         return q(client.from("predictions").delete().eq("member_id", memberId).eq("fight_id", fightId));
       },
+      // ----- お問い合わせ（12/9 公開・contact.html）-----
+      // 書くだけ。読めるのは運営だけ（RLS：insert のみ許可＝supabase/migrations/2026-12-09_inquiries.sql）。名前もIDも要らない
+      async sendInquiry(row) { return q(client.from("inquiries").insert(row)); },
       // ----- 選手名鑑の閲覧（Gaku 11/8「選手名鑑閲覧ランキングは裏でとっておきたい」）-----
       // 書くだけで読めない（読むのは管理側だけ・RLS）。表がまだ無い間や失敗しても画面は止めない
       async logFighterView(fighterId, src) {
@@ -269,10 +295,12 @@
         });
       },
       async upsertSupport(sup) {
+        await window.ensureAuth();
         return q(client.from("supports").upsert(
           { ...sup, updated_at: new Date().toISOString() }, { onConflict: "member_id,fight_id" }));
       },
       async deleteSupport(memberId, fightId) {
+        await window.ensureAuth();
         return q(client.from("supports").delete().eq("member_id", memberId).eq("fight_id", fightId));
       },
       async isAdmin() { const { data } = await client.auth.getSession(); return !!data.session; },
@@ -361,7 +389,7 @@
       async upsertFight(f) { const d = await q(client.from("fights").upsert(f).select()); return d[0].id; },
       async upsertMember(m) {
         // 新規メンバーには持ち主（匿名UID）を付ける。列がまだ無い環境では付けずに続行。
-        const uid = await window.AUTH_READY;
+        const uid = await window.ensureAuth();
         let payload = uid ? { ...m, owner_uid: uid } : m;
         try {
           const d = await q(client.from("members").upsert(payload).select());
@@ -377,7 +405,7 @@
       // 2026-11-07：美食会のLINEの固定リンク（#bishoku=鍵）で開いたブラウザを登録する。
       // 登録済みのブラウザは美食会3人の名前で予想を書ける。鍵違いは false。
       async joinBishoku(code) {
-        await window.AUTH_READY;
+        await window.ensureAuth();
         return q(client.rpc("join_bishoku", { p_code: code }));
       },
       // このブラウザが美食会として登録済みか（group_devices は自分の行しか読めない）
@@ -387,6 +415,57 @@
         const rows = await q(client.from("group_devices").select("uid").eq("uid", uid).limit(1));
         return rows.length > 0;
       },
+      // ---------- 名前＋パスワードのログイン（2026-11-18・Gaku「右上にログインと新規登録」） ----------
+      // 仕組み＝supabase/migrations/2026-11-18_login_email.sql の頭を参照。
+      // 匿名ユーザーに合成メール＋パスワードを付けて普通のユーザーに変える（uid は変わらない）。
+      // メールは画面に出さない。.invalid は届かないと決まった名前＝第三者にメールが飛ばない。
+      async loginState() {
+        await window.AUTH_READY;
+        const { data } = await client.auth.getSession();
+        const u = data && data.session && data.session.user;
+        return { uid: u ? u.id : null, anonymous: u ? !!u.is_anonymous : true, email: (u && u.email) || null };
+      },
+      // 自分のページで「パスワードを決める／変える」。持ち主（owner_uid＝このブラウザ）だけが通る
+      async setLoginPassword(memberId, password) {
+        await window.ensureAuth();
+        const { data } = await client.auth.getUser();
+        const u = data && data.user;
+        if (!u) throw new Error("ログインの準備ができていません。ページを開き直してください");
+        let email = u.email;
+        if (!email) {
+          const abc = "abcdefghijkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(12));
+          email = "u" + Array.from(r, x => abc[x % abc.length]).join("") + "@login.yosou-banzuke.invalid";
+          const r1 = await client.auth.updateUser({ email });
+          if (r1.error) throw r1.error;
+        }
+        const r2 = await client.auth.updateUser({ password });
+        if (r2.error) throw r2.error;
+        // 名前からメールを引けるように、自分の名前の行に書く（RLS：update own member）
+        const rows = await q(client.from("members").update({ login_email: email }).eq("id", memberId).select("id"));
+        if (!rows.length) throw new Error("この名前の持ち主として確認できませんでした");
+        return { ok: true };
+      },
+      // ログイン画面：名前→その人のログイン用メール→パスワードで入る。同じ見た目の名前が複数あれば順に試す
+      async loginWithPassword(name, password) {
+        const key = (s) => String(s || "").normalize("NFKC").replace(/[\s・]/g, "").toLowerCase();
+        const members = await q(client.from("members").select("*"));
+        const same = members.filter(m => key(m.name) === key(name));
+        if (!same.length) return { ok: false, reason: "noname" };
+        const ready = same.filter(m => m.login_email);
+        if (!ready.length) return { ok: false, reason: "nopass" };
+        await window.AUTH_READY;
+        for (const m of ready) {
+          const { data, error } = await client.auth.signInWithPassword({ email: m.login_email, password });
+          if (error) {
+            if (/rate|too many/i.test(error.message || "")) return { ok: false, reason: "rate" };
+            continue;
+          }
+          return { ok: true, member: m, uid: data.user.id };
+        }
+        return { ok: false, reason: "badpass" };
+      },
+      // ログアウト＝このブラウザから外れる。次に開いた時は新しい匿名ユーザーで始まる
+      async logout() { await client.auth.signOut(); },
       async resetDemo() {},
     };
   }
@@ -419,6 +498,10 @@
       upsertSupport: offline, deleteSupport: offline,
       upsertFighter: offline, upsertFight: offline,
       async syncSeed() { throw new Error("接続できないため同期できません"); },
+      async loginState() { return { uid: null, anonymous: true, email: null }; },
+      setLoginPassword: offline,
+      async loginWithPassword() { return { ok: false, reason: "offline" }; },
+      async logout() {},
       async resetDemo() {},
     };
   }
@@ -491,26 +574,48 @@
     const WRITES = ["upsertPrediction", "deletePrediction", "upsertMember",
                     "upsertSupport", "deleteSupport", "upsertFighter", "upsertFight", "upsertEvent"];
     const db = Object.create(supa);
+    // ★美食会は一般の人に見せない（Gaku 11/24「美食会は美食会でインナーで誰からも見られない形で楽しむのみ」）★
+    // 11/11 は「一般ランキングにはハメ太郎はいてもいい」だったが、11/24 で切り離しに変わった。
+    // 画面ごとに外すと漏れる（ランキング・大会の成績・みんなの予想・戦績ページ…）ので、読み取りの入口で一括して外す。
+    // 美食会の3人が見ている時（isBishokuViewer）と管理画面では全部見せる。名前のかぶり確認は { includeHidden: true } で全員を見る
+    const hideGroup = (name, args, rows) => {
+      if (!Array.isArray(rows) || !window.BISHOKU || /admin\.html$/.test(location.pathname)) return rows;
+      if (args[0] && args[0].includeHidden) return rows;
+      if (typeof window.isBishokuViewer === "function" && window.isBishokuViewer()) return rows;
+      const hid = new Set(window.BISHOKU);
+      if (name === "listMembers") return rows.filter(m => !hid.has(m.id));
+      if (name === "listPredictions" || name === "listSupports") return rows.filter(r => !hid.has(r.member_id));
+      return rows;
+    };
+    // 同じページで同じものを何度も取りに行かない（11/24 監査：TOPで members と events を2回ずつ）。
+    // 中身が変わりにくい一覧だけ、同じ引数なら最初の取得を使い回す。書き込みをしたら捨てる
+    const MEMO = new Set(["listMembers", "listEvents", "listFights", "listFighters"]);
+    const memo = new Map();
     for (const name of READS) {
       if (typeof supa[name] !== "function") continue;
-      db[name] = async function (...args) {
+      const fetchOnce = async function (...args) {
         // 一度落ちたと分かったら、以降は待たずにシードで返す（1画面で何本も叩くため）
-        if (window.DB_OFFLINE && typeof fb[name] === "function") return fb[name].apply(fb, args);
+        if (window.DB_OFFLINE && typeof fb[name] === "function") return hideGroup(name, args, await fb[name].apply(fb, args));
         try {
-          return await withTimeout(supa[name].apply(supa, args), READ_TIMEOUT_MS, name);
+          return hideGroup(name, args, await withTimeout(supa[name].apply(supa, args), READ_TIMEOUT_MS, name));
         } catch (e1) {
           console.warn("[api] " + name + " 失敗・再試行します:", e1);
           await sleep(RETRY_DELAY_MS);
-          if (window.DB_OFFLINE && typeof fb[name] === "function") return fb[name].apply(fb, args);
+          if (window.DB_OFFLINE && typeof fb[name] === "function") return hideGroup(name, args, await fb[name].apply(fb, args));
           try {
-            return await withTimeout(supa[name].apply(supa, args), READ_TIMEOUT_MS, name);
+            return hideGroup(name, args, await withTimeout(supa[name].apply(supa, args), READ_TIMEOUT_MS, name));
           } catch (e) {
             goOffline(e, () => supa.listEvents());
             if (typeof fb[name] !== "function") throw e;
-            return await fb[name].apply(fb, args);
+            return hideGroup(name, args, await fb[name].apply(fb, args));
           }
         }
       };
+      db[name] = MEMO.has(name) ? function (...args) {
+        const k = name + JSON.stringify(args);
+        if (!memo.has(k)) memo.set(k, fetchOnce(...args).catch(e => { memo.delete(k); throw e; }));
+        return memo.get(k).then(r => Array.isArray(r) ? r.slice() : r);
+      } : fetchOnce;
     }
     // 書き込みは退避中でも本物のSupabaseへ試す（成功すれば本当に保存されている＝誤解は生まない）。
     // 失敗はそのままエラーで返す。一過性の失敗で退避に落とすのは読み取り側だけ。
@@ -521,6 +626,7 @@
     for (const name of WRITES) {
       if (typeof supa[name] !== "function") continue;
       db[name] = async function (...args) {
+        memo.clear();
         try {
           try {
             return await withTimeout(supa[name].apply(supa, args), WRITE_TIMEOUT_MS, name);

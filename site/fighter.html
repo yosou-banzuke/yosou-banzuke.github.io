@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <title>選手名鑑｜予想番付</title>
+<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="予想番付">
+<meta property="og:title" content="選手名鑑｜予想番付">
+<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:url" content="https://yosou-banzuke.github.io/fighter.html">
+<meta property="og:image" content="https://yosou-banzuke.github.io/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261124171507">
+<link rel="stylesheet" href="css/style.css?v=20261209112356">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261124171507"></script>
-<script src="js/techniques.js?v=20261124171507"></script>
-<script src="js/demo-data.js?v=20261124171507"></script>
-<script src="js/api.js?v=20261124171507"></script>
-<script src="js/app.js?v=20261124171507"></script>
-<script src="js/glyph_fit.js?v=20261124171507"></script>
-<script src="js/stats.js?v=20261124171507"></script>
+<script src="js/config.js?v=20261209112356"></script>
+<script src="js/techniques.js?v=20261209112356"></script>
+<script src="js/demo-data.js?v=20261209112356"></script>
+<script src="js/api.js?v=20261209112356"></script>
+<script src="js/app.js?v=20261209112356"></script>
+<script src="js/glyph_fit.js?v=20261209112356"></script>
+<script src="js/stats.js?v=20261209112356"></script>
 <script>
 // 選手名鑑（11/8 作り直し・設計＝リポジトリ外の Projects/RIZIN/名鑑_設計.md）。
 // 大会ページはドライ（この試合どっちが勝つ？の判断材料）、名鑑はウェット（この人は誰で、何のために戦うのか）
@@ -120,6 +132,10 @@ async function load() {
   FMAP = fighterMap(fighters);
   const EMAP = Object.fromEntries(events.map(e => [e.id, e]));
   fighters.forEach(f => { f._wc = weightOf(f, fights, EMAP); });
+  // オープニングにしか出ていない選手は一覧（キャラ選び・つながり）に出さない（Gaku 11/24「カードとしては出すけど、選手名鑑には出ない。重くなるから」）。
+  // 個別ページ（fighter.html?id=）は残す＝大会ページから名前を押せば戦績は見られる
+  const inMain = new Set(fights.filter(x => x.segment !== "opening").flatMap(x => [x.fighter1_id, x.fighter2_id]));
+  fighters.forEach(f => { f._opOnly = !inMain.has(f.id) && fights.some(x => x.fighter1_id === f.id || x.fighter2_id === f.id); });
   const id = qp("id");
   if (id) { renderDetail(FMAP[id], fighters, fights, EMAP); if (FMAP[id]) countView(id); }
   else renderList(fighters);
@@ -150,7 +166,7 @@ const rowOf = (id) => ROWS.find(r => r.f.id === id);
 
 function renderList(fighters) {
   // 顔は公式ポートレートだけ（キャラ選びは顔の大きさが揃っていないと成立しない）。無い人はサイトの意匠の札
-  ROWS = fighters.filter(f => !HIDDEN_FIGHTERS.has(f.id) && !HIDDEN_WEIGHTS.has(f._wc))
+  ROWS = fighters.filter(f => !HIDDEN_FIGHTERS.has(f.id) && !HIDDEN_WEIGHTS.has(f._wc) && !f._opOnly)
     .map(f => ({ f, img: f.highlight_url || null }));
   LENS = LENSES.some(([k]) => k === qp("by")) ? qp("by") : (ss.get("meikan_by") || "wc");
   const want = qp("pick") || ss.get("meikan_sel");
@@ -299,7 +315,7 @@ function highlightHtml(f) {
 
 // つながり＝同じジム・同じバックボーンの選手（フリーはジムではないので出さない）。押すとその人の画面へ
 function linksHtml(f, fighters) {
-  const pool = fighters.filter(x => x.id !== f.id && !HIDDEN_FIGHTERS.has(x.id) && !HIDDEN_WEIGHTS.has(x._wc));
+  const pool = fighters.filter(x => x.id !== f.id && !HIDDEN_FIGHTERS.has(x.id) && !HIDDEN_WEIGHTS.has(x._wc) && !x._opOnly);
   const rows = [];
   for (const t of teamsOf(f)) {
     if (t === "フリー") continue;

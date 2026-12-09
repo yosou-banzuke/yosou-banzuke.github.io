@@ -295,6 +295,7 @@
     const claimKey = getMemberId() || "";
     if (window._claimedFor !== claimKey) { window._claimedFor = claimKey; window.CLAIM_PROMISE = window.claimMyMember(); }
     setTimeout(() => window.showNoticeIfAny && window.showNoticeIfAny(), 400);
+    window.renderFooter();
     const el = document.getElementById("app-header");
     if (!el) return;
     let memberName = "", me = null;
@@ -307,7 +308,7 @@
     const link = (href, label, key) =>
       `<a href="${href}" class="nav-link${active === key ? " active" : ""}">${label}</a>`;
     el.innerHTML = `
-      <div class="header-inner">
+      <div class="header-inner${memberName ? "" : " guest"}">
         <a class="brand" href="index.html"><img src="assets/logo/yosou_banzuke.png" alt="予想番付" width="360" height="82"></a>
         <nav>
           ${link("index.html", "大会", "home")}
@@ -317,10 +318,24 @@
         <div class="header-right">
           ${window.IS_DEMO ? '<span class="demo-badge">デモ</span>' : ""}
           ${memberName
-            ? `<button class="member-chip${chipPaint(me)}" onclick="clearMemberId();location.href='index.html'" title="プレイヤー切替">${esc(memberName)}</button>`
-            : ""}
+            // 名前の札＝自分のページへ（Gaku 11/18「ログインした人は自分の名前…自分のプロフィールも簡単に見れる」）。切替・ログアウトは自分のページの中へ
+            ? `<a class="member-chip${chipPaint(me)}" href="predictor.html?id=${encodeURIComponent(mid)}" title="自分のページ">${esc(memberName)}</a>`
+            // まだ名前の無い人＝ログインと新規登録（Gaku 11/18「右上にログインと新規登録ボタン」）。新規登録は TOP の名前の欄へ
+            : `<a class="hdr-btn ghost" href="login.html">ログイン</a><a class="hdr-btn" href="index.html#join">新規登録</a>`}
         </div>
       </div>`;
+  };
+
+  // ---------- いちばん下の案内（12/9 公開：利用規約・プライバシー・お問い合わせ） ----------
+  // 全ページ共通。管理画面には出さない
+  window.renderFooter = function () {
+    if (document.getElementById("site-foot") || /admin\.html$/.test(location.pathname)) return;
+    const f = document.createElement("footer");
+    f.id = "site-foot"; f.className = "site-foot";
+    f.innerHTML = `<nav><a href="philosophy.html">予想番付について</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav>
+      <p>非公式のファンサイトです。RIZIN FIGHTING FEDERATION・選手・所属先とは関係ありません。</p>
+      <p class="sf-c">© 予想番付 運営</p>`;
+    document.body.appendChild(f);
   };
 
   // ---------- 小道具 ----------
@@ -544,7 +559,8 @@
       const joined = await window.JOIN_PROMISE;
       const mid = getMemberId();
       if (!mid || !window.DB || typeof DB.isBishokuDevice !== "function") return;
-      const uid = await window.AUTH_READY;
+      // 名前を選んでいる人＝参加者。見るだけの人と違い、ここでIDを用意する（12/9 見るだけではIDを作らない）
+      const uid = await (window.ensureAuth ? window.ensureAuth() : window.AUTH_READY);
       if (!uid) return;
       const me = (await DB.listMembers()).find(m => m.id === mid);
       if (!me || me.is_curated) return;
@@ -572,7 +588,8 @@
       d.innerHTML = "⚠️ <b>このブラウザからは「" + esc(name) + "」の予想を保存できません。</b><br>" +
         (isFriend
           ? "<b>美食会のLINEに貼ってあるリンク</b>から開き直してください（そのまま予想できます）。"
-          : "この名前を作った端末・ブラウザから開いてください。") +
+          // パスワードを決めた人は別のブラウザからでも入れる（11/18 ログイン）
+          : 'この名前を作った端末・ブラウザで開くか、パスワードを決めてあれば<a href="login.html" style="color:#fff;font-weight:800;text-decoration:underline">ログイン</a>し直してください。') +
         (extra ? '<div style="margin-top:4px;font-weight:800;color:#ffe08a">' + esc(extra) + "</div>" : "");
       document.body.prepend(d);
     };
@@ -585,7 +602,7 @@
       if (window.MEMBER_LOCKED)
         return window.BISHOKU.includes(getMemberId())
           ? "保存できませんでした：美食会のLINEのリンクから開き直してください"
-          : "保存できませんでした：この名前を作った端末・ブラウザから開いてください";
+          : "保存できませんでした：この名前を作った端末・ブラウザで開くか、ログインし直してください";
       return "保存できませんでした（締切後か、名前の紐づけが済んでいません）。再読み込みしてもう一度試してください";
     }
     return (e && e.message) || "保存できなかった";

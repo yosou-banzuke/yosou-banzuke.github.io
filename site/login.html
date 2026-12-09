@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ログイン｜予想番付</title>
+<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="予想番付">
+<meta property="og:title" content="ログイン｜予想番付">
+<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:url" content="https://yosou-banzuke.github.io/login.html">
+<meta property="og:image" content="https://yosou-banzuke.github.io/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261209112356">
+<style>
+/* ログイン（Gaku 11/18「右上にログインと新規登録ボタン」）。名前＋パスワードだけ・メールは使わない。
+   仕組みの正本＝supabase/migrations/2026-11-18_login_email.sql の頭。パスワードは自分のページ（predictor.html）で決める */
+.lg-hero { padding: 36px 0 6px; }
+.lg-sub { margin-top: 10px; font-size: 14px; line-height: 1.8; color: #d6d6de; }
+.lg-box { margin: 22px auto 0; max-width: 460px; padding: 18px 16px; background: #131318; border: 1px solid #2a2a33; border-radius: 12px; }
+.lg-box label { display: block; font: 900 13px/1 "Noto Sans JP", sans-serif; letter-spacing: .04em; color: #e4e4ea; }
+.lg-box label + input { margin-top: 8px; }
+.lg-box input { display: block; width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border-radius: 8px;
+  border: 1px solid #3a3a44; background: #0d0d10; color: #fff; }
+.lg-box input + label { margin-top: 16px; }
+.lg-go { display: block; width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 8px; background: var(--red); color: #fff;
+  font: 900 15px/1 "Noto Sans JP", sans-serif; cursor: pointer; }
+.lg-go:disabled { opacity: .6; cursor: default; }
+.lg-msg { margin-top: 12px; font-size: 13.5px; line-height: 1.7; color: #ff9aa4; font-weight: 700; }
+.lg-msg:empty { display: none; }
+.lg-now { margin: 18px auto 0; max-width: 460px; font-size: 13.5px; line-height: 1.7; color: #e4e4ea; }
+.lg-now:empty { display: none; }
+.lg-note { margin: 18px auto 0; max-width: 460px; font-size: 13.5px; line-height: 1.8; color: #c4c4ce; }
+.lg-note b { color: #fff; }
+.lg-new { display: block; margin: 28px auto 0; max-width: 460px; padding: 14px; text-align: center; border: 1px solid #3a3a44; border-radius: 10px;
+  font: 900 14px/1 "Noto Sans JP", sans-serif; color: #fff; }
+</style>
+</head>
+<body>
+<div id="app-header"></div>
+<div class="wrap" id="main">
+  <div class="lg-hero">
+    <div class="title-row"><h1 class="page-title">ログイン</h1><span class="en-label">LOGIN</span></div>
+    <p class="lg-sub">前に決めた名前とパスワードで、別のスマホやブラウザからでも続きができます。</p>
+  </div>
+  <p class="lg-now" id="lg-now"></p>
+  <form class="lg-box" onsubmit="event.preventDefault(); doLogin();">
+    <label for="lg-name">名前</label>
+    <input id="lg-name" autocomplete="username" maxlength="16" required>
+    <label for="lg-pw">パスワード</label>
+    <input id="lg-pw" type="password" autocomplete="current-password" required>
+    <button class="lg-go" id="lg-go" type="submit">ログイン</button>
+    <p class="lg-msg" id="lg-msg" role="alert" aria-live="polite"></p>
+  </form>
+  <p class="lg-note">パスワードは、前に使っていた端末で決めておきます。<b>右上の自分の名前</b>を押すと出る「自分のページ」から決められます。メールアドレスは要りません。</p>
+  <a class="lg-new" href="index.html#join">はじめての人は 新規登録 ›</a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=20261209112356"></script>
+<script src="js/techniques.js?v=20261209112356"></script>
+<script src="js/demo-data.js?v=20261209112356"></script>
+<script src="js/api.js?v=20261209112356"></script>
+<script src="js/app.js?v=20261209112356"></script>
+<script>
+const MSG = {
+  noname: "その名前は見つかりませんでした。",
+  nopass: "この名前は、まだパスワードが決められていません。前に使っていた端末で、自分のページからパスワードを決めてください。",
+  badpass: "パスワードが違います。",
+  rate: "続けて間違えたため、しばらく入れません。少し時間をおいてください。",
+  demo: "いまはログインできません。",
+  offline: "いまサーバーに接続できないため、ログインできません。",
+};
+async function doLogin() {
+  const name = document.getElementById("lg-name").value.trim();
+  const pw = document.getElementById("lg-pw").value;
+  const msg = document.getElementById("lg-msg"), go = document.getElementById("lg-go");
+  msg.textContent = "";
+  if (!name || !pw) { msg.textContent = "名前とパスワードを入れてください。"; return; }
+  go.disabled = true; go.textContent = "確かめています…";
+  try {
+    const r = await DB.loginWithPassword(name, pw);
+    if (r.ok) { setMemberId(r.member.id); location.href = "index.html"; return; }
+    msg.textContent = MSG[r.reason] || "ログインできませんでした。";
+  } catch (e) {
+    console.error(e);
+    msg.textContent = "ログインできませんでした。時間をおいてもう一度試してください。";
+  }
+  go.disabled = false; go.textContent = "ログイン";
+}
+(async () => {
+  await renderHeader("login");
+  // いまこのブラウザで使っている名前があれば、切り替わることを先に知らせる
+  const mid = getMemberId();
+  if (!mid) return;
+  const me = (await DB.listMembers()).find(m => m.id === mid);
+  if (!me) return;
+  const st = await DB.loginState();
+  document.getElementById("lg-now").textContent = st.anonymous
+    ? `いまこのブラウザは「${me.name}」で使っています。ログインすると切り替わります。「${me.name}」にはパスワードが無いので、切り替えると戻れなくなります。`
+    : `いまこのブラウザは「${me.name}」で使っています。ログインすると切り替わります。`;
+})();
+</script>
+</body>
+</html>

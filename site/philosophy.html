@@ -3,11 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <title>運用哲学とルール｜予想番付</title>
+<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="予想番付">
+<meta property="og:title" content="運用哲学とルール｜予想番付">
+<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:url" content="https://yosou-banzuke.github.io/philosophy.html">
+<meta property="og:image" content="https://yosou-banzuke.github.io/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261124171507">
+<link rel="stylesheet" href="css/style.css?v=20261209112356">
 <style>
 /* 運用哲学（Gaku 2026-11-09「タブにしてHP TOPか『運用哲学』とまとめておきたい」）。
    中身の正本は Projects/RIZIN/予想番付_設計哲学.md §0（公開リポジトリの外）。ここはその公開版。
@@ -139,7 +151,7 @@
     </div></li>
     <li class="ru-item"><span class="ru-no">5</span><div>
       <h3 class="ru-ttl">順位は、勝敗の的中率</h3>
-      <p class="ru-body">同じ率なら、当てた数が多い方が上です。決まり手とラウンドは順位に関係しません（そこまで当てた「ピタリ」は別の表）。少ない予想で率が跳ねないよう、結果の出た試合の半分以上を予想した人からランクインします（美食会の3人はいつでも載ります）。</p>
+      <p class="ru-body">同じ率なら、当てた数が多い方が上です。決まり手とラウンドは順位に関係しません（そこまで当てた「ピタリ」は別の表）。少ない予想で率が跳ねないよう、結果の出た試合の半分以上を予想した人からランクインします。</p>
     </div></li>
     <li class="ru-item"><span class="ru-no">6</span><div>
       <h3 class="ru-ttl">通算は、<span data-rank-from-name>RIZIN.54</span>から</h3>
@@ -151,11 +163,11 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261124171507"></script>
-<script src="js/techniques.js?v=20261124171507"></script>
-<script src="js/demo-data.js?v=20261124171507"></script>
-<script src="js/api.js?v=20261124171507"></script>
-<script src="js/app.js?v=20261124171507"></script>
+<script src="js/config.js?v=20261209112356"></script>
+<script src="js/techniques.js?v=20261209112356"></script>
+<script src="js/demo-data.js?v=20261209112356"></script>
+<script src="js/api.js?v=20261209112356"></script>
+<script src="js/app.js?v=20261209112356"></script>
 <script>
 renderHeader("philosophy");
 // 通算の起点の大会は app.js の RANK_FROM から引く（起点を動かしたら文面も自動でついてくる）

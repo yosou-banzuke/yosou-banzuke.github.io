@@ -3,12 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#08080b">
 <title>戦績｜予想番付</title>
+<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="予想番付">
+<meta property="og:title" content="戦績｜予想番付">
+<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:url" content="https://yosou-banzuke.github.io/predictor.html">
+<meta property="og:image" content="https://yosou-banzuke.github.io/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261124171507">
+<link rel="stylesheet" href="css/style.css?v=20261209112356">
 <style>
 /* 予想者の「通算成績カード」。過去大会まで遡って採点した結果を、1スクショでXに貼れる形にする。
    上半分＝カード（スクショ範囲）、下＝大会ごとの明細（検証用。出典の動画へ飛べる）。 */
@@ -106,21 +118,44 @@ body { padding-bottom: 40px; }
 .cr-vids a { color:#8fb8ff; margin-right:8px; }
 .cr-note { font-size:10.5px; color:#7a7a86; line-height:1.6; margin-top:10px; }
 .cr-empty { padding:30px; text-align:center; color:#8a8a92; }
+.cr-empty.mine { color:#d6d6de; line-height:1.8; }
+.cr-empty.mine a { display:inline-block; margin-top:10px; color:#fff; font-weight:900; text-decoration:underline; text-underline-offset:3px; }
+/* 自分のページ（Gaku 11/18「ログインした人は自分の名前…自分のプロフィールも簡単に見れる」）。
+   右上の自分の名前から来る。自分のブラウザでだけ、別の端末で使うためのパスワードとログアウトを出す。
+   仕組みの正本＝supabase/migrations/2026-11-18_login_email.sql の頭 */
+.me-box { max-width:440px; margin:22px auto 0; padding:0 10px; }
+.me-in { padding:16px 14px; background:#131318; border:1px solid #2a2a33; border-radius:12px; }
+.me-ttl { font:900 15px/1.3 "Noto Sans JP",sans-serif; color:#fff; }
+.me-only { margin-left:8px; font:700 12px/1 "Noto Sans JP",sans-serif; color:#c4c4ce; }
+.me-p { margin-top:8px; font-size:13.5px; line-height:1.75; color:#d6d6de; }
+.me-p b { color:#fff; }
+.me-row { position:relative; display:flex; gap:8px; margin-top:12px; }
+.me-row input[type=password] { flex:1; min-width:0; padding:11px 12px; font-size:16px; border-radius:8px; border:1px solid #3a3a44; background:#0d0d10; color:#fff; }
+.me-row .me-user { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.me-btn { flex:none; padding:0 16px; border:0; border-radius:8px; background:var(--red); color:#fff; font:900 14px/1 "Noto Sans JP",sans-serif; cursor:pointer; }
+.me-btn:disabled { opacity:.6; cursor:default; }
+.me-msg { margin-top:10px; font-size:13.5px; line-height:1.7; font-weight:700; color:#ff9aa4; }
+.me-msg.ok { color:#fff; }
+.me-msg:empty { display:none; }
+.me-sub { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid #24242c; }
+.me-link { background:none; border:1px solid #3a3a44; border-radius:8px; padding:10px 14px; color:#e4e4ea; font:700 13px/1 "Noto Sans JP",sans-serif; cursor:pointer; }
 </style>
 </head>
 <body>
+<div id="app-header"></div>
 <div class="cr-wrap"><div class="cr-card" id="card"><div class="cr-empty">読み込み中…</div></div></div>
 <div class="cr-actions" id="acts"></div>
 <p class="cr-hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
+<div class="me-box" id="me-box" hidden></div>
 <div class="cr-detail" id="detail"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261124171507"></script>
-<script src="js/techniques.js?v=20261124171507"></script>
-<script src="js/demo-data.js?v=20261124171507"></script>
-<script src="js/api.js?v=20261124171507"></script>
-<script src="js/app.js?v=20261124171507"></script>
-<script src="js/glyph_fit.js?v=20261124171507"></script>
+<script src="js/config.js?v=20261209112356"></script>
+<script src="js/techniques.js?v=20261209112356"></script>
+<script src="js/demo-data.js?v=20261209112356"></script>
+<script src="js/api.js?v=20261209112356"></script>
+<script src="js/app.js?v=20261209112356"></script>
+<script src="js/glyph_fit.js?v=20261209112356"></script>
 <script>
 // 戦績は「的中（勝者を当てたか）」だけで見せる。シンプル優先（Gaku・2026-10-20）。
 // 勝ち方（KO/一本/判定）の一致はデータには持っているが、ピタリの定義が決まるまで表に出さない。
@@ -179,6 +214,7 @@ async function load() {
   try { const r = await fetch(`data/career/${encodeURIComponent(id)}.json`, { cache: "no-cache" }); C = r.ok ? await r.json() : null; } catch (e) { C = null; }
   const [members] = await Promise.all([DB.listMembers(), window.AVATARS_READY]);
   const me = members.find(m => m.id === id);
+  renderMe(me).catch(e => console.warn("[me]", e));
   if (!me && !C) { card.innerHTML = "<div class='cr-empty'>見つかりませんでした。</div>"; return; }
   C = C || { name: me.name, color: me.color, picks: [], event_videos: {} };
   if (me) { C.name = me.name; C.color = me.color || C.color; }
@@ -188,7 +224,12 @@ async function load() {
   // サイトに載っている大会は本番データを優先（遡り分と二重に数えない）
   const retro = C.picks.filter(x => !(x.portal_event && liveEv.has(x.portal_event)));
   const all = [...retro, ...live].sort((a, b) => (a.date + String(a.no || 0)).localeCompare(b.date + String(b.no || 0)));
-  if (!all.length) { card.innerHTML = `<div class='cr-empty'>${esc(C.name)}の結果が出た予想はまだありません。</div>`; return; }
+  if (!all.length) {
+    card.innerHTML = id === getMemberId()
+      ? `<div class='cr-empty mine'>まだ結果の出た予想がありません。<br>大会の予想を入れると、結果が出たあとここに通算の成績が出ます。<br><a href="index.html">大会を見る</a></div>`
+      : `<div class='cr-empty'>${esc(C.name)}の結果が出た予想はまだありません。</div>`;
+    return;
+  }
   const n = all.length, hit = all.filter(x => x.hit).length, how = all.filter(x => x.how).length;
   const evs = [];
   for (const x of all) {
@@ -258,6 +299,72 @@ async function load() {
   }).join("") + `<p class="cr-note">※ 同じ試合を複数の動画で予想している場合は、投稿日が新しい方を採用。ドロー・無効試合・キック等のMMA以外は採点外。
     「サイト」印の大会は当サイト掲載の予想（技名ピタリの採点はランキング側の基準）。</p>`;
 }
+// ---------- 自分のページ（11/18） ----------
+// 自分のブラウザで開いた時だけ。状態は4つ：美食会／持ち主でない／パスワードあり／パスワードなし
+async function renderMe(me) {
+  const box = document.getElementById("me-box");
+  if (!me || me.id !== getMemberId() || me.is_curated) return;
+  const st = await DB.loginState();
+  const friend = window.BISHOKU.includes(me.id);
+  const owner = !!me.owner_uid && me.owner_uid === st.uid;
+  const ready = "login_email" in me;   // 列がまだ無い（SQL未実行）間は「まもなく」
+  const hasPw = !st.anonymous && !!me.login_email;
+  const pwForm = (ph, label) => `<form class="me-row" onsubmit="event.preventDefault(); savePw()">
+      <input class="me-user" type="text" name="username" autocomplete="username" value="${esc(me.name)}" tabindex="-1" aria-hidden="true">
+      <input id="me-pw" type="password" name="password" autocomplete="new-password" placeholder="${ph}" required>
+      <button class="me-btn" id="me-go" type="submit">${label}</button></form>`;
+  let body;
+  if (friend) {
+    body = `<p class="me-p">美食会のメンバーは、<b>LINEに貼ってあるリンク</b>から開けば、どの端末でも続きができます。</p>
+      <div class="me-sub"><button class="me-link" onclick="leaveMe('switch')">プレイヤーを切り替える</button></div>`;
+  } else if (!owner) {
+    body = `<p class="me-p">このブラウザからは「${esc(me.name)}」の設定を変えられません。名前を作った端末で開くか、パスワードを決めてあれば<a href="login.html" style="color:#fff;font-weight:700;text-decoration:underline">ログイン</a>し直してください。</p>
+      <div class="me-sub"><button class="me-link" onclick="leaveMe('switch')">このブラウザから外れる</button></div>`;
+  } else if (hasPw) {
+    body = `<p class="me-p">パスワードは決めてあります。別のスマホやブラウザでは、右上の<b>「ログイン」</b>から名前とパスワードで入れます。</p>
+      ${pwForm("新しいパスワード（8文字以上）", "変える")}
+      <div class="me-sub"><button class="me-link" onclick="leaveMe('logout')">ログアウト</button></div>`;
+  } else {
+    body = `<p class="me-p">いまの記録は<b>このブラウザにだけ</b>入っています。パスワードを決めておくと、別のスマホやブラウザから「名前＋パスワード」でログインして続きができます。メールアドレスは要りません。</p>
+      ${ready ? pwForm("パスワード（8文字以上）", "決める") : `<p class="me-p">パスワードを決める機能は、まもなく使えるようになります。</p>`}
+      <div class="me-sub"><button class="me-link" onclick="leaveMe('drop')">このブラウザから外れる</button></div>`;
+  }
+  box.innerHTML = `<div class="me-in"><div class="me-ttl">自分のページ<span class="me-only">あなたにだけ見えています</span></div>
+    ${body}<p class="me-msg" id="me-msg" role="alert" aria-live="polite"></p></div>`;
+  box.hidden = false;
+}
+async function savePw() {
+  const pw = document.getElementById("me-pw").value;
+  const msg = document.getElementById("me-msg"), go = document.getElementById("me-go");
+  msg.className = "me-msg"; msg.textContent = "";
+  if (pw.length < 8) { msg.textContent = "8文字以上にしてください。"; return; }
+  go.disabled = true;
+  try {
+    await DB.setLoginPassword(qp("id"), pw);
+    const me = (await DB.listMembers()).find(m => m.id === qp("id"));
+    await renderMe(me);
+    const m2 = document.getElementById("me-msg");
+    m2.className = "me-msg ok";
+    m2.textContent = "パスワードを決めました。別の端末では、右上の「ログイン」から名前とパスワードで入れます。";
+  } catch (e) {
+    console.error(e);
+    const s = String((e && (e.code + " " + e.message)) || e);
+    msg.textContent = /weak/i.test(s) ? "パスワードが弱すぎます。英字と数字を混ぜて、8文字以上にしてください。"
+      : /same_password|different from the old/i.test(s) ? "今と同じパスワードです。"
+      : /rate|too many/i.test(s) ? "続けて試したため、しばらく変えられません。少し時間をおいてください。"
+      : "決められませんでした。時間をおいてもう一度試してください。";
+    go.disabled = false;
+  }
+}
+// drop＝パスワード無しで外れる（戻れない）／logout＝パスワードあり／switch＝美食会の切り替え・持ち主でないブラウザ
+async function leaveMe(kind) {
+  const name = (document.querySelector(".cr-name") || {}).textContent || "この名前";
+  if (kind === "drop" && !confirm(`パスワードを決めていないので、外れると「${name}」にはもう戻れません。外れますか？`)) return;
+  if (kind === "logout") await DB.logout();
+  clearMemberId();
+  location.href = "index.html";
+}
+renderHeader(null);
 load();
 </script>
 </body>
