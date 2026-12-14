@@ -1630,7 +1630,7 @@ body.wiz-open .toast { bottom: 84px; }   /* 予想の画面では「戻る/次�
 .gname-msg { margin:0; font-size:13px; font-weight:900; line-height:1.5; color:#ff6b6b; }
 .gname-msg.on { margin-top:8px; }
 
-/* TOPの「無料。広告なし。賭けなし。」（11/10 Gaku「これださい」で丸札3つから作り直し）。宣言は白の太字、句点だけ赤。理由への入口は下に小さく */
+/* TOPの「無料。賭けなし。」（12/14 Gaku「無料かけなしだけに止めよう」で広告なしを外した）（11/10 Gaku「これださい」で丸札3つから作り直し）。宣言は白の太字、句点だけ赤。理由への入口は下に小さく */
 .free-decl { margin:4px auto 18px; text-align:center; }
 .free-decl .fd-words { font:900 19px/1.2 "Noto Sans JP", sans-serif; letter-spacing:.06em; color:var(--text); }
 .free-decl .fd-words i { font-style:normal; color:var(--red-hot); margin-right:.15em; }

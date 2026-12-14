@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>予想番付｜格闘技の勝敗予想</title>
-<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta name="description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競うサイト。YouTuberや選手の予想も出典付きで並ぶ。無料・賭けなし。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="予想番付">
 <meta property="og:title" content="予想番付｜格闘技の勝敗予想">
-<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競う無料サイト。YouTuberや選手の予想も出典付きで並ぶ。広告なし・賭けなし。">
+<meta property="og:description" content="格闘技（RIZIN）の勝敗を予想して、的中率で番付を競うサイト。YouTuberや選手の予想も出典付きで並ぶ。無料・賭けなし。">
 <meta property="og:url" content="https://yosou-banzuke.github.io/">
 <meta property="og:image" content="https://yosou-banzuke.github.io/assets/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -19,19 +19,19 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261209113624">
+<link rel="stylesheet" href="css/style.css?v=20261214222257">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261209113624"></script>
-<script src="js/techniques.js?v=20261209113624"></script>
-<script src="js/demo-data.js?v=20261209113624"></script>
-<script src="js/api.js?v=20261209113624"></script>
-<script src="js/app.js?v=20261209113624"></script>
-<script src="js/glyph_fit.js?v=20261209113624"></script>
+<script src="js/config.js?v=20261214222257"></script>
+<script src="js/techniques.js?v=20261214222257"></script>
+<script src="js/demo-data.js?v=20261214222257"></script>
+<script src="js/api.js?v=20261214222257"></script>
+<script src="js/app.js?v=20261214222257"></script>
+<script src="js/glyph_fit.js?v=20261214222257"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -153,7 +153,7 @@ async function renderPlayerSelect() {
     ${rankCard}
     <!-- 11/10 Gaku「これださい」：絵文字の丸札3つ → 宣言1行（句点だけ赤）。札にしない・面を塗らない。
          理由のページへは誘わない（Gaku「理由はあるだけ。誘導しない。」）＝ここはリンクにしない -->
-    <p class="free-decl"><span class="fd-words">無料<i>。</i>広告なし<i>。</i>賭けなし<i>。</i></span></p>
+    <p class="free-decl"><span class="fd-words">無料<i>。</i>賭けなし<i>。</i></span></p>
     <div class="guest-box" style="background:#131318;border:1px solid #2a2a33;border-radius:12px;padding:16px;margin:0 auto;max-width:460px">
       <input id="gname" placeholder="ニックネーム（全角8文字まで）" maxlength="16" autocomplete="nickname"
         style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #3a3a44;background:#0d0d10;color:#fff"
