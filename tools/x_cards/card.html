@@ -79,7 +79,7 @@
 const S = window.DEMO_SEED, X = window.XDATA;
 const q = new URLSearchParams(location.search);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-const URL_SHORT = "yosou-banzuke.github.io";
+const URL_SHORT = "yosoubanzuke.com";
 const METHOD = { KO:"KO", SUB:"一本", DEC:"判定" };
 const logo = id => `logos/${id}.jpg`;
 const card = document.getElementById("card");
