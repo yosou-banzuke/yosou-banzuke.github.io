@@ -47,7 +47,7 @@ for d in career:
     hits = [bool(p.get("hit")) for p in d["picks"] if not (p.get("portal_event") in live_ev)] + [h for _, h in lv]
     if hits:
         rates[d["member_id"]] = {"id": d["member_id"], "name": d["name"], "n": len(hits),
-                                 "rate": round(100 * sum(hits) / len(hits), 1)}
+                                 "rate": round(100 * sum(hits) / len(hits), 1), "hit": sum(hits)}
 
 picks = {}
 for p in preds:
