@@ -614,3 +614,25 @@ LM16に**出場する選手本人**が全8試合を予想した回（09-29）。
 > - **訂正4件**：井上雄策 超5 マッキー→シェイドゥラエフ（sCU8dMcFcHs）／扇久保 LM16 荒東→長谷川賢（7KNohU_8iHU）／伊澤 LM16 荒東→長谷川賢（lbG52J_JiNc）／伊澤 R54 クレベル→秋元（jAFbgJIrJ5k）。
 > - **台帳済みの動画から1試合だけ落ちていた分**：ジョビン R55 リー・カイウェン（bV2Mq6IuZ5w）／青木 R55 相本（ZcJgaJUgqNU）・井上直樹（5r9S4-gTKys）／ストラッサー R55 倉本（fzz3D73zsww）。
 > - **伊澤星花チャンネルは「せーの」で2人同時に答える形式**。答えが割れた試合は、字幕からどちらが伊澤さんの答えか分からない。Gaku判断で、割れた5試合（R54 水野戦・細川戦・佐藤将光戦／超5 ダウトベック戦／LM16 杉山戦）をDBから外した（外した行の控え＝`../_audit/2026-11-09_izawa_removed_backup.json`）。今後この形式は、2人一致の試合だけを取り込む。
+> ※2026-12-15 超RIZIN.6（ev_ny26）の初回取り込み。登録済みチャンネルの総当たり＋キーワード検索で27本→対象外（2025年の動画・RIZIN.55取り込み済み・多人数の対談4本・元谷「両方のパターン」・伊澤「見所紹介」・北方大地ほか未登録）を外し20本を抽出→**全件を字幕の原文と照合して20件だけ本番へ**（抽出は47件立てたが、言い切りの無いもの・別試合への付け違いを落とした）。下の件数は本番に入れた数。
+| 2026-11-04 | ジョビンのMMA塾 | ev_ny26 | 0件 | https://www.youtube.com/watch?v=2g1p4g-bS-I | m_yt_922c02ef | ※同じ予想の決着（判定）は切り抜き FW6-CzD1YFU にだけ残るので、そちらで採った |
+| 2026-12-04 | Kanehara Masanori no kinchanTV | ev_ny26 | 1件 | https://www.youtube.com/watch?v=6DjhtVbTfxk | m_yt_kaneharamasanorinoki | ※青木（決着は言っていない）。鈴木千裕×YA-MANは「どっちが勝つのか楽しみ」＝予想なし |
+| 2026-12-05 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=79CoQDtF5Vg | m_yt_ogichannel |
+| 2026-11-19 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 1件 | https://www.youtube.com/watch?v=A39ah_2uMHM | m_yt_shintaroishiwatari | ※本人「今日はざっくり」。言い切った火の鳥（判定）だけ。ヒロヤ・アーセンは「有利でしょうね」程度で外した |
+| 2026-11-21 | 前田日明チャンネル | ev_ny26 | 0件 | https://www.youtube.com/watch?v=Jkye1j0dZ4A | m_yt_336fd122 | ※勝者の言い切りなし（抽出が朝倉を立てたが字幕に根拠なし） |
+| 2026-12-12 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 0件 | https://www.youtube.com/watch?v=LgNCu_wsQpk | m_yt_shintaroishiwatari | ※秋元×シェイドゥラエフの回だが勝者の言い切りなし。抽出の「朝倉」は字幕に根拠なし |
+| 2026-12-07 | Kanehara Masanori no kinchanTV | ev_ny26 | 2件 | https://www.youtube.com/watch?v=SLYYYWzxw_c | m_yt_kaneharamasanorinoki | ※サバテロ（ティレノフが勝てるイメージがない）・クジュティナ（大島がどうにかするのは難しい）。クレベルは「若干有利」で外した |
+| 2026-12-12 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=YxBLB1-SiKM | m_yt_ogichannel |
+| 2026-12-11 | Yutaka Saito | ev_ny26 | 0件 | https://www.youtube.com/watch?v=nPM_svhjEeM | m_yt_yutakasaito | ※展開の分析だけで勝者を言い切らない（RANK_HIDDEN＝勝敗予想をやめた人）。抽出の6件は採らない |
+| 2026-12-02 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 1件 | https://www.youtube.com/watch?v=ohxskNDabN4 | m_yt_shintaroishiwatari | ※朝倉の判定勝ち6割・朝倉KO負け3割・グスタボ判定1割＝朝倉判定 |
+| 2026-11-17 | Kanehara Masanori no kinchanTV | ev_ny26 | 0件 | https://www.youtube.com/watch?v=q5-3M52pJ5g | m_yt_kaneharamasanorinoki |
+| 2026-11-21 | 武田光司チャンネル | ev_ny26 | 0件 | https://www.youtube.com/watch?v=uMJYLfjpcvg | m_yt_takeda_koji | ※予想は「別の日に上げる」と本人 |
+| 2026-11-03 | 青木真也  [ SHINYA AOKI ] チャンネル | ev_ny26 | 4件 | https://www.youtube.com/watch?v=ugS5TiWLP8Y | m_yt_shinyaaoki | ※カード発表日の全体査定。グスタボ（分がある）・クジュティナ一本・エドポロ・火の鳥。抽出が火の鳥の発言をヒロヤ戦に付けていたので直した。鈴木千裕は「キックボクサーとしては上」で外した |
+| 2026-11-28 | 久保優太ちゃんねる | ev_ny26 | 1件 | https://www.youtube.com/watch?v=xMA_GbrTQcM | m_yt_69bc9bd4 | ※朝倉の完勝（決着は不明扱い）。秋元・鈴木は言い切りなしで外した |
+| 2026-11-30 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=zxsY5RuWRXM | m_yt_ogichannel |
+| 2026-11-20 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 1件 | https://www.youtube.com/watch?v=FNR6WJH6znQ | m_yt_shintaroishiwatari |
+| 2026-12-11 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=JPWxo_ZQNR4 | m_yt_mmavoyagegi |
+| 2026-11-04 | ジョビンのMMA塾 | ev_ny26 | 1件 | https://www.youtube.com/watch?v=KE4HhFgAQXQ | m_yt_922c02ef |
+| 2026-12-01 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=XDCw_kHVVCA | m_yt_mmavoyagegi |
+| 2026-11-04 | ジョビンのMMA塾 | ev_ny26 | 2件 | https://www.youtube.com/watch?v=xCyzM3MWN7w | m_yt_922c02ef |
+| 2026-11-04 | ジョビン切り抜きチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=FW6-CzD1YFU | m_yt_922c02ef |
