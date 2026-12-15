@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261214222257">
+<link rel="stylesheet" href="css/style.css?v=20261215091303">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -159,21 +159,20 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261214222257"></script>
-<script src="js/techniques.js?v=20261214222257"></script>
-<script src="js/demo-data.js?v=20261214222257"></script>
-<script src="js/api.js?v=20261214222257"></script>
-<script src="js/app.js?v=20261214222257"></script>
-<script src="js/glyph_fit.js?v=20261214222257"></script>
+<script src="js/config.js?v=20261215091303"></script>
+<script src="js/techniques.js?v=20261215091303"></script>
+<script src="js/demo-data.js?v=20261215091303"></script>
+<script src="js/api.js?v=20261215091303"></script>
+<script src="js/app.js?v=20261215091303"></script>
+<script src="js/glyph_fit.js?v=20261215091303"></script>
 <script>
-let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, FMAP = {};
-// 表＝直近の大会のランキング／裏＝通算（Gaku確定・2026-11-08「直近のものだけで一旦はだそう。派手に通算ボタン…直近ボタンが裏」）。
-// 通算は美食会が予想を始めた大会（RANK_FROM）から＝全員同じ大会で比べる（同日「条件揃えよう」）。
-// 11/7 に足したサイト開設前の動画の遡り採点（data/career）はランキングから外し、各予想者の戦績ページの通算でだけ見せる。
+let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
+// 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
+// 通算＝サイトの全大会＋サイト開設前の予想動画の遡り採点（data/career）＝戦績ページ・Xのランキング画像と同じ数字（app.js loadRetro/retroExtra）。
+// 旧（11/8〜12/14）：表＝直近／裏＝RIZIN.54からの通算（「条件揃えよう」）・遡りは戦績ページだけ。
 // 大会を選ぶチェック欄は廃止（場所を食っていた）。各大会の順位は大会ページにもある
-let FROM_EVENT = null;     // RANK_FROM の大会
 let RECENT = null;         // 直近の大会＝結果が1つでも入った一番新しい大会（大会中は入力した端から切り替わる）
-let VIEW = qp("view") === "career" ? "career" : "recent";   // recent＝直近（表）／career＝通算（裏）
+let VIEW = qp("view") === "recent" ? "recent" : "career";   // career＝通算（表）／recent＝直近（裏）
 let FLIPPED = false;       // 押した直後だけ札を裏返す動きを付ける
 let MODE = "win";          // win＝勝敗ランキング（本体）／pitari＝ピタリランキング（おまけ）
 window.PITARI = {};        // member_id → ピタリの内訳（どこで何が）
@@ -187,18 +186,18 @@ let ED = null;             // 選ぶ画面の状態 { mode: follow|new|edit, id,
 async function load() {
   await renderHeader("ranking");
   let FIGHTERS, ALL_EVENTS;
-  [ALL_EVENTS, MEMBERS, ALL_FIGHTS, FIGHTERS] = await Promise.all([DB.listEvents(), DB.listMembers(), DB.listFights(), DB.listFighters()]);
-  FROM_EVENT = ALL_EVENTS.find(e => e.id === window.RANK_FROM);
+  [ALL_EVENTS, MEMBERS, ALL_FIGHTS, FIGHTERS, RETRO] = await Promise.all([DB.listEvents(), DB.listMembers(), DB.listFights(), DB.listFighters(), window.loadRetro()]);
   const done = new Set(ALL_FIGHTS.filter(f => f.winner_id || f.result_method).map(f => f.event_id));
-  EVENTS = ALL_EVENTS.filter(e => done.has(e.id) && (!FROM_EVENT || e.event_date >= FROM_EVENT.event_date))
+  EVENTS = ALL_EVENTS.filter(e => done.has(e.id))
     .sort((a, b) => String(a.event_date).localeCompare(String(b.event_date)));
   RECENT = EVENTS[EVENTS.length - 1] || null;
   FMAP = fighterMap(FIGHTERS);
   ALL_PREDS = await DB.listPredictions({});
   await window.AVATARS_READY;
-  // 選ぶ画面の数字＝ランキングの通算と同じ範囲（RANK_FROM〜）
+  // 選ぶ画面の数字＝ランキングの通算と同じ（サイトの全大会＋遡り）
   const evAll = new Set(EVENTS.map(e => e.id)), fAll = ALL_FIGHTS.filter(f => evAll.has(f.event_id)), fIds = new Set(fAll.map(f => f.id));
-  CAREER = Object.fromEntries(computeLeaderboard(MEMBERS, fAll, ALL_PREDS.filter(p => fIds.has(p.fight_id)), { scope: "career" }).map(r => [r.member.id, r]));
+  const pAll = ALL_PREDS.filter(p => fIds.has(p.fight_id));
+  CAREER = Object.fromEntries(computeLeaderboard(MEMBERS, fAll, pAll, { scope: "career", extra: window.retroExtra(RETRO, fAll, pAll) }).map(r => [r.member.id, r]));
   // 送られてきたリンク（?l=&m=）。同じ顔ぶれを保存済みならそれを開く
   SHARED = RankLists.fromQuery();
   const w = qp("who");
@@ -234,7 +233,7 @@ function setUrl() {
 function setWho(k) { WHO = k; setUrl(); render(); }
 function sendWho() {
   const W = whoNow(); if (!W) return;
-  sendLink(RankLists.link(W.name, W.ids, VIEW === "career" ? { view: "career" } : null), `${W.name}のランキング｜予想番付`);
+  sendLink(RankLists.link(W.name, W.ids, VIEW === "recent" ? { view: "recent" } : null), `${W.name}のランキング｜予想番付`);
 }
 function saveShared() {
   if (!SHARED) return;
@@ -278,7 +277,7 @@ function openEditor(mode) {
       <input class="ed-in" id="ed-q" type="search" placeholder="名前で探す" oninput="edFilter(this.value)">
     </div>
     <div class="ed-body">
-      ${groups.map(([g, ms]) => `<div class="ed-sec"><div class="ed-grp"><span>${g}</span><span>${esc(FROM_EVENT ? FROM_EVENT.name : "")}からの通算</span></div>
+      ${groups.map(([g, ms]) => `<div class="ed-sec"><div class="ed-grp"><span>${g}</span><span>通算</span></div>
         <div class="ed-grid">${ms.map(tile).join("")}</div></div>`).join("")}
       <p class="ed-note">選んだ顔ぶれはこの端末に保存します。「🔗 送る」のリンクなら、どの端末・誰に送っても同じ順位表が開きます。</p>
     </div>
@@ -367,7 +366,7 @@ function setMode(m) { MODE = m; render(); }
 function flipView() {
   VIEW = VIEW === "recent" ? "career" : "recent";
   const u = new URL(location.href);
-  if (VIEW === "career") u.searchParams.set("view", "career"); else u.searchParams.delete("view");
+  if (VIEW === "recent") u.searchParams.set("view", "recent"); else u.searchParams.delete("view");
   history.replaceState(null, "", u);
   FLIPPED = true;
   render();
@@ -386,7 +385,8 @@ function render() {
   // 顔ぶれ（フォロー中・自分で作った顔ぶれ）を選んでいたら、その人たちだけで同じ決まりのまま並べる
   const W = whoNow();
   const pool = W ? MEMBERS.filter(m => W.ids.includes(m.id)) : MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id));
-  const allRows = computeLeaderboard(pool, fights, preds, { scope });
+  // 通算は遡り採点（サイト開設前の予想動画）も足す。直近（その大会）には足さない
+  const allRows = computeLeaderboard(pool, fights, preds, { scope, extra: single ? null : window.retroExtra(RETRO, fights, preds) });
   // 規定数（集計範囲で結果の出た試合の半分）に届いた人からランクイン。未満は下に「ランク外」（除外はしない）。
   // 直近はその大会を予想した人だけ（美食会の3人はいつでも載せる）
   const rows = allRows.filter(r => window.isRanked(r, scope) && (r.answered > 0 || window.ALWAYS_RANKED.includes(r.member.id)));
@@ -406,7 +406,6 @@ function render() {
     const kr = [kim, (p.method !== "DEC" && p.round) ? `${p.round}R` : ""].filter(Boolean).join(" ");
     (window.PITARI[p.member_id] ||= []).push(`第${f.order_no} ◎ ${esc(w?.name || "")}　${esc(kr)}`);
   }
-  const fromName = esc(FROM_EVENT ? FROM_EVENT.name : "");
   document.getElementById("main").innerHTML = `
     <button class="rk-flip ${VIEW}${FLIPPED ? " anim" : ""}" onclick="flipView()">
       ${VIEW === "recent"
@@ -426,7 +425,7 @@ function render() {
         ${W ? `<div class="rk-who-tag">${W.kind === "follow" ? "★" : "👥"} ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
         <div class="rk-ttl">${single ? esc(single.name) : MODE === "win" ? "通算ランキング" : "通算ピタリ"}</div>
         <p class="rk-scope">${single ? `${esc(fmtDate(single.event_date))}・直近の大会の成績`
-          : `${fromName}〜${esc(RECENT ? RECENT.name : "")}・${EVENTS.length}大会の通算`}</p>
+          : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前のYouTube予想も含む`}</p>
       </div>
       ${MODE === "win"
         ? `${rankGrid(rows)}<p class="rk-rule">勝敗の的中率で順位（同じ率なら当てた数）。決まり手・ラウンドは関係なし</p>`
@@ -437,17 +436,18 @@ function render() {
     <p class="rk-tap">名前をタップすると、その人の通算の戦績が見られます。</p>
 
       ${MODE === "win" ? unrankedGrid(unranked, rankMin(fights, scope), single ? "この大会で" : "通算") : ""}
-      ${absent.length ? `<p class="rk-absent">${single ? "この大会を" : "この期間に"}予想していない：${absent.map(r => esc(r.member.name)).join("・")}</p>` : ""}
+      ${absent.length ? `<p class="rk-absent">${single ? "この大会を予想していない" : "結果の出た予想がまだない"}：${absent.map(r => esc(r.member.name)).join("・")}</p>` : ""}
       <div class="rk-share">${window.shareButton(
         (W ? `【${W.name}】` : "") +
         (single ? single.name + "の勝敗予想ランキング" : "通算の勝敗予想ランキング") +
         (rows[0] && rows[0].rate !== null ? `　1位 ${rows[0].member.name}（${rows[0].hits}/${rows[0].decided}的中）` : "") +
-        " #予想番付", W ? RankLists.link(W.name, W.ids, VIEW === "career" ? { view: "career" } : null) : location.href, "ランキングをポスト")}</div>`}
-      <p class="rk-note">直近も通算も<b>的中率</b>で並べ、同じ率なら当てた数が多い方が上。少ない予想で率が跳ねないよう、直近はその大会、通算は${fromName}からの全大会で、結果の出た試合の<b>半分以上</b>を予想した人からランクイン。<br>
+        " #予想番付", W ? RankLists.link(W.name, W.ids, VIEW === "recent" ? { view: "recent" } : null) : location.href, "ランキングをポスト")}</div>`}
+      <p class="rk-note">通算も直近も<b>的中率</b>で並べ、同じ率なら当てた数が多い方が上。<br>
+      <b>通算</b>はこれまでの勝敗予想の結果すべて＝このサイトの全大会に、サイト開設前のYouTube予想動画（本人の発言だけを大会結果と照合）を足したもの。名前をタップした戦績ページと同じ数字。少ない予想で率が跳ねないよう、結果の出た予想が<b>${window.CAREER_MIN}試合以上</b>の人からランクイン。<br>
+      <b>直近</b>はその大会だけの成績で、結果の出た試合の<b>半分以上</b>を予想した人からランクイン。<br>
       <b>★ フォロー中</b>・<b>＋ 作る</b>で、比べる顔ぶれを自分で選べる（友達だけ・推しのYouTuberだけ等）。並べ方とランクインの決まりは総合と同じ。顔ぶれはこの端末に保存し、「🔗 送る」のリンクならどの端末でも同じ順位表が開く。<br>
-      <b>ピタリ</b>（KO・一本の決まり手＋ラウンドまで一致・判定決着は対象外）は上の「🎯 ピタリ」タブで。<br>
-      通算はこのサイトが集計を始めた<b>${fromName}から</b>（全員同じ大会で比べる）。<br>
-      それより前の大会やサイト開設前のYouTube予想動画を含む通算は、名前をタップした戦績ページで見られる。<br>
+      <b>ピタリ</b>（KO・一本の決まり手＋ラウンドまで一致・判定決着は対象外）は上の「🎯 ピタリ」タブで。ピタリはこのサイトに入った予想だけで数える。<br>
+      キックボクシングルールなどMMA以外の試合は、その大会の成績にだけ入り、通算には入らない。<br>
       予想しなかった試合・中止・体重超過・ドロー・無効試合は数えない。</p>`;
   fitRankNames(document.getElementById("main"));
 }

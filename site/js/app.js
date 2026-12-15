@@ -111,11 +111,15 @@
       String(a.member.name).localeCompare(String(b.member.name), "ja"));
     return rows;
   };
-  // ランクインに要る確定数＝集計範囲で結果の出た試合の半分（切り上げ）。直近（1大会）も通算も同じ決まり
+  // ランクインに要る確定数＝集計範囲で結果の出た試合の半分（切り上げ）。直近（1大会）と大会ページはこの決まり
   // （Gaku 11/9「少ないのにランキング上に行かれても。10試合以上？20試合？いい塩梅へ」）。
   // 固定の数（旧 CAREER_MIN＝8）だと、大会が増えるほど少数の予想で上に来やすくなる。半分なら大会が増えても釣り合う。
   // RIZIN.54〜55 の通算＝36試合→18試合から（2大会だけのストラッサー起一 11/17 は届かない）。大会中は入力した分で数える
+  // 通算だけは固定の20試合（12/15 通算を全部の結果にした＝範囲が人ごとに違い「範囲の半分」が決められないため）。
+  // 20＝遡り採点を掲載する基準（20試合以上）と同じ数。11/9 の Gaku「10試合？20試合？」の20
+  window.CAREER_MIN = 20;
   window.rankMin = function (fights, scope) {
+    if (scope === "career") return window.CAREER_MIN;
     const n = fights.filter(f => { const s = window.scoreFight({}, f, { scope }); return s && s.counted; }).length;
     return Math.max(1, Math.ceil(n / 2));
   };
@@ -125,9 +129,37 @@
   // 基準は外部の予想者が少数的中で居座るのを防ぐためのもので、仲間をはじくためのものではない。
   // 美食会の3人。予想を書ける条件（LINEの固定リンクで開いたブラウザ）も同じ3人＝SQLの owns_member() と揃える
   window.BISHOKU = ["m_hame", "m_nuki", "m_maruyama"];
-  // ランキングで集計する最初の大会＝美食会が予想を始めた大会（Gaku確定・2026-11-08「美食会が予想しはじめた大会から。条件揃えよう」）。
-  // 全員を同じ大会で比べる。それより前の大会・サイト開設前の動画を含む通算は、各予想者の戦績ページ（predictor.html）で見る
-  window.RANK_FROM = "ev_r54";
+  // ---------- 通算＝全部の結果（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」） ----------
+  // 通算＝このサイトの全大会（結果の出た試合）＋サイト開設前の予想動画の遡り採点（data/career/<id>.json）。
+  // 戦績ページ（predictor.html）・Xのランキング画像（tools/x_cards/build_data.py）と同じ数え方＝どこで見ても同じ数字。
+  // 旧：RANK_FROM＝"ev_r54"（11/8「条件揃えよう」＝RIZIN.54から・遡りは戦績ページだけ）→ 12/15 廃止。
+  // 遡りのうち、その人がサイトで予想を数えられている大会（portal_event）の分はサイトの予想を正として足さない（二重に数えない）
+  window.loadRetro = async function () {
+    try {
+      const r = await fetch("data/career/index.json", { cache: "no-cache" });
+      const ids = r.ok ? await r.json() : [];
+      const list = await Promise.all(ids.map(id =>
+        fetch(`data/career/${encodeURIComponent(id)}.json`, { cache: "no-cache" }).then(x => x.ok ? x.json() : null).catch(() => null)));
+      return list.filter(Boolean);
+    } catch (e) { return []; }
+  };
+  // computeLeaderboard の opts.extra に渡す形（member_id → { answered, decided, hits }）。ピタリは遡りに無い
+  window.retroExtra = function (retro, fights, predictions) {
+    const fById = Object.fromEntries(fights.map(f => [f.id, f]));
+    const liveEv = {};
+    for (const p of predictions) {
+      const f = fById[p.fight_id]; if (!f) continue;
+      const s = window.scoreFight(p, f, { scope: "career" });
+      if (s && s.counted) (liveEv[p.member_id] ||= new Set()).add(f.event_id);
+    }
+    const out = {};
+    for (const C of retro || []) {
+      const lv = liveEv[C.member_id] || new Set();
+      const ps = (C.picks || []).filter(x => !(x.portal_event && lv.has(x.portal_event)));
+      if (ps.length) out[C.member_id] = { answered: ps.length, decided: ps.length, hits: ps.filter(x => x.hit).length };
+    }
+    return out;
+  };
   // ランキングにだけ出さない予想者。予想は大会ページと戦績ページにそのまま残す（Gaku指示・2026-11-07）
   //  - 鶴屋怜：「鶴屋はずそう」＝9試合7的中で通算1位に来たため
   //  - 斎藤裕：「勝敗予想しない方針に変わったように見受けられるなら抜く。不公平じゃん？」

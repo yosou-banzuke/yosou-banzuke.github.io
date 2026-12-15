@@ -19,19 +19,19 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261214222257">
+<link rel="stylesheet" href="css/style.css?v=20261215091303">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261214222257"></script>
-<script src="js/techniques.js?v=20261214222257"></script>
-<script src="js/demo-data.js?v=20261214222257"></script>
-<script src="js/api.js?v=20261214222257"></script>
-<script src="js/app.js?v=20261214222257"></script>
-<script src="js/glyph_fit.js?v=20261214222257"></script>
+<script src="js/config.js?v=20261215091303"></script>
+<script src="js/techniques.js?v=20261215091303"></script>
+<script src="js/demo-data.js?v=20261215091303"></script>
+<script src="js/api.js?v=20261215091303"></script>
+<script src="js/app.js?v=20261215091303"></script>
+<script src="js/glyph_fit.js?v=20261215091303"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -95,22 +95,23 @@ async function bishokuDevice() {
 // 10番目の席を空けて「あなた」にする。数字は毎回DBから計算する（画像にすると古くなる）。失敗したら札ごと出さない
 async function joinRankCard() {
   try {
-    const [events, members, fights, preds] = await Promise.all([DB.listEvents(), DB.listMembers(), DB.listFights(), DB.listPredictions({})]);
-    const from = events.find(e => e.id === window.RANK_FROM);
+    // 通算＝サイトの全大会＋サイト開設前の予想動画の遡り採点（12/15 Gaku「勝敗予想の結果は全て通算にしよう」・ランキングの通算と同じ）
+    const [events, members, fights, preds, retro] = await Promise.all([DB.listEvents(), DB.listMembers(), DB.listFights(), DB.listPredictions({}), window.loadRetro()]);
     const done = new Set(fights.filter(f => f.winner_id || f.result_method).map(f => f.event_id));
-    const evs = events.filter(e => done.has(e.id) && (!from || e.event_date >= from.event_date))
+    const evs = events.filter(e => done.has(e.id))
       .sort((a, b) => String(a.event_date).localeCompare(String(b.event_date)));
     const evIds = new Set(evs.map(e => e.id));
     const fs = fights.filter(f => evIds.has(f.event_id)), fIds = new Set(fs.map(f => f.id));
+    const ps = preds.filter(p => fIds.has(p.fight_id));
     await window.AVATARS_READY;
     const pool = members.filter(m => !window.RANK_HIDDEN.includes(m.id));
-    const rows = computeLeaderboard(pool, fs, preds.filter(p => fIds.has(p.fight_id)), { scope: "career" })
+    const rows = computeLeaderboard(pool, fs, ps, { scope: "career", extra: window.retroExtra(retro, fs, ps) })
       .filter(r => window.isRanked(r, "career") && r.decided > 0).slice(0, 9);
     if (!rows.length) return "";
     const you = `<div class="rk-cell you"><span class="lb-rank">?</span><span class="lb-ava you-ava">?</span>
         <span class="rk-body"><span class="you-nm">あなた</span><span class="rk-nums"><span class="lb-hit">—</span></span></span></div>`;
     const grid = window.rankGrid(rows).replace(/<\/div><\/div>$/, you + "</div></div>");
-    const scope = evs.length ? `${esc(evs[0].name)}〜${esc(evs[evs.length - 1].name)}・${evs.length}大会の通算ランキング` : "通算ランキング";
+    const scope = evs.length ? `${esc(evs[evs.length - 1].name)}まで・サイト開設前のYouTube予想も含む通算ランキング` : "通算ランキング";
     return `<div class="jr-card">
         <div class="jr-head"><h3 class="jr-ttl"><span>予想通りに全くいかない。</span><span class="jr-hot">だから面白い。</span></h3><p class="jr-scope">${scope}</p></div>
         ${grid}
