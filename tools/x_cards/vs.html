@@ -2,101 +2,90 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<!-- 「どっちが勝つ？」の1試合カード（縦長 1080x1350・render は2倍）。12/15 Gaku「誰がどっちの予想して、現状どうなってるのかがわかる画像じゃないと」
-     ?f=<fight_id> … 公式VSバナー＋「どっちに何人」の数字と帯＋選手ごとの列に予想した人（顔・名前・決着・通算的中率）
-     データ＝data.js（build_data.py が作る XDATA.picks / rank）と demo-data.js。
-     撮り方：Chrome --headless=new --window-size=1080,1350 --force-device-scale-factor=2 --screenshot=… "file://…/vs.html?f=cho6_02"
-     card.html の ?f= とは別ファイル（12/15 同時に別のセッションが card.html を直していたため）。 -->
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<!-- 「どっちが勝つ？」の1試合カード（縦長 1080x1350・2倍で書き出し）。規格＝pr/x_posts/X画像の規格.md（読ませる文字44px以上）。
+     12/15 Gaku「誰がどっちの予想して現状どうなってるのかがわかる画像じゃないと」→「人数いらない。ODDSがあればいい」
+       →「パーセントでいい。バーのデザインはサイトのものを踏襲」
+     ?f=<fight_id> … 公式VSバナー＋予想の割合のバー（サイトの .vb と同じ形・同じ数え方）＋その選手を予想した人の顔と名前
+     データ：odds.js（build_odds.py が Supabase から数える）。顔はサイトと同じ site/assets/predictors/（build_odds.py が avatars.json から埋める）
+     撮り方：python3 build_odds.py cho6_ →
+       Chrome --headless=new --window-size=1080,1350 --force-device-scale-factor=2 --screenshot=… "file://…/vs.html?f=cho6_02"
+     card.html の ?f= とは別ファイル（12/15 同じ時間に別のセッションが card.html を直していたため）。 -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#e60012; --blue:#1d5fd8; --gold:#c9a84a; --ink:#f4f4f6; --mute:#9a9aa2; --bg:#0b0b0e; --line:#26262e; }
+  :root { --red:#e60012; --gold:#c9a84a; --ink:#f4f4f6; --mute:#9a9aa2; --bg:#0b0b0e; --num:"Oswald",sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; overflow:hidden; }
-  .vc { position:relative; width:1080px; height:1350px; display:flex; flex-direction:column; border-top:10px solid var(--red); }
-  .vc .top { display:flex; justify-content:space-between; align-items:center; padding:16px 48px 14px; }
-  .vc .logo { height:52px; }
-  .vc .ttl { font-size:54px; font-weight:900; letter-spacing:.02em; }
-  .vc .banner { width:1080px; height:608px; object-fit:cover; display:block; }
-  .vc .noimg { width:1080px; height:608px; display:flex; align-items:center; justify-content:center; gap:40px; font-size:64px; font-weight:900; background:#15151b; }
+  .vc { position:relative; width:1080px; height:1350px; display:flex; flex-direction:column; border-top:12px solid var(--red); }
+  .vc .top { height:84px; flex:none; display:flex; justify-content:space-between; align-items:center; padding:0 48px; }
+  .vc .logo { height:54px; }
+  .vc .ttl { font-size:56px; font-weight:900; letter-spacing:.02em; }
+  .vc .banner { width:1080px; height:608px; flex:none; object-fit:cover; display:block; }
+  .vc .noimg { width:1080px; height:608px; flex:none; display:flex; align-items:center; justify-content:center; gap:40px; font-size:64px; font-weight:900; background:#15151b; }
 
-  /* どっちに何人 */
-  .vc .tally { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:18px 48px 0; }
-  .vc .side { display:flex; align-items:center; gap:18px; min-width:0; }
-  .vc .side.r { flex-direction:row-reverse; text-align:right; }
-  .vc .fn { font-size:38px; font-weight:900; line-height:1.15; }
-  .vc .fn.long { font-size:30px; }
-  .vc .cnt { font-family:Anton; font-size:112px; line-height:1; white-space:nowrap; }
-  .vc .cnt small { font-family:"Noto Sans JP"; font-weight:900; font-size:40px; margin-left:6px; }
-  .vc .side.l .cnt { color:#ff4a57; }
-  .vc .side.r .cnt { color:#5b95ff; }
-  .vc .mid { font-family:Anton; font-size:40px; color:var(--mute); padding:0 18px; }
-  .vc .bar { margin:10px 48px 0; height:22px; border-radius:11px; overflow:hidden; display:flex; background:#2a2a33; }
-  .vc .bar .l { background:var(--red); }
-  .vc .bar .r { background:var(--blue); }
-  .vc .who { margin:8px 48px 0; font-size:22px; font-weight:700; color:var(--mute); text-align:center; }
+  .vc .names { flex:none; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding:18px 48px 0; }
+  .vc .names div { font-size:48px; font-weight:900; line-height:1.15; white-space:nowrap; }
 
-  /* 予想した人の列 */
-  .vc .cols { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:0 28px; padding:12px 48px 0; }
-  .vc .col { display:flex; flex-direction:column; gap:10px; border-top:4px solid var(--red); padding-top:12px; }
-  .vc .col.r { border-top-color:var(--blue); }
-  .vc .p { display:grid; grid-template-columns:72px 1fr; gap:14px; align-items:center; }
-  .vc .p img { width:72px; height:72px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); background:#fff; }
-  .vc .p .ini { width:72px; height:72px; border-radius:50%; border:3px solid var(--gold); background:#2a2a33; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900; }
-  .vc .p .nm { font-size:30px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .vc .p .mt { font-size:22px; font-weight:700; color:var(--gold); line-height:1.3; }
-  .vc .p .mt span { color:var(--mute); margin-left:10px; }
-  .vc .dense .p { grid-template-columns:60px 1fr; gap:12px; }
-  .vc .dense .p img, .vc .dense .p .ini { width:60px; height:60px; }
-  .vc .dense .p .nm { font-size:25px; }
-  .vc .dense .p .mt { font-size:19px; }
-  .vc .none { font-size:26px; font-weight:700; color:var(--mute); padding-top:6px; }
-  .vc .empty { grid-column:1 / 3; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; }
-  .vc .empty b { font-size:40px; font-weight:900; }
-  .vc .empty span { font-size:26px; font-weight:700; color:var(--mute); }
+  /* 予想の割合のバー＝サイトの .vb（css/style.css）を5倍に。赤＝写真の左・青＝右、境目は斜めの切れ込み、真ん中に薄く「ODDS」。
+     割合の数字はバーの中の両端（細すぎる側には入れない）。予想が無ければ暗い帯だけ（bishoku_summary.js の .odds > .n） */
+  .vb { --cut:34px; --gap:14px; position:relative; flex:none; display:flex; height:110px; margin:12px 48px 0; }
+  .vb > i { display:flex; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; font-style:normal;
+            font:600 76px/1 var(--num); letter-spacing:.05em; color:rgba(255,255,255,.92); box-shadow:inset 0 5px 0 rgba(255,255,255,.1); }
+  .vb > .r { background:linear-gradient(90deg, #2b0609, #7d0d16 55%, #c4111f); padding-left:32px;
+             clip-path:polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+  .vb > .b { background:linear-gradient(270deg, #061328, #123a74 55%, #1f5fbf); padding-right:32px; justify-content:flex-end;
+             clip-path:polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+  .vb > .r + .b { margin-left:calc(var(--gap) - var(--cut)); }
+  .vb > .n { flex:1; background:#1a1a20; }
+  .vb::after { content:"ODDS"; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); pointer-events:none;
+               font:600 46px/1 var(--num); letter-spacing:.32em; margin-left:.16em; color:rgba(255,255,255,.3); }
 
-  .vc .cta { background:var(--red); padding:16px 48px; display:flex; justify-content:space-between; align-items:center; }
-  .vc .cta .q { font-size:46px; font-weight:900; }
-  .vc .cta .s { font-size:24px; font-weight:900; text-align:right; line-height:1.35; }
+  /* その選手を予想した人（動画で予想を公開している人だけ。一般の人は割合にだけ入る） */
+  .vc .cols { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:0 28px; padding:20px 48px 0; overflow:hidden; }
+  .vc .col { display:flex; flex-direction:column; gap:8px; }
+  .vc .col.r { align-items:flex-end; }
+  .vc .p { display:flex; align-items:center; gap:16px; }
+  .vc .col.r .p { flex-direction:row-reverse; }
+  .vc .p img, .vc .p .ini { width:70px; height:70px; flex:none; border-radius:50%; object-fit:cover; border:4px solid var(--gold); background:#fff; }
+  .vc .p .ini { background:#2a2a33; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; }
+  .vc .p .nm { font-size:46px; font-weight:900; line-height:1.1; white-space:nowrap; }
+  .vc .more { font-size:44px; font-weight:900; color:var(--mute); line-height:70px; }
+  .vc .empty { grid-column:1 / 3; display:flex; align-items:center; justify-content:center; text-align:center; font-size:52px; font-weight:900; color:var(--mute); }
+
+  .vc .cta { flex:none; height:118px; background:var(--red); padding:0 48px; display:flex; justify-content:space-between; align-items:center; }
+  .vc .cta .q { font-size:56px; font-weight:900; }
+  .vc .cta .u { font-size:46px; font-weight:900; letter-spacing:.01em; }
 </style>
 </head>
 <body>
 <div id="card"></div>
 <script src="../../site/js/demo-data.js"></script>
-<script src="data.js"></script>
+<script src="odds.js"></script>
 <script>
-const S = window.DEMO_SEED, X = window.XDATA;
-// app.js の RANK_HIDDEN と同じ（勝敗予想をやめた等でランキングから外した人は、画像にも出さない）
-const HIDDEN = ["m_yt_tsuruya", "m_yt_yutakasaito", "m_yt_69bc9bd4"];
-const LOGOS = ["m_yt_922c02ef","m_yt_b91a384d","m_yt_inoue_yusaku","m_yt_kawajiri","m_yt_kyojihoriguchi","m_yt_kyomaakimoto","m_yt_mmavoyagegi",
-               "m_yt_ogichannel","m_yt_shintaroishiwatari","m_yt_shinyaaoki","m_yt_yusukeyachi","m_yt_kaneharamasanorinoki"];
+const S = window.DEMO_SEED, O = window.XODDS || {};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-const METHOD = { KO:"KO・TKOで", SUB:"一本で", DEC:"判定で" };
-const q = new URLSearchParams(location.search);
-const ft = S.fights.find(f => f.id === q.get("f"));
+const ft = S.fights.find(f => f.id === new URLSearchParams(location.search).get("f"));
 const fx = id => S.fighters.find(f => f.id === id) || { name: id };
 const f1 = fx(ft.fighter1_id), f2 = fx(ft.fighter2_id);
-const ps = (X.picks[ft.id] || []).filter(p => !HIDDEN.includes(p.id))
-  .sort((a, b) => (b.n || 0) - (a.n || 0));   // 通算の試合数が多い人から
-const L = ps.filter(p => p.pick === ft.fighter1_id), R = ps.filter(p => p.pick === ft.fighter2_id);
-const ava = p => LOGOS.includes(p.id) ? `<img src="logos/${p.id}.jpg">` : `<div class="ini">${esc(p.who.slice(0, 1))}</div>`;
-const row = p => `<div class="p">${ava(p)}<div><div class="nm">${esc(p.who)}</div>
-  <div class="mt">${METHOD[p.method] || ""}勝つ${p.rate != null ? `<span>通算的中 ${p.rate.toFixed(1)}%</span>` : ""}</div></div></div>`;
-const col = (arr, side) => `<div class="col ${side}${arr.length > 3 ? " dense" : ""}">${arr.length ? arr.map(row).join("") : `<div class="none">まだいない</div>`}</div>`;
-const n = L.length + R.length;
-const short = s => s.length > 6;
+const o = O[ft.id] || { total: 0, by: {}, who: [] };
+// 割合はサイトの voteBar と同じ丸め（左を四捨五入・右は残り）
+const n = o.total, a = o.by[ft.fighter1_id] || 0;
+const p1 = n ? Math.round(a / n * 100) : 0, p2 = n ? 100 - p1 : 0;
+const seg = (cls, p) => p ? `<i class="${cls}" style="flex:${p}">${p >= 15 ? p + "%" : ""}</i>` : "";
+const bar = n ? seg("r", p1) + seg("b", p2) : `<i class="n"></i>`;
+const ava = p => p.ava ? `<img src="../../site/${p.ava}">` : `<div class="ini">${esc(p.name.slice(0, 1))}</div>`;
+const MAX = 4;
+const col = (arr, side) => {
+  const shown = arr.length > MAX ? arr.slice(0, MAX - 1) : arr;
+  return `<div class="col ${side}">${shown.map(p => `<div class="p">${ava(p)}<div class="nm">${esc(p.name)}</div></div>`).join("")}${arr.length > shown.length ? `<div class="more">ほか${arr.length - shown.length}人</div>` : ""}</div>`;
+};
+const L = o.who.filter(p => p.pick === ft.fighter1_id), R = o.who.filter(p => p.pick === ft.fighter2_id);
 card.innerHTML = `<div class="vc">
   <div class="top"><img class="logo" src="../../site/assets/logo/yosou_banzuke.png" alt="予想番付"><div class="ttl">どっちが勝つ？</div></div>
   ${ft.image_url ? `<img class="banner" src="../../site/${ft.image_url}">` : `<div class="noimg">${esc(f1.name)}<span>vs</span>${esc(f2.name)}</div>`}
-  <div class="tally">
-    <div class="side l"><div class="cnt">${L.length}<small>人</small></div><div class="fn${short(f1.name) ? " long" : ""}">${esc(f1.name)}</div></div>
-    <div class="mid">VS</div>
-    <div class="side r"><div class="cnt">${R.length}<small>人</small></div><div class="fn${short(f2.name) ? " long" : ""}">${esc(f2.name)}</div></div>
-  </div>
-  <div class="bar">${n ? `<div class="l" style="width:${100 * L.length / n}%"></div><div class="r" style="width:${100 * R.length / n}%"></div>` : ""}</div>
-  <div class="who">格闘技YouTuber・選手の勝敗予想（予想動画で言い切った人だけ）</div>
-  <div class="cols">${n ? col(L, "l") + col(R, "r")
-    : `<div class="empty"><b>まだ誰も予想していない</b><span>予想動画が出しだい、ここに並びます</span></div>`}</div>
-  <div class="cta"><div class="q">あなたは、どっち？</div><div class="s">予想番付｜無料・賭けなし<br>yosoubanzuke.com</div></div>
+  <div class="names"><div>${esc(f1.name)}</div><div>${esc(f2.name)}</div></div>
+  <div class="vb">${bar}</div>
+  <div class="cols">${n ? col(L, "l") + col(R, "r") : `<div class="empty">まだ誰も予想していない</div>`}</div>
+  <div class="cta"><div class="q">あなたは、どっち？</div><div class="u">yosoubanzuke.com</div></div>
 </div>`;
 </script>
 </body>
