@@ -104,7 +104,6 @@
   .tc .one .rk { display:flex; flex-direction:column; align-items:center; color:var(--gold); }
   .tc .one .rk b { font-family:Anton; font-weight:400; font-size:250px; line-height:.9; white-space:nowrap; }
   .tc .one .rk b small { font-family:"Noto Sans JP"; font-weight:900; font-size:96px; margin-left:6px; }
-  .tc .one .rk span { margin-top:8px; font-size:48px; font-weight:900; color:#d8d8e0; }
 </style>
 </head>
 <body>
@@ -135,7 +134,7 @@ if (q.get("mode") === "top") {
   const i = X.rank.findIndex(r => r.id === q.get("id")), r = X.rank[i];
   card.innerHTML = `<div class="tc">
     <div class="top"><img class="logo" src="../../site/assets/logo/yosou_banzuke.png" alt="予想番付"></div>
-    <div class="one"><div class="hd"><div class="rk"><b>${i + 1}<small>位</small></b><span>${X.rank.length}人中</span></div><img class="ava" src="${logo(r.id)}"></div>
+    <div class="one"><div class="hd"><div class="rk"><b>${i + 1}<small>位</small></b></div><img class="ava" src="${logo(r.id)}"></div>
       <div class="nm">${esc(r.name)}</div>
       <div class="lb">勝敗予想 的中率</div>
       <div class="rate">${r.rate.toFixed(1)}<small>%</small></div>
