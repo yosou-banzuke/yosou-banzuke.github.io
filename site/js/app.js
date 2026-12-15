@@ -358,13 +358,14 @@
       </div>`;
   };
 
-  // ---------- いちばん下の案内（12/9 公開：利用規約・プライバシー・お問い合わせ） ----------
+  // ---------- いちばん下の案内（12/9 公開：利用規約・プライバシー・お問い合わせ／12/15 Gaku「スクショなども自由とサイト内どこかに」） ----------
   // 全ページ共通。管理画面には出さない
   window.renderFooter = function () {
     if (document.getElementById("site-foot") || /admin\.html$/.test(location.pathname)) return;
     const f = document.createElement("footer");
     f.id = "site-foot"; f.className = "site-foot";
     f.innerHTML = `<nav><a href="philosophy.html">予想番付について</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav>
+      <p class="sf-free">スクショ・画像・数字は、動画・サムネ・SNS投稿などに自由に使ってください。連絡はいりません（<a href="terms.html#free">くわしく</a>）。</p>
       <p>非公式のファンサイトです。RIZIN FIGHTING FEDERATION・選手・所属先とは関係ありません。</p>
       <p class="sf-c">© 予想番付 運営</p>`;
     document.body.appendChild(f);

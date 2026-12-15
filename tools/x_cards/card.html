@@ -52,6 +52,23 @@
   .rc .cta { margin:0 -56px; background:var(--red); padding:16px 56px; display:flex; justify-content:space-between; align-items:center; }
   .rc .cta .q { font-size:36px; font-weight:900; }
   .rc .cta .s { font-size:19px; font-weight:700; text-align:right; line-height:1.4; }
+  /* 1人分の通算成績（?mode=one&id=m_yt_xxx・1200x675）12/15 Gaku「有名YouTuberの通算勝敗的中率もそれぞれどんどん上げていこう」 */
+  .oc { position:relative; width:1200px; height:675px; padding:36px 64px 0; display:flex; flex-direction:column;
+        background:radial-gradient(800px 480px at 30% 55%, #2a0d12 0%, var(--bg) 70%); border-top:8px solid var(--red); }
+  .oc .top { display:flex; justify-content:space-between; align-items:center; }
+  .oc .logo { height:40px; }
+  .oc .tag { font-family:Anton; font-size:28px; letter-spacing:.08em; color:var(--mute); }
+  .oc .mid { flex:1; display:flex; align-items:center; gap:56px; }
+  .oc .ava { width:260px; height:260px; border-radius:50%; object-fit:cover; border:6px solid var(--gold); background:#fff; flex:none; }
+  .oc .nm { font-size:58px; font-weight:900; line-height:1.15; }
+  .oc .lb { margin-top:18px; font-size:22px; font-weight:700; color:var(--mute); }
+  .oc .rate { font-family:Anton; font-size:150px; line-height:1; margin-top:4px; }
+  .oc .rate small { font-size:60px; }
+  .oc .sub { margin-top:8px; font-size:26px; font-weight:900; }
+  .oc .sub b { color:var(--gold); }
+  .oc .cta { margin:0 -64px; background:var(--red); padding:16px 64px; display:flex; justify-content:space-between; align-items:center; }
+  .oc .cta .q { font-size:34px; font-weight:900; }
+  .oc .cta .s { font-size:19px; font-weight:700; text-align:right; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -67,7 +84,17 @@ const METHOD = { KO:"KO", SUB:"一本", DEC:"判定" };
 const logo = id => `logos/${id}.jpg`;
 const card = document.getElementById("card");
 
-if (q.get("mode") === "rank") {
+if (q.get("mode") === "one") {
+  const i = X.rank.findIndex(r => r.id === q.get("id")), r = X.rank[i];
+  card.innerHTML = `<div class="oc">
+    <div class="top"><img class="logo" src="../../site/assets/logo/yosou_banzuke.png" alt="予想番付"><div class="tag">PREDICTOR</div></div>
+    <div class="mid"><img class="ava" src="${logo(r.id)}">
+      <div><div class="nm">${esc(r.name)}</div>
+        <div class="lb">公開されている過去の予想動画を遡って集計した、勝敗予想の的中率</div>
+        <div class="rate">${r.rate.toFixed(1)}<small>%</small></div>
+        <div class="sub">${r.n}試合　<b>${X.rank.length}人中${i + 1}位</b></div></div></div>
+    <div class="cta"><div class="q">あなたは、何%当てられる？</div><div class="s">予想番付｜無料・賭けなし<br>${URL_SHORT}</div></div></div>`;
+} else if (q.get("mode") === "rank") {
   const rows = X.rank.map((r, i) => `<div class="row"><span class="no">${i + 1}</span><img src="${logo(r.id)}">
     <span class="nm">${esc(r.name)}</span><span class="pc">${r.rate.toFixed(1)}%<small>${r.n}試合</small></span></div>`).join("");
   card.innerHTML = `<div class="rc">
