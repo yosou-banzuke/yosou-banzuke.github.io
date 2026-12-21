@@ -62,7 +62,9 @@ for p in preds:
 # ランキングに出さない予想者（app.js の RANK_HIDDEN）は画像にも出さない＝サイトの順位と食い違わせない（12/9）
 app = open(os.path.join(SITE, "js", "app.js"), encoding="utf-8").read()
 hidden = set(re.findall(r'"(m_[A-Za-z0-9_]+)"', re.search(r"RANK_HIDDEN\s*=\s*\[([^\]]*)\]", app).group(1)))
-rank = sorted((r for r in rates.values() if r["id"] not in hidden), key=lambda x: (-x["rate"], -x["n"]))
+# ランクインは通算20試合から（サイトの rankMin と同じ）。12/22 武田光司（16試合）が画像のTOP3に出たので揃えた
+RANK_MIN = 20
+rank = sorted((r for r in rates.values() if r["id"] not in hidden and r["n"] >= RANK_MIN), key=lambda x: (-x["rate"], -x["hit"]))
 with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as fp:
     fp.write("window.XDATA=" + json.dumps({"picks": picks, "rank": rank}, ensure_ascii=False) + ";\n")
 print(f"picks: {sum(len(v) for v in picks.values())}件／{len(picks)}試合　rank: {len(rank)}人")
