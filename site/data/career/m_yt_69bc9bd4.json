@@ -3,10 +3,23 @@
  "name": "久保優太",
  "color": "#bfef45",
  "channel": "久保優太ちゃんねる",
- "generated": "2026-12-18",
- "videos": 18,
+ "generated": "2026-12-22",
+ "videos": 22,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
+  {
+   "event": "RIZIN.40",
+   "date": "2022-12-31",
+   "no": 15,
+   "f1": "ホベルト・サトシ・ソウザ",
+   "f2": "AJ・マッキー",
+   "pick": "AJ・マッキー",
+   "pick_method": "不明",
+   "winner": "AJ・マッキー",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
   {
    "event": "RIZIN.46",
    "date": "2024-04-29",
@@ -255,6 +268,84 @@
    "how": false
   },
   {
+   "event": "RIZIN in KOREA",
+   "date": "2025-05-31",
+   "no": 8,
+   "f1": "シン・ユリ",
+   "f2": "ケイト・ロータス",
+   "pick": "ケイト・ロータス",
+   "pick_method": "判定",
+   "winner": "ケイト・ロータス",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN in KOREA",
+   "date": "2025-05-31",
+   "no": 10,
+   "f1": "キム・スーチョル",
+   "f2": "佐藤将光",
+   "pick": "佐藤将光",
+   "pick_method": "判定",
+   "winner": "佐藤将光",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN in KOREA",
+   "date": "2025-05-31",
+   "no": 11,
+   "f1": "キ・ウォンビン",
+   "f2": "ホベルト・サトシ・ソウザ",
+   "pick": "ホベルト・サトシ・ソウザ",
+   "pick_method": "不明",
+   "winner": "ホベルト・サトシ・ソウザ",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 11",
+   "date": "2025-06-14",
+   "no": 7,
+   "f1": "ソルト",
+   "f2": "万智",
+   "pick": "万智",
+   "pick_method": "一本",
+   "winner": "万智",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 11",
+   "date": "2025-06-14",
+   "no": 11,
+   "f1": "ビクター・コレスニック",
+   "f2": "SASUKE",
+   "pick": "ビクター・コレスニック",
+   "pick_method": "KO",
+   "winner": "ビクター・コレスニック",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK 11",
+   "date": "2025-06-14",
+   "no": 15,
+   "f1": "ヴガール・ケラモフ",
+   "f2": "木村柊也",
+   "pick": "木村柊也",
+   "pick_method": "不明",
+   "winner": "ヴガール・ケラモフ",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN.51",
    "date": "2025-09-28",
    "no": 1,
@@ -413,6 +504,110 @@
   {
    "event": "RIZIN.52",
    "date": "2026-03-07",
+   "no": 1,
+   "f1": "NOEL",
+   "f2": "イ・ボミ",
+   "pick": "NOEL",
+   "pick_method": "不明",
+   "winner": "NOEL",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 2,
+   "f1": "新井丈",
+   "f2": "イ・ジョンヒョン",
+   "pick": "新井丈",
+   "pick_method": "不明",
+   "winner": "イ・ジョンヒョン",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 3,
+   "f1": "征矢貴",
+   "f2": "トニー・ララミー",
+   "pick": "征矢貴",
+   "pick_method": "KO",
+   "winner": "トニー・ララミー",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 4,
+   "f1": "佐藤将光",
+   "f2": "ジョン・スウィーニー",
+   "pick": "佐藤将光",
+   "pick_method": "不明",
+   "winner": "佐藤将光",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 6,
+   "f1": "所英男",
+   "f2": "鹿志村仁之介",
+   "pick": "所英男",
+   "pick_method": "不明",
+   "winner": "鹿志村仁之介",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 7,
+   "f1": "伊藤裕樹",
+   "f2": "カルロス・モタ",
+   "pick": "伊藤裕樹",
+   "pick_method": "不明",
+   "winner": "伊藤裕樹",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 8,
+   "f1": "大島沙緒里",
+   "f2": "ケイト・ロータス",
+   "pick": "大島沙緒里",
+   "pick_method": "不明",
+   "winner": "大島沙緒里",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 11,
+   "f1": "ルイス・グスタボ",
+   "f2": "桜庭大世",
+   "pick": "ルイス・グスタボ",
+   "pick_method": "不明",
+   "winner": "ルイス・グスタボ",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
    "no": 12,
    "f1": "秋元強真",
    "f2": "パッチー・ミックス",
@@ -467,6 +662,9 @@
   }
  ],
  "event_videos": {
+  "RIZIN.40": [
+   "https://www.youtube.com/watch?v=MqmmGgRug7w"
+  ],
   "RIZIN.46": [
    "https://www.youtube.com/watch?v=2ieZMCzWzxg"
   ],
@@ -485,6 +683,12 @@
    "https://www.youtube.com/watch?v=Wz5N_UGGEvg",
    "https://www.youtube.com/watch?v=mvbKQMvWU4M"
   ],
+  "RIZIN in KOREA": [
+   "https://www.youtube.com/watch?v=Kcu6B6DUwjU"
+  ],
+  "RIZIN LANDMARK 11": [
+   "https://www.youtube.com/watch?v=Th3KHVuuBA0"
+  ],
   "RIZIN.51": [
    "https://www.youtube.com/watch?v=Q1iLk07EmdM",
    "https://www.youtube.com/watch?v=ZYQ-2Sixc28",
@@ -497,6 +701,7 @@
    "https://www.youtube.com/watch?v=a0gC5HIIV3M"
   ],
   "RIZIN.52": [
+   "https://www.youtube.com/watch?v=oXQNLtHuc9s",
    "https://www.youtube.com/watch?v=t15Xlaa3o4E"
   ],
   "RIZIN LANDMARK 15": [

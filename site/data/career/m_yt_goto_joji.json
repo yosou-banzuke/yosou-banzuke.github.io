@@ -1,0 +1,212 @@
+{
+ "member_id": "m_yt_goto_joji",
+ "name": "後藤丈治",
+ "color": "#20b2aa",
+ "channel": "RIZIN公式の事前番組・ゲスト出演",
+ "generated": "2026-12-22",
+ "videos": 6,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 8,
+   "f1": "大島沙緒里",
+   "f2": "ケイト・ロータス",
+   "pick": "ケイト・ロータス",
+   "pick_method": "判定",
+   "winner": "大島沙緒里",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 9,
+   "f1": "ビクター・コレスニック",
+   "f2": "武田光司",
+   "pick": "ビクター・コレスニック",
+   "pick_method": "判定",
+   "winner": "武田光司",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 11,
+   "f1": "ルイス・グスタボ",
+   "f2": "桜庭大世",
+   "pick": "桜庭大世",
+   "pick_method": "一本",
+   "winner": "ルイス・グスタボ",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 12,
+   "f1": "秋元強真",
+   "f2": "パッチー・ミックス",
+   "pick": "パッチー・ミックス",
+   "pick_method": "一本",
+   "winner": "秋元強真",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 3,
+   "f1": "ジョリー",
+   "f2": "児玉兼慎",
+   "pick": "ジョリー",
+   "pick_method": "一本",
+   "winner": "ジョリー",
+   "method": "SUB",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 4,
+   "f1": "ダイキ・ライトイヤー",
+   "f2": "梅野源治",
+   "pick": "ダイキ・ライトイヤー",
+   "pick_method": "判定",
+   "winner": "ダイキ・ライトイヤー",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 5,
+   "f1": "松嶋こよみ",
+   "f2": "ライアン・カファロ",
+   "pick": "ライアン・カファロ",
+   "pick_method": "判定",
+   "winner": "ライアン・カファロ",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 7,
+   "f1": "ケイト・ロータス",
+   "f2": "ケイティ・ペレス",
+   "pick": "ケイト・ロータス",
+   "pick_method": "判定",
+   "winner": "ケイト・ロータス",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 8,
+   "f1": "太田忍",
+   "f2": "金太郎",
+   "pick": "金太郎",
+   "pick_method": "判定",
+   "winner": "太田忍",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 9,
+   "f1": "高木凌",
+   "f2": "リー・カイウェン",
+   "pick": "高木凌",
+   "pick_method": "判定",
+   "winner": "高木凌",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 3,
+   "f1": "ヴガール・ケラモフ",
+   "f2": "高木凌",
+   "pick": "ヴガール・ケラモフ",
+   "pick_method": "判定",
+   "winner": "ヴガール・ケラモフ",
+   "method": "DEC",
+   "hit": true,
+   "how": true,
+   "portal_event": "ev_cho5"
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 6,
+   "f1": "カルシャガ・ダウトベック",
+   "f2": "平本蓮",
+   "pick": "平本蓮",
+   "pick_method": "不明",
+   "winner": "平本蓮",
+   "method": "DEC",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_cho5"
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 7,
+   "f1": "朝倉未来",
+   "f2": "青木真也",
+   "pick": "青木真也",
+   "pick_method": "一本",
+   "winner": "朝倉未来",
+   "method": "KO",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_cho5"
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 8,
+   "f1": "ラジャブアリ・シェイドゥラエフ",
+   "f2": "AJ・マッキー",
+   "pick": "ラジャブアリ・シェイドゥラエフ",
+   "pick_method": "不明",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "DEC",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_cho5"
+  }
+ ],
+ "event_videos": {
+  "RIZIN.52": [
+   "https://www.youtube.com/watch?v=38b_ruvYoCs",
+   "https://www.youtube.com/watch?v=lRu5CVJBqFI"
+  ],
+  "RIZIN.53": [
+   "https://www.youtube.com/watch?v=RfF2950EtgY",
+   "https://www.youtube.com/watch?v=z278IdbQQvk"
+  ],
+  "超RIZIN.5 浪速の超復活祭り": [
+   "https://www.youtube.com/watch?v=sCU8dMcFcHs",
+   "https://www.youtube.com/watch?v=vPP47fb0TNY"
+  ]
+ },
+ "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"
+}

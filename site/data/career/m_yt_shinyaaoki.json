@@ -3,8 +3,8 @@
  "name": "青木真也",
  "color": "#268bd2",
  "channel": "青木真也 [ SHINYA AOKI ] チャンネル",
- "generated": "2026-12-18",
- "videos": 28,
+ "generated": "2026-12-22",
+ "videos": 34,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -229,6 +229,19 @@
    "how": false
   },
   {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 15,
+   "f1": "クレベル・コイケ",
+   "f2": "朝倉未来",
+   "pick": "朝倉未来",
+   "pick_method": "判定",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
    "event": "RIZIN.51",
    "date": "2025-09-28",
    "no": 5,
@@ -387,6 +400,19 @@
   {
    "event": "RIZIN LANDMARK 12",
    "date": "2025-11-03",
+   "no": 8,
+   "f1": "中島太一",
+   "f2": "後藤丈治",
+   "pick": "後藤丈治",
+   "pick_method": "判定",
+   "winner": "後藤丈治",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 12",
+   "date": "2025-11-03",
    "no": 9,
    "f1": "宇佐美正パトリック",
    "f2": "桜庭大世",
@@ -491,6 +517,32 @@
   {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
+   "no": 8,
+   "f1": "福田龍彌",
+   "f2": "安藤達也",
+   "pick": "安藤達也",
+   "pick_method": "判定",
+   "winner": "福田龍彌",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 9,
+   "f1": "クレベル・コイケ",
+   "f2": "ヴガール・ケラモフ",
+   "pick": "ヴガール・ケラモフ",
+   "pick_method": "判定",
+   "winner": "クレベル・コイケ",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
    "no": 10,
    "f1": "伊澤星花",
    "f2": "RENA",
@@ -511,6 +563,19 @@
    "pick_method": "判定",
    "winner": "ダニー・サバテロ",
    "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 12,
+   "f1": "ホベルト・サトシ・ソウザ",
+   "f2": "イルホム・ノジモフ",
+   "pick": "ホベルト・サトシ・ソウザ",
+   "pick_method": "一本",
+   "winner": "イルホム・ノジモフ",
+   "method": "KO",
    "hit": false,
    "how": false
   },
@@ -614,6 +679,19 @@
    "pick": "ルイス・グスタボ",
    "pick_method": "不明",
    "winner": "ルイス・グスタボ",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 12,
+   "f1": "秋元強真",
+   "f2": "パッチー・ミックス",
+   "pick": "秋元強真",
+   "pick_method": "不明",
+   "winner": "秋元強真",
    "method": "KO",
    "hit": true,
    "how": false
@@ -936,6 +1014,34 @@
    "hit": false,
    "how": false,
    "portal_event": "ev_lm16"
+  },
+  {
+   "event": "RIZIN LANDMARK 16",
+   "date": "2026-10-03",
+   "no": 8,
+   "f1": "ビクター・コレスニック",
+   "f2": "松嶋こよみ",
+   "pick": "松嶋こよみ",
+   "pick_method": "KO",
+   "winner": "ビクター・コレスニック",
+   "method": "KO",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_lm16"
+  },
+  {
+   "event": "RIZIN LANDMARK 16",
+   "date": "2026-10-03",
+   "no": 9,
+   "f1": "堀江圭功",
+   "f2": "宇佐美正パトリック",
+   "pick": "堀江圭功",
+   "pick_method": "不明",
+   "winner": "堀江圭功",
+   "method": "KO",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_lm16"
   }
  ],
  "event_videos": {
@@ -945,6 +1051,7 @@
   ],
   "超RIZIN.4 真夏の喧嘩祭り": [
    "https://www.youtube.com/watch?v=EGjy9Q92avg",
+   "https://www.youtube.com/watch?v=a-xA1VAhtrA",
    "https://www.youtube.com/watch?v=oR0igCB59Hc"
   ],
   "RIZIN.51": [
@@ -955,11 +1062,14 @@
   "RIZIN LANDMARK 12": [
    "https://www.youtube.com/watch?v=0YysR2bjjxY",
    "https://www.youtube.com/watch?v=S5fkBNv8PpU",
+   "https://www.youtube.com/watch?v=WRavy9ZD6cI",
    "https://www.youtube.com/watch?v=jVAV5LOcrX0"
   ],
   "RIZIN 師走の超強者祭り": [
    "https://www.youtube.com/watch?v=76sc-G-HQe4",
-   "https://www.youtube.com/watch?v=8zO51ZVcS00"
+   "https://www.youtube.com/watch?v=8zO51ZVcS00",
+   "https://www.youtube.com/watch?v=abmztlqAtb0",
+   "https://www.youtube.com/watch?v=ij9YJX1OYes"
   ],
   "RIZIN.52": [
    "https://www.youtube.com/watch?v=0eFSLog8Mko",
@@ -967,6 +1077,7 @@
    "https://www.youtube.com/watch?v=57VFJsQ-emw",
    "https://www.youtube.com/watch?v=8aCymfn3jD8",
    "https://www.youtube.com/watch?v=h8hCo9MhDo8",
+   "https://www.youtube.com/watch?v=lRu5CVJBqFI",
    "https://www.youtube.com/watch?v=yw6ASczThBA"
   ],
   "RIZIN LANDMARK 13": [
@@ -987,7 +1098,8 @@
    "https://www.youtube.com/watch?v=J9PUPUrtnHw"
   ],
   "RIZIN LANDMARK 16": [
-   "https://www.youtube.com/watch?v=CtS_DyDxdCE"
+   "https://www.youtube.com/watch?v=CtS_DyDxdCE",
+   "https://www.youtube.com/watch?v=E_u2NpgLjQg"
   ]
  }
 }

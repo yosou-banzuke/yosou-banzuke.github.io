@@ -3,8 +3,8 @@
  "name": "堀口恭司",
  "color": "#daa520",
  "channel": "Kyoji Horiguchi",
- "generated": "2026-12-18",
- "videos": 14,
+ "generated": "2026-12-22",
+ "videos": 16,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -240,6 +240,32 @@
    "method": "SUB",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN.42",
+   "date": "2023-05-06",
+   "no": 12,
+   "f1": "井上直樹",
+   "f2": "フアン・アーチュレッタ",
+   "pick": "フアン・アーチュレッタ",
+   "pick_method": "判定",
+   "winner": "フアン・アーチュレッタ",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.42",
+   "date": "2023-05-06",
+   "no": 13,
+   "f1": "朝倉海",
+   "f2": "元谷友貴",
+   "pick": "朝倉海",
+   "pick_method": "不明",
+   "winner": "朝倉海",
+   "method": "KO",
+   "hit": true,
+   "how": false
   },
   {
    "event": "RIZIN.47",
@@ -773,11 +799,11 @@
    "f1": "朝倉未来",
    "f2": "青木真也",
    "pick": "朝倉未来",
-   "pick_method": "不明",
+   "pick_method": "KO",
    "winner": "朝倉未来",
    "method": "KO",
    "hit": true,
-   "how": false,
+   "how": true,
    "portal_event": "ev_cho5"
   },
   {
@@ -811,6 +837,9 @@
   "RIZIN.39": [
    "https://www.youtube.com/watch?v=8InpRmZpafU"
   ],
+  "RIZIN.42": [
+   "https://www.youtube.com/watch?v=yzHNKhkee3k"
+  ],
   "RIZIN.47": [
    "https://www.youtube.com/watch?v=pvoxn1ES85c"
   ],
@@ -836,7 +865,8 @@
    "https://www.youtube.com/watch?v=yxcGLv1Gm0M"
   ],
   "超RIZIN.5 浪速の超復活祭り": [
-   "https://www.youtube.com/watch?v=t6u5j3cksC8"
+   "https://www.youtube.com/watch?v=t6u5j3cksC8",
+   "https://www.youtube.com/watch?v=vPP47fb0TNY"
   ]
  }
 }

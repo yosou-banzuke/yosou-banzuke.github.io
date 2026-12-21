@@ -3,8 +3,8 @@
  "name": "ジョビン",
  "color": "#00cec9",
  "channel": "ジョビンチャンネル",
- "generated": "2026-12-18",
- "videos": 73,
+ "generated": "2026-12-22",
+ "videos": 90,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -786,6 +786,19 @@
    "method": "DEC",
    "hit": true,
    "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
+   "no": 4,
+   "f1": "朝倉未来",
+   "f2": "萩原京平",
+   "pick": "朝倉未来",
+   "pick_method": "判定",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": true,
+   "how": true
   },
   {
    "event": "RIZIN.31",
@@ -3641,7 +3654,7 @@
    "f1": "中島太一",
    "f2": "キム・スーチョル",
    "pick": "キム・スーチョル",
-   "pick_method": "一本",
+   "pick_method": "不明",
    "winner": "キム・スーチョル",
    "method": "KO",
    "hit": true,
@@ -4041,12 +4054,12 @@
    "event": "RIZIN LANDMARK 10",
    "date": "2024-11-17",
    "no": 2,
-   "f1": "TATSUMI",
-   "f2": "平松翔",
-   "pick": "平松翔",
-   "pick_method": "KO",
-   "winner": "平松翔",
-   "method": "KO",
+   "f1": "アランヤマニハ",
+   "f2": "山本聖悟",
+   "pick": "アランヤマニハ",
+   "pick_method": "一本",
+   "winner": "アランヤマニハ",
+   "method": "SUB",
    "hit": true,
    "how": true
   },
@@ -4067,14 +4080,14 @@
    "event": "RIZIN LANDMARK 10",
    "date": "2024-11-17",
    "no": 4,
-   "f1": "窪田泰斗",
-   "f2": "日比野純也",
-   "pick": "窪田泰斗",
+   "f1": "村元友太郎",
+   "f2": "トニー・ララミー",
+   "pick": "トニー・ララミー",
    "pick_method": "判定",
-   "winner": "窪田泰斗",
-   "method": "KO",
+   "winner": "トニー・ララミー",
+   "method": "DEC",
    "hit": true,
-   "how": false
+   "how": true
   },
   {
    "event": "RIZIN LANDMARK 10",
@@ -4114,6 +4127,19 @@
    "method": "KO",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK 10",
+   "date": "2024-11-17",
+   "no": 8,
+   "f1": "鈴木博昭",
+   "f2": "秋元強真",
+   "pick": "鈴木博昭",
+   "pick_method": "不明",
+   "winner": "秋元強真",
+   "method": "DEC",
+   "hit": false,
+   "how": false
   },
   {
    "event": "RIZIN LANDMARK 10",
@@ -4964,11 +4990,11 @@
    "event": "超RIZIN.4 真夏の喧嘩祭り",
    "date": "2025-07-27",
    "no": 1,
-   "f1": "大雅",
-   "f2": "栗秋祥梧",
-   "pick": "栗秋祥梧",
-   "pick_method": "KO",
-   "winner": "栗秋祥梧",
+   "f1": "元谷友貴",
+   "f2": "ヒロヤ",
+   "pick": "元谷友貴",
+   "pick_method": "一本",
+   "winner": "元谷友貴",
    "method": "DEC",
    "hit": true,
    "how": false
@@ -5873,6 +5899,19 @@
   {
    "event": "RIZIN LANDMARK 13",
    "date": "2026-04-12",
+   "no": 6,
+   "f1": "神龍誠",
+   "f2": "エンカジムーロ・ズールー",
+   "pick": "神龍誠",
+   "pick_method": "判定",
+   "winner": "神龍誠",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 13",
+   "date": "2026-04-12",
    "no": 8,
    "f1": "福田龍彌",
    "f2": "アジズベク・テミロフ",
@@ -6139,6 +6178,19 @@
    "pick": "トニー・ララミー",
    "pick_method": "判定",
    "winner": "トニー・ララミー",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK 14",
+   "date": "2026-06-06",
+   "no": 8,
+   "f1": "扇久保博正",
+   "f2": "神龍誠",
+   "pick": "神龍誠",
+   "pick_method": "判定",
+   "winner": "神龍誠",
    "method": "DEC",
    "hit": true,
    "how": true
@@ -6654,7 +6706,7 @@
    "f1": "堀江圭功",
    "f2": "宇佐美正パトリック",
    "pick": "堀江圭功",
-   "pick_method": "一本",
+   "pick_method": "不明",
    "winner": "堀江圭功",
    "method": "KO",
    "hit": true,
@@ -6687,6 +6739,9 @@
   ],
   "RIZIN.30": [
    "https://www.youtube.com/watch?v=Sflzw24_Piw"
+  ],
+  "RIZIN LANDMARK vol.1": [
+   "https://www.youtube.com/watch?v=J7HkLtj3LBs"
   ],
   "RIZIN.31": [
    "https://www.youtube.com/watch?v=M0G0XvWTqag"
@@ -6773,7 +6828,8 @@
    "https://www.youtube.com/watch?v=o95RknRDaaw"
   ],
   "RIZIN.46": [
-   "https://www.youtube.com/watch?v=2t83Hrg1InY"
+   "https://www.youtube.com/watch?v=2t83Hrg1InY",
+   "https://www.youtube.com/watch?v=DM1sfHMkpFo"
   ],
   "RIZIN.47": [
    "https://www.youtube.com/watch?v=1EP1EOLHwFI"
@@ -6789,15 +6845,22 @@
    "https://www.youtube.com/watch?v=jiDLTU7k-2c"
   ],
   "RIZIN LANDMARK 10": [
+   "https://www.youtube.com/watch?v=AlERolJv2I8",
+   "https://www.youtube.com/watch?v=OFeFOSGeUro",
    "https://www.youtube.com/watch?v=P0rYNlxl5cA",
-   "https://www.youtube.com/watch?v=pToeQdKpJLY"
+   "https://www.youtube.com/watch?v=Sa1fH7IxW-M",
+   "https://www.youtube.com/watch?v=pToeQdKpJLY",
+   "https://www.youtube.com/watch?v=rMaE3xB615k"
   ],
   "RIZIN.49": [
+   "https://www.youtube.com/watch?v=Bm4QDW3THeM",
+   "https://www.youtube.com/watch?v=LRgO7BEgeLk",
    "https://www.youtube.com/watch?v=as_ot9pNXIs",
    "https://www.youtube.com/watch?v=c8FjtfpfOcY",
    "https://www.youtube.com/watch?v=kzanB0J4324"
   ],
   "RIZIN.50": [
+   "https://www.youtube.com/watch?v=7sY77Nfj79Y",
    "https://www.youtube.com/watch?v=Lpr-EHE3KJo"
   ],
   "RIZIN男祭り": [
@@ -6811,6 +6874,8 @@
    "https://www.youtube.com/watch?v=kG1E1Goe63E"
   ],
   "超RIZIN.4 真夏の喧嘩祭り": [
+   "https://www.youtube.com/watch?v=FiAuNWoANas",
+   "https://www.youtube.com/watch?v=Yx0f7KNXxJc",
    "https://www.youtube.com/watch?v=gaBN27I42LM",
    "https://www.youtube.com/watch?v=oE3HUhR9nN0"
   ],
@@ -6818,21 +6883,25 @@
    "https://www.youtube.com/watch?v=8Wtg0nsnKZ0"
   ],
   "RIZIN LANDMARK 12": [
+   "https://www.youtube.com/watch?v=6iOoImgtqkM",
    "https://www.youtube.com/watch?v=zIyOekApt_c"
   ],
   "RIZIN 師走の超強者祭り": [
+   "https://www.youtube.com/watch?v=VUDyNoLwS_Q",
    "https://www.youtube.com/watch?v=f5lzFlc12P4"
   ],
   "RIZIN.52": [
    "https://www.youtube.com/watch?v=SQLkC1kpfcs"
   ],
   "RIZIN LANDMARK 13": [
+   "https://www.youtube.com/watch?v=RSn4QF4YtJw",
    "https://www.youtube.com/watch?v=TsrUKvM6JB0"
   ],
   "RIZIN.53": [
    "https://www.youtube.com/watch?v=FGrPRyJSBgk"
   ],
   "RIZIN LANDMARK 14": [
+   "https://www.youtube.com/watch?v=5hmcb_JawnA",
    "https://www.youtube.com/watch?v=8j1CKa-hk9Q"
   ],
   "RIZIN LANDMARK 15": [
@@ -6842,11 +6911,13 @@
    "https://www.youtube.com/watch?v=QJpIbNoiY04"
   ],
   "超RIZIN.5 浪速の超復活祭り": [
+   "https://www.youtube.com/watch?v=2bX51j2S1PY",
+   "https://www.youtube.com/watch?v=Bak0WzXt8ns",
    "https://www.youtube.com/watch?v=hCTW74wVyYQ"
   ],
   "RIZIN LANDMARK 16": [
-   "https://www.youtube.com/watch?v=v0WE--F1nsI",
-   "https://www.youtube.com/watch?v=vyzUeZiVcZA"
+   "https://www.youtube.com/watch?v=XyfL1hlNgEE",
+   "https://www.youtube.com/watch?v=v0WE--F1nsI"
   ]
  }
 }

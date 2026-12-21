@@ -3,8 +3,8 @@
  "name": "秋元強真",
  "color": "#6c5ce7",
  "channel": "秋元強真 Kyoma Akimoto",
- "generated": "2026-12-18",
- "videos": 18,
+ "generated": "2026-12-22",
+ "videos": 19,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -1761,7 +1761,8 @@
    "https://www.youtube.com/watch?v=5DA2YLfzbp8"
   ],
   "RIZIN男祭り": [
-   "https://www.youtube.com/watch?v=JqPpWwf6bsA"
+   "https://www.youtube.com/watch?v=JqPpWwf6bsA",
+   "https://www.youtube.com/watch?v=POK3FDBKoVk"
   ],
   "RIZIN in KOREA": [
    "https://www.youtube.com/watch?v=OjxgZeWDcTs"

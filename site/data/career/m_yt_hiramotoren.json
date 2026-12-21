@@ -1,0 +1,153 @@
+{
+ "member_id": "m_yt_hiramotoren",
+ "name": "平本蓮",
+ "color": "#9a6324",
+ "channel": "RIZIN公式の事前番組・ゲスト出演",
+ "generated": "2026-12-22",
+ "videos": 7,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 8,
+   "f1": "斎藤裕",
+   "f2": "平本蓮",
+   "pick": "平本蓮",
+   "pick_method": "不明",
+   "winner": "斎藤裕",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.46",
+   "date": "2024-04-29",
+   "no": 10,
+   "f1": "鈴木千裕",
+   "f2": "金原正徳",
+   "pick": "金原正徳",
+   "pick_method": "不明",
+   "winner": "鈴木千裕",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.47",
+   "date": "2024-06-09",
+   "no": 9,
+   "f1": "堀口恭司",
+   "f2": "セルジオ・ペティス",
+   "pick": "セルジオ・ペティス",
+   "pick_method": "不明",
+   "winner": "堀口恭司",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.50",
+   "date": "2025-03-30",
+   "no": 1,
+   "f1": "魚井フルスイング",
+   "f2": "赤田プレイボイ功輝",
+   "pick": "赤田プレイボイ功輝",
+   "pick_method": "不明",
+   "winner": "魚井フルスイング",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.50",
+   "date": "2025-03-30",
+   "no": 3,
+   "f1": "万智",
+   "f2": "パク・ソヨン",
+   "pick": "万智",
+   "pick_method": "不明",
+   "winner": "万智",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.50",
+   "date": "2025-03-30",
+   "no": 8,
+   "f1": "萩原京平",
+   "f2": "トビー・ミセッチ",
+   "pick": "萩原京平",
+   "pick_method": "不明",
+   "winner": "萩原京平",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 15,
+   "f1": "クレベル・コイケ",
+   "f2": "朝倉未来",
+   "pick": "クレベル・コイケ",
+   "pick_method": "不明",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 13",
+   "date": "2026-04-12",
+   "no": 12,
+   "f1": "ラジャブアリ・シェイドゥラエフ",
+   "f2": "久保優太",
+   "pick": "ラジャブアリ・シェイドゥラエフ",
+   "pick_method": "不明",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 6,
+   "f1": "カルシャガ・ダウトベック",
+   "f2": "平本蓮",
+   "pick": "平本蓮",
+   "pick_method": "不明",
+   "winner": "平本蓮",
+   "method": "DEC",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_cho5"
+  }
+ ],
+ "event_videos": {
+  "RIZIN LANDMARK 5": [
+   "https://www.youtube.com/watch?v=A3MQNY5qEFc"
+  ],
+  "RIZIN.46": [
+   "https://www.youtube.com/watch?v=gfcjhUNsXDo"
+  ],
+  "RIZIN.47": [
+   "https://www.youtube.com/watch?v=2mfH5k664PU"
+  ],
+  "RIZIN.50": [
+   "https://www.youtube.com/watch?v=m4dNC__6agQ"
+  ],
+  "超RIZIN.4 真夏の喧嘩祭り": [
+   "https://www.youtube.com/watch?v=QXIKzvDHAQ0"
+  ],
+  "RIZIN LANDMARK 13": [
+   "https://www.youtube.com/watch?v=rK1eDb3qGOs"
+  ],
+  "超RIZIN.5 浪速の超復活祭り": [
+   "https://www.youtube.com/watch?v=Zgo-nVipTEo"
+  ]
+ },
+ "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"
+}

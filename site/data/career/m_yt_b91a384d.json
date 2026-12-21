@@ -3,8 +3,8 @@
  "name": "ストラッサー起一",
  "color": "#42d4f4",
  "channel": "ストラッサー起一 [ストチャンネル]",
- "generated": "2026-12-18",
- "videos": 96,
+ "generated": "2026-12-22",
+ "videos": 101,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -318,6 +318,19 @@
    "method": "DEC",
    "hit": true,
    "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
+   "no": 4,
+   "f1": "朝倉未来",
+   "f2": "萩原京平",
+   "pick": "朝倉未来",
+   "pick_method": "判定",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": true,
+   "how": true
   },
   {
    "event": "RIZIN.31",
@@ -1206,6 +1219,19 @@
   {
    "event": "RIZIN.44",
    "date": "2023-09-24",
+   "no": 4,
+   "f1": "福田龍彌",
+   "f2": "山本アーセン",
+   "pick": "福田龍彌",
+   "pick_method": "判定",
+   "winner": "福田龍彌",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.44",
+   "date": "2023-09-24",
    "no": 5,
    "f1": "摩嶋一整",
    "f2": "横山武司",
@@ -1514,6 +1540,19 @@
    "method": "DEC",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN.46",
+   "date": "2024-04-29",
+   "no": 5,
+   "f1": "ベイノア",
+   "f2": "井上雄策",
+   "pick": "ベイノア",
+   "pick_method": "KO",
+   "winner": "ベイノア",
+   "method": "DEC",
+   "hit": true,
+   "how": false
   },
   {
    "event": "RIZIN.46",
@@ -2753,6 +2792,19 @@
   {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
+   "no": 2,
+   "f1": "雑賀達也",
+   "f2": "ベイノア",
+   "pick": "雑賀達也",
+   "pick_method": "判定",
+   "winner": "雑賀達也",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
    "no": 7,
    "f1": "秋元強真",
    "f2": "新居すぐる",
@@ -2762,6 +2814,19 @@
    "method": "KO",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 12,
+   "f1": "ホベルト・サトシ・ソウザ",
+   "f2": "イルホム・ノジモフ",
+   "pick": "ホベルト・サトシ・ソウザ",
+   "pick_method": "一本",
+   "winner": "イルホム・ノジモフ",
+   "method": "KO",
+   "hit": false,
+   "how": false
   },
   {
    "event": "RIZIN.52",
@@ -3288,6 +3353,9 @@
    "https://www.youtube.com/watch?v=p19tvZ5vrno",
    "https://www.youtube.com/watch?v=uR7jnMoky3M"
   ],
+  "RIZIN LANDMARK vol.1": [
+   "https://www.youtube.com/watch?v=_wohov1HB44"
+  ],
   "RIZIN.31": [
    "https://www.youtube.com/watch?v=L2-v5t60Z4Q",
    "https://www.youtube.com/watch?v=Qy5W2DQH0po"
@@ -3353,8 +3421,10 @@
    "https://www.youtube.com/watch?v=r89S44YgyUw"
   ],
   "RIZIN.44": [
+   "https://www.youtube.com/watch?v=48ZBRlyVYqA",
    "https://www.youtube.com/watch?v=BiqdqOcWIxA",
-   "https://www.youtube.com/watch?v=OseHDjRcSuQ"
+   "https://www.youtube.com/watch?v=OseHDjRcSuQ",
+   "https://www.youtube.com/watch?v=spY-6ZBS6S8"
   ],
   "RIZIN LANDMARK 6": [
    "https://www.youtube.com/watch?v=vs_faXMZkRs"
@@ -3371,6 +3441,7 @@
    "https://www.youtube.com/watch?v=dqaSAmhKygk"
   ],
   "RIZIN.46": [
+   "https://www.youtube.com/watch?v=4caiRFbcbJM",
    "https://www.youtube.com/watch?v=MhpuLMr16yk",
    "https://www.youtube.com/watch?v=zd6c_JQoreo"
   ],
@@ -3427,7 +3498,8 @@
    "https://www.youtube.com/watch?v=_3-Mz_eUwhs"
   ],
   "RIZIN 師走の超強者祭り": [
-   "https://www.youtube.com/watch?v=H73U3RuH4og"
+   "https://www.youtube.com/watch?v=H73U3RuH4og",
+   "https://www.youtube.com/watch?v=haMW7rau6h4"
   ],
   "RIZIN.52": [
    "https://www.youtube.com/watch?v=3Y6c9zyZ4yI",
