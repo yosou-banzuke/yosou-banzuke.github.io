@@ -99,6 +99,18 @@
   .ov .b:not(:last-child)::after { content:"›"; position:absolute; right:-17px; top:50%; transform:translateY(-55%); font-size:44px; font-weight:900; color:var(--gold); }
   .ov .ev { margin-top:22px; font-size:36px; font-weight:900; }
   .ov .ev b { color:var(--gold); }
+  /* 概要 v2（12/22 Gaku「スマホでのキャプチャを存分に使って。概念的すぎ。発想変えて」）＝実際の4画面を並べる */
+  .sc { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:34px; padding:22px 70px 20px; min-height:0; }
+  .sc .k { position:relative; display:flex; flex-direction:column; align-items:center; min-height:0; }
+  .sc .cap { display:flex; align-items:center; gap:10px; font-size:34px; font-weight:900; white-space:nowrap; margin-bottom:10px; }
+  .sc .cap i { font-style:normal; font-family:Anton; font-size:34px; width:50px; height:50px; border-radius:50%; background:var(--red);
+               display:flex; align-items:center; justify-content:center; flex:none; }
+  .sc .ph { flex:1; min-height:0; aspect-ratio:692/1210; border-radius:22px; overflow:hidden; border:5px solid #2c2c35;
+            box-shadow:0 16px 40px rgba(0,0,0,.6); background:#000; }
+  .sc .ph img { width:100%; height:100%; object-fit:cover; object-position:50% var(--y,0%); display:block; }
+  .sc .k:not(:last-child)::after { content:"›"; position:absolute; right:-30px; top:52%; font-size:64px; font-weight:900; color:var(--gold); }
+  .sc .tag { position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); background:var(--gold); color:#111; font-size:22px; font-weight:900;
+             padding:3px 12px; border-radius:6px; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -143,14 +155,11 @@ if (mode === "top3") {
       <div><div class="nm">${esc(r.name)}</div><div class="lb">勝敗予想 的中率</div>
         <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${NOTE_ONE}${FT}</div>`;
 } else if (mode === "howto" && q.get("s") === "0") {
-  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:46px">勝敗予想のしかた</div>${LOGO}</div>
-    <div class="ov"><div class="lead">格闘技の勝敗予想を、<br><em>無料・賭けなし</em>で。</div>
-      <div class="sub">当てた試合の数で、格闘家・YouTuberと同じ番付に並ぶ。</div>
-      <div class="fl"><div class="b"><div class="n">STEP 1</div><div class="t">名前を<br>決める</div></div>
-        <div class="b"><div class="n">STEP 2</div><div class="t">勝つ方を<br>タップ</div></div>
-        <div class="b opt"><div class="n">STEP 3</div><div class="t">決まり手は<br>おまけ</div></div>
-        <div class="b"><div class="n">STEP 4</div><div class="t">結果で<br>番付に</div></div></div>
-      <div class="ev">いま予想できる：<b>12/31 超RIZIN.6</b>（全19試合）</div></div>${FT}</div>`;
+  const K = [["名前を入れる", "s1_join.jpg", "38%"], ["勝つ方をタップ", "s2_pick.jpg", "0%"], ["決定を押す", "s3_ok.jpg", "100%"], ["番付に載る", "s5_rank.jpg", "62%"]];
+  const ks = K.map(([t, f, y], n) => `<div class="k"><div class="cap"><i>${n + 1}</i>${t}</div>
+      <div class="ph"><img style="--y:${y}" src="howto/${f}"></div></div>`).join("");
+  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:50px">勝敗予想は、<b style="font-family:'Noto Sans JP';font-weight:900;font-size:50px;margin-left:0">スマホでこれだけ。</b></div>${LOGO}</div>
+    <div class="sc">${ks}</div>${FT}</div>`;
 } else if (mode === "howto") {
   const S = {
     1: { st:"STEP 1", h:"名前を決めるだけ。<br><em>登録完了。</em>",
