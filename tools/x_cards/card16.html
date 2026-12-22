@@ -83,6 +83,22 @@
   .hw .ph img { height:100%; aspect-ratio:692/1498; object-fit:cover; object-position:top; border-radius:26px;
                 border:6px solid #2c2c35; box-shadow:0 18px 50px rgba(0,0,0,.6); display:block; }
   .hw .ph img.crop { object-position:50% var(--y, 0%); }
+  .nt { position:absolute; right:56px; bottom:94px; font-size:20px; font-weight:700; color:var(--mute); }
+  .al { padding-bottom:40px !important; }
+  /* 予想のしかた・概要（s=0）＝HOWTO投稿の1枚目 */
+  .ov { flex:1; display:flex; flex-direction:column; justify-content:center; padding:10px 56px 26px; }
+  .ov .lead { font-size:64px; font-weight:900; line-height:1.15; }
+  .ov .lead em { font-style:normal; color:var(--gold); }
+  .ov .sub { margin-top:12px; font-size:36px; font-weight:700; color:#d8d8e0; }
+  .ov .fl { margin-top:28px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .ov .b { position:relative; background:#1a1a21; border:2px solid #2c2c35; border-radius:16px; padding:18px 18px 20px; }
+  .ov .b .n { font-family:Anton; font-size:30px; letter-spacing:.06em; color:var(--red); }
+  .ov .b .t { margin-top:6px; font-size:36px; font-weight:900; line-height:1.2; }
+  .ov .b.opt { opacity:.62; border-style:dashed; }
+  .ov .b.opt .n { color:var(--mute); }
+  .ov .b:not(:last-child)::after { content:"›"; position:absolute; right:-17px; top:50%; transform:translateY(-55%); font-size:44px; font-weight:900; color:var(--gold); }
+  .ov .ev { margin-top:22px; font-size:36px; font-weight:900; }
+  .ov .ev b { color:var(--gold); }
 </style>
 </head>
 <body>
@@ -96,6 +112,12 @@ const FT = `<div class="ft"><div class="q">あなたも参加！ 無料、賭け
 const av = r => r.logo ?   // r.logo＝logos/ に画像がある（build_data.py が付ける）
   `<img class="av" src="logos/${r.id}.jpg">`
   : `<div class="av ini" style="--c:${esc(r.color || "#555")}">${esc(String(r.name).slice(0, 1))}</div>`;
+// 12/22 Gaku「取得先は恣意的に選んだ、他にもYouTuberはいると短く・※で小さく」
+// 一覧・TOP3・単体で言うことを変える（12/22 Gaku「ランキングと単体TOP3と文言変えないと筋通らない」「他にもたくさんは口語的すぎ」）
+const WHO = `運営が選定した格闘家・YouTuber ${X.rank.length}人`, ALL = "すべての予想者を網羅したものではありません。";
+const NOTE_ALL = `<div class="nt">※集計対象は、${WHO}です。${ALL}</div>`;
+const NOTE_TOP = `<div class="nt">※${WHO}の中での順位です。${ALL}</div>`;
+const NOTE_ONE = `<div class="nt">※順位は、${WHO}の中での順位です。</div>`;
 const pct = r => `${r.rate.toFixed(1)}<small>%</small>`;
 const HIT = r => `${r.n}試合中 ${r.hit}試合的中`;
 const card = document.getElementById("card");
@@ -107,19 +129,28 @@ if (mode === "top3") {
       <div class="nm${r.name.length > 7 ? " s" : ""}">${esc(r.name)}</div>
       <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div>`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl">勝敗予想 的中率<b>TOP3</b></div>${LOGO}</div>
-    <div class="t3">${ps}</div>${FT}</div>`;
+    <div class="t3">${ps}</div>${NOTE_TOP}${FT}</div>`;
 } else if (mode === "all") {
   const hl = q.get("hl");
   const rs = X.rank.map((r, i) => `<div class="r${r.id === hl ? " hl" : ""}"><span class="no">${i + 1}</span>${av(r)}
       <div class="who"><div class="nm${r.name.length > 6 ? " s" : ""}">${esc(r.name)}</div><div class="ht">${r.n}試合中 ${r.hit}的中</div></div><span class="pc">${r.rate.toFixed(1)}%</span></div>`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl">勝敗予想 的中率<b>RANKING</b></div>${LOGO}</div>
-    <div class="al">${rs}</div>${FT}</div>`;
+    <div class="al">${rs}</div>${NOTE_ALL}${FT}</div>`;
 } else if (mode === "one") {
   const i = X.rank.findIndex(r => r.id === q.get("id")), r = X.rank[i];
   card.innerHTML = `<div class="c"><div class="hd"><div></div>${LOGO}</div>
     <div class="on"><div class="l"><span class="rk">${i + 1}<small>位</small></span>${av(r)}</div>
       <div><div class="nm">${esc(r.name)}</div><div class="lb">勝敗予想 的中率</div>
-        <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${FT}</div>`;
+        <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${NOTE_ONE}${FT}</div>`;
+} else if (mode === "howto" && q.get("s") === "0") {
+  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:46px">勝敗予想のしかた</div>${LOGO}</div>
+    <div class="ov"><div class="lead">格闘技の勝敗予想を、<br><em>無料・賭けなし</em>で。</div>
+      <div class="sub">当てた試合の数で、格闘家・YouTuberと同じ番付に並ぶ。</div>
+      <div class="fl"><div class="b"><div class="n">STEP 1</div><div class="t">名前を<br>決める</div></div>
+        <div class="b"><div class="n">STEP 2</div><div class="t">勝つ方を<br>タップ</div></div>
+        <div class="b opt"><div class="n">STEP 3</div><div class="t">決まり手は<br>おまけ</div></div>
+        <div class="b"><div class="n">STEP 4</div><div class="t">結果で<br>番付に</div></div></div>
+      <div class="ev">いま予想できる：<b>12/31 超RIZIN.6</b>（全19試合）</div></div>${FT}</div>`;
 } else if (mode === "howto") {
   const S = {
     1: { st:"STEP 1", h:"名前を決めるだけ。<br><em>登録完了。</em>",
