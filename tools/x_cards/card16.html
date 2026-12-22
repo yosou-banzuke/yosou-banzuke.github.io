@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- X投稿用の横長画像（1280x720＝RIZIN公式の対戦カードと同じ大きさ・2倍で書き出し）。render16.sh が headless Chrome で撮る。
+     12/22 Gaku「ランキングビジュアル見直して。RIZINの対戦カードと同じサイズで。丸はいいけどロゴを赤で囲むのやめて」
+       「ユーザー向けに勝敗予想の操作方法を簡単にまとめた画像も欲しい。今Twitterは20枚投稿できる」
+     ?mode=top3            … 的中率TOP3
+     ?mode=all[&hl=<id>]   … 通算ランキング全員（hl＝その人の行を目立たせる）
+     ?mode=one&id=<id>     … 1人分
+     ?mode=howto&s=1..4    … 予想のしかた
+     文字の大きさ：スマホのXで横1280が約310ptに縮む（0.24倍）。読ませる文字は54px以上（＝約13pt）。全員の一覧だけは拡大して読む前提。
+     アイコンは丸だけ（縁取りなし）。 -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#e60012; --gold:#d4af37; --ink:#f4f4f6; --mute:#a6a6b0; --bg:#0b0b0e; --line:#2a2a33; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1280px; height:720px; background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; overflow:hidden; }
+  .c { position:relative; width:1280px; height:720px; display:flex; flex-direction:column;
+       background:radial-gradient(1100px 600px at 50% 40%, #2a0d12 0%, var(--bg) 72%); }
+  .hd { display:flex; align-items:center; justify-content:space-between; padding:34px 56px 0; }
+  .hd .logo { height:52px; display:block; }
+  .hd .ttl { font-size:58px; font-weight:900; line-height:1; }
+  .hd .ttl b { color:var(--gold); font-family:Anton; font-weight:400; font-size:66px; margin-left:12px; }
+  .ft { flex:none; height:84px; background:var(--red); display:flex; align-items:center; justify-content:space-between; padding:0 56px; }
+  .ft .q { font-size:40px; font-weight:900; white-space:nowrap; }
+  .ft .u { font-size:36px; font-weight:900; letter-spacing:.02em; }
+  /* アイコン＝丸だけ。縁取りはしない（影で背景から浮かせる） */
+  .av { border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 8px 28px rgba(0,0,0,.55); flex:none; display:block; }
+  .av.ini { display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900;
+            background:radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 58%, #fff) 0%, var(--c) 46%, color-mix(in srgb, var(--c) 52%, #000) 100%); }
+
+  /* TOP3：3列 */
+  .t3 { flex:1; display:grid; grid-template-columns:repeat(3,1fr); padding:18px 40px 22px; gap:20px; }
+  .t3 .p { display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center; }
+  .t3 .rk { font-family:Anton; font-size:84px; line-height:1; color:var(--gold); }
+  .t3 .rk small { font-family:"Noto Sans JP"; font-weight:900; font-size:40px; margin-left:2px; }
+  .t3 .top { display:flex; align-items:center; gap:18px; }
+  .t3 .av { width:150px; height:150px; font-size:70px; }
+  .t3 .nm { margin-top:14px; font-size:44px; font-weight:900; line-height:1.15; white-space:nowrap; }
+  .t3 .nm.s { font-size:36px; }
+  .t3 .pc { font-family:Anton; font-size:118px; line-height:1.02; }
+  .t3 .pc small { font-size:52px; margin-left:4px; }
+  .t3 .p.first .pc { color:var(--gold); }
+  .t3 .ht { font-size:34px; font-weight:900; color:#d8d8e0; white-space:nowrap; }
+
+  /* 全員：2列×6行 */
+  .al { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(6,1fr); gap:0 44px; padding:14px 56px 14px; }
+  .al .r { display:grid; grid-template-columns:58px 64px 1fr auto; align-items:center; gap:14px; border-bottom:1px solid var(--line); padding:0 12px; }
+  .al .who { min-width:0; line-height:1.15; }
+  .al .ht { font-size:22px; font-weight:700; color:var(--mute); }
+  .al .no { font-family:Anton; font-size:44px; color:var(--gold); text-align:center; }
+  .al .av { width:60px; height:60px; font-size:28px; box-shadow:none; }
+  .al .nm { font-size:32px; font-weight:900; white-space:nowrap; }
+  .al .nm.s { font-size:26px; }
+  .al .pc { font-family:Anton; font-size:52px; text-align:right; white-space:nowrap; }
+  .al .r.hl { background:linear-gradient(90deg, rgba(212,175,55,.30), rgba(212,175,55,.06)); border-radius:10px; border-bottom-color:transparent; }
+  .al .r.hl .pc { color:var(--gold); }
+  .al .note { position:absolute; }
+
+  /* 1人分 */
+  .on { flex:1; display:flex; align-items:center; gap:64px; padding:0 80px; }
+  .on .l { display:flex; flex-direction:column; align-items:center; flex:none; }
+  .on .rk { font-family:Anton; font-size:110px; line-height:1; color:var(--gold); white-space:nowrap; }
+  .on .rk small { font-family:"Noto Sans JP"; font-weight:900; font-size:52px; margin-left:4px; }
+  .on .av { width:300px; height:300px; font-size:140px; margin-top:6px; }
+  .on .nm { font-size:76px; font-weight:900; line-height:1.1; white-space:nowrap; }
+  .on .lb { margin-top:12px; font-size:44px; font-weight:900; color:#d8d8e0; }
+  .on .pc { font-family:Anton; font-size:210px; line-height:1; }
+  .on .pc small { font-size:88px; margin-left:6px; }
+  .on .ht { font-size:52px; font-weight:900; }
+  .on .ht b { color:var(--gold); }
+
+  /* 予想のしかた */
+  .hw { flex:1; display:flex; align-items:center; gap:40px; padding:0 56px 0 72px; min-height:0; }
+  .hw .tx { flex:1; }
+  .hw .st { display:inline-block; background:var(--red); color:#fff; font-family:Anton; font-size:44px; letter-spacing:.06em; padding:4px 22px 2px; transform:skewX(-10deg); }
+  .hw .h { margin-top:26px; font-size:72px; font-weight:900; line-height:1.18; }
+  .hw .h em { font-style:normal; color:var(--gold); }
+  .hw .s { margin-top:26px; font-size:40px; font-weight:700; line-height:1.5; color:#d8d8e0; }
+  .hw .s b { color:#fff; font-weight:900; }
+  .hw .ph { display:flex; gap:22px; align-self:stretch; padding:26px 0; }
+  .hw .ph img { height:100%; aspect-ratio:692/1498; object-fit:cover; object-position:top; border-radius:26px;
+                border:6px solid #2c2c35; box-shadow:0 18px 50px rgba(0,0,0,.6); display:block; }
+  .hw .ph img.crop { object-position:50% var(--y, 0%); }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="data.js"></script>
+<script>
+const X = window.XDATA, q = new URLSearchParams(location.search);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const LOGO = `<img class="logo" src="../../site/assets/logo/yosou_banzuke.png" alt="予想番付">`;
+const FT = `<div class="ft"><div class="q">あなたも参加！ 無料、賭けなし。→</div><div class="u">yosoubanzuke.com</div></div>`;
+const av = r => r.logo ?   // r.logo＝logos/ に画像がある（build_data.py が付ける）
+  `<img class="av" src="logos/${r.id}.jpg">`
+  : `<div class="av ini" style="--c:${esc(r.color || "#555")}">${esc(String(r.name).slice(0, 1))}</div>`;
+const pct = r => `${r.rate.toFixed(1)}<small>%</small>`;
+const HIT = r => `${r.n}試合中 ${r.hit}試合的中`;
+const card = document.getElementById("card");
+const mode = q.get("mode");
+
+if (mode === "top3") {
+  const ps = X.rank.slice(0, 3).map((r, i) => `<div class="p${i ? "" : " first"}">
+      <div class="top"><span class="rk">${i + 1}<small>位</small></span>${av(r)}</div>
+      <div class="nm${r.name.length > 7 ? " s" : ""}">${esc(r.name)}</div>
+      <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div>`).join("");
+  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl">勝敗予想 的中率<b>TOP3</b></div>${LOGO}</div>
+    <div class="t3">${ps}</div>${FT}</div>`;
+} else if (mode === "all") {
+  const hl = q.get("hl");
+  const rs = X.rank.map((r, i) => `<div class="r${r.id === hl ? " hl" : ""}"><span class="no">${i + 1}</span>${av(r)}
+      <div class="who"><div class="nm${r.name.length > 6 ? " s" : ""}">${esc(r.name)}</div><div class="ht">${r.n}試合中 ${r.hit}的中</div></div><span class="pc">${r.rate.toFixed(1)}%</span></div>`).join("");
+  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl">勝敗予想 的中率<b>RANKING</b></div>${LOGO}</div>
+    <div class="al">${rs}</div>${FT}</div>`;
+} else if (mode === "one") {
+  const i = X.rank.findIndex(r => r.id === q.get("id")), r = X.rank[i];
+  card.innerHTML = `<div class="c"><div class="hd"><div></div>${LOGO}</div>
+    <div class="on"><div class="l"><span class="rk">${i + 1}<small>位</small></span>${av(r)}</div>
+      <div><div class="nm">${esc(r.name)}</div><div class="lb">勝敗予想 的中率</div>
+        <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${FT}</div>`;
+} else if (mode === "howto") {
+  const S = {
+    1: { st:"STEP 1", h:"名前を決めるだけ。<br><em>登録完了。</em>",
+         s:"メールアドレスもパスワードも<b>いらない</b>。<br>無料・賭けなし。", img:[["s1_join.jpg", "40%"]] },
+    2: { st:"STEP 2", h:"<em>勝つと思う方</em>を<br>タップ。",
+         s:"ランキングは<b>勝敗だけ</b>で決まる。<br>予想しない試合はノーカウント。", img:[["s2_pick.jpg", "0%"]] },
+    3: { st:"STEP 3", h:"決まり手と<br>ラウンドは、<br><em>おまけ。</em>", hs:62,
+         s:"当てたら<b>🎯ピタリ</b>。<br><b>入れなくてもOK。</b>", img:[["s3_how.jpg", "0%"], ["s3_ok.jpg", "0%"]] },
+    4: { st:"STEP 4", h:"結果が出たら、<br><em>番付に載る。</em>",
+         s:"格闘家・YouTuberと<b>同じ物差し</b>で、<br>あなたの的中率が並ぶ。", img:[["s5_rank.jpg", "30%"]] },
+  }[q.get("s")];
+  const imgs = S.img.map(([f, y]) => `<img class="crop" style="--y:${y}" src="howto/${f}">`).join("");
+  card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:46px">勝敗予想のしかた</div>${LOGO}</div>
+    <div class="hw"><div class="tx"><span class="st">${S.st}</span><div class="h" style="${S.hs ? `font-size:${S.hs}px` : ""}">${S.h}</div><div class="s">${S.s}</div></div>
+      <div class="ph">${imgs}</div></div>${FT}</div>`;
+}
+document.title = "ready";
+</script>
+</body>
+</html>

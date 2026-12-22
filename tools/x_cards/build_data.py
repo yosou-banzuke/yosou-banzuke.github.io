@@ -18,7 +18,7 @@ def rest(path):
     req = urllib.request.Request(f"{URL}/rest/v1/{path}", headers={"apikey": KEY, "Authorization": f"Bearer {KEY}"})
     return json.load(urllib.request.urlopen(req, timeout=30))
 
-members = {m["id"]: m for m in rest("members?select=id,name,is_curated")}
+members = {m["id"]: m for m in rest("members?select=id,name,is_curated,color")}
 preds = rest(f"predictions?select=member_id,fight_id,winner_id,method&fight_id=like.{prefix}*")
 
 # 通算的中率は predictor.html（戦績ページ）と同じ数え方にする：遡り分＋サイト稼働後の確定試合。
@@ -47,7 +47,8 @@ for d in career:
     hits = [bool(p.get("hit")) for p in d["picks"] if not (p.get("portal_event") in live_ev)] + [h for _, h in lv]
     if hits:
         rates[d["member_id"]] = {"id": d["member_id"], "name": d["name"], "n": len(hits),
-                                 "rate": round(100 * sum(hits) / len(hits), 1), "hit": sum(hits)}
+                                 "rate": round(100 * sum(hits) / len(hits), 1), "hit": sum(hits),
+                                 "color": (members.get(d["member_id"]) or {}).get("color") or "#555555"}
 
 picks = {}
 for p in preds:
@@ -65,6 +66,8 @@ hidden = set(re.findall(r'"(m_[A-Za-z0-9_]+)"', re.search(r"RANK_HIDDEN\s*=\s*\[
 # ランクインは通算20試合から（サイトの rankMin と同じ）。12/22 武田光司（16試合）が画像のTOP3に出たので揃えた
 RANK_MIN = 20
 rank = sorted((r for r in rates.values() if r["id"] not in hidden and r["n"] >= RANK_MIN), key=lambda x: (-x["rate"], -x["hit"]))
+for r in rank:
+    r["logo"] = os.path.exists(os.path.join(HERE, "logos", r["id"] + ".jpg"))
 with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as fp:
     fp.write("window.XDATA=" + json.dumps({"picks": picks, "rank": rank}, ensure_ascii=False) + ";\n")
 print(f"picks: {sum(len(v) for v in picks.values())}件／{len(picks)}試合　rank: {len(rank)}人")
