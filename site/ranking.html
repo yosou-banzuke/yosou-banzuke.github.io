@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222212457">
+<link rel="stylesheet" href="css/style.css?v=20261222212730">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -61,6 +61,9 @@ tr.top .lb-hit { color:var(--gold-hot); }
 .rk-mode { display:flex; gap:6px; margin:4px 0 8px; }
 .rk-mode button { flex:1; padding:9px 0; border-radius:8px; border:1px solid #2a2a33; background:#121217;
   color:#9a9aa2; font-weight:900; font-size:14px; cursor:pointer; }
+.rk-mode.sub { margin-top:0; }
+.rk-mode.sub button { padding:7px 0; font-size:13px; }
+.rk-ttl .rk-kind { margin-left:8px; font:900 11px/1 "Noto Sans JP", sans-serif; letter-spacing:.08em; color:var(--gold-hot); border:1px solid var(--gold); border-radius:4px; padding:3px 6px; vertical-align:middle; }
 .rk-mode button.on { border-color:var(--gold); color:var(--gold-hot); background:#17150d; }
 /* 順位の決まり方は表の後に1行だけ（説明は最後に1行・黄色で面を塗らない） */
 .rk-rule { position:relative; margin:0; padding:10px 14px 8px; font:700 11px/1.5 "Noto Sans JP", sans-serif; letter-spacing:.04em; color:var(--muted); }
@@ -159,12 +162,12 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261222212457"></script>
-<script src="js/techniques.js?v=20261222212457"></script>
-<script src="js/demo-data.js?v=20261222212457"></script>
-<script src="js/api.js?v=20261222212457"></script>
-<script src="js/app.js?v=20261222212457"></script>
-<script src="js/glyph_fit.js?v=20261222212457"></script>
+<script src="js/config.js?v=20261222212730"></script>
+<script src="js/techniques.js?v=20261222212730"></script>
+<script src="js/demo-data.js?v=20261222212730"></script>
+<script src="js/api.js?v=20261222212730"></script>
+<script src="js/app.js?v=20261222212730"></script>
+<script src="js/glyph_fit.js?v=20261222212730"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 // 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
@@ -174,7 +177,9 @@ let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 let RECENT = null;         // 直近の大会＝結果が1つでも入った一番新しい大会（大会中は入力した端から切り替わる）
 let VIEW = qp("view") === "recent" ? "recent" : "career";   // career＝通算（表）／recent＝直近（裏）
 let FLIPPED = false;       // 押した直後だけ札を裏返す動きを付ける
-let MODE = "win";          // win＝勝敗ランキング（本体）／pitari＝ピタリランキング（おまけ）
+let MODE = "win";          // win＝勝敗ランキング（本体）／pitari＝ピタリランキング（おまけ）。ピタリは大会ごと（直近）だけ＝通算には無い（12/22 Gaku「ピタリは大会ごとに集計するのみで通算ではいらない」）
+// 誰を並べるか（12/22 Gaku「YouTuberだけの表示と全ユーザーの表示を分けよう。ボタンで」）：all＝全ユーザー／yt＝YouTuber（動画で予想を公開している人）だけ
+let KIND = qp("kind") === "yt" ? "yt" : "all";
 window.PITARI = {};        // member_id → ピタリの内訳（どこで何が）
 // 誰で比べるか（2026-11-09・Gaku「ランキングを載せられる人を自分で選べる仕組み…初めは総合」）。
 // all＝総合（最初はいつもこれ）／follow＝フォロー中＋自分／l…＝自分で作った顔ぶれ／shared＝送られてきたリンクの顔ぶれ
@@ -363,6 +368,13 @@ function whoBar(W) {
 }
 
 function setMode(m) { MODE = m; render(); }
+function setKind(k) {
+  KIND = k;
+  const u = new URL(location.href);
+  if (k === "yt") u.searchParams.set("kind", "yt"); else u.searchParams.delete("kind");
+  history.replaceState(null, "", u.toString().replace(/%2C/g, ","));
+  render();
+}
 function flipView() {
   VIEW = VIEW === "recent" ? "career" : "recent";
   const u = new URL(location.href);
@@ -375,6 +387,7 @@ function flipView() {
 
 function render() {
   const single = VIEW === "recent" ? RECENT : null;   // 直近＝その大会の成績
+  if (!single) MODE = "win";                          // 通算にピタリは無い
   const evIds = new Set(single ? [single.id] : EVENTS.map(e => e.id));
   const fights = ALL_FIGHTS.filter(f => evIds.has(f.event_id));
   const fightIds = new Set(fights.map(f => f.id));
@@ -384,7 +397,8 @@ function render() {
   const scope = single ? "event" : "career";
   // 顔ぶれ（フォロー中・自分で作った顔ぶれ）を選んでいたら、その人たちだけで同じ決まりのまま並べる
   const W = whoNow();
-  const pool = W ? MEMBERS.filter(m => W.ids.includes(m.id)) : MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id));
+  const pool = (W ? MEMBERS.filter(m => W.ids.includes(m.id)) : MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id)))
+    .filter(m => KIND === "all" || window.isPublicPredictor(m));
   // 通算は遡り採点（サイト開設前の予想動画）も足す。直近（その大会）には足さない
   const allRows = computeLeaderboard(pool, fights, preds, { scope, extra: single ? null : window.retroExtra(RETRO, fights, preds) });
   // 規定数（集計範囲で結果の出た試合の半分）に届いた人からランクイン。未満は下に「ランク外」（除外はしない）。
@@ -413,9 +427,13 @@ function render() {
         : `<span class="fl-k">直近の大会はこちら</span><span class="fl-s">${esc(RECENT ? RECENT.name : "")}</span><span class="fl-go">›</span>`}
     </button>
     <div class="rk-mode">
+      <button class="${KIND === "all" ? "on" : ""}" onclick="setKind('all')">全ユーザー</button>
+      <button class="${KIND === "yt" ? "on" : ""}" onclick="setKind('yt')">YouTuberだけ</button>
+    </div>
+    ${single ? `<div class="rk-mode sub">
       <button class="${MODE === "win" ? "on" : ""}" onclick="setMode('win')">勝敗</button>
       <button class="${MODE === "pitari" ? "on" : ""}" onclick="setMode('pitari')">🎯 ピタリ</button>
-    </div>
+    </div>` : ""}
     ${whoBar(W)}
     ${blank ? `<div class="rk-blank">${W.kind === "follow"
         ? `<b>まだ誰もフォローしていません</b><p>気になる予想者・友達・YouTuberを選ぶと、<br>その人たち＋自分だけの順位表になります。</p><button onclick="openEditor('follow')">フォローする人を選ぶ</button>`
@@ -423,7 +441,7 @@ function render() {
     <div class="rk-card${FLIPPED ? " anim" : ""}">
       <div class="rk-head">
         ${W ? `<div class="rk-who-tag">${W.kind === "follow" ? "★" : "👥"} ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
-        <div class="rk-ttl">${single ? esc(single.name) : MODE === "win" ? "通算ランキング" : "通算ピタリ"}</div>
+        <div class="rk-ttl">${single ? esc(single.name) + (MODE === "pitari" ? " ピタリ" : "") : "通算ランキング"}${KIND === "yt" ? `<small class="rk-kind">YouTuber</small>` : ""}</div>
         <p class="rk-scope">${single ? `${esc(fmtDate(single.event_date))}・直近の大会の成績`
           : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前のYouTube予想も含む`}</p>
       </div>
@@ -446,7 +464,8 @@ function render() {
       <b>通算</b>はこれまでの勝敗予想の結果すべて＝このサイトの全大会に、サイト開設前のYouTube予想動画（本人の発言だけを大会結果と照合）を足したもの。名前をタップした戦績ページと同じ数字。少ない予想で率が跳ねないよう、結果の出た予想が<b>${window.CAREER_MIN}試合以上</b>の人からランクイン。<br>
       <b>直近</b>はその大会だけの成績で、結果の出た試合の<b>半分以上</b>を予想した人からランクイン。<br>
       <b>★ フォロー中</b>・<b>＋ 作る</b>で、比べる顔ぶれを自分で選べる（友達だけ・推しのYouTuberだけ等）。並べ方とランクインの決まりは総合と同じ。顔ぶれはこの端末に保存し、「🔗 送る」のリンクならどの端末でも同じ順位表が開く。<br>
-      <b>ピタリ</b>（KO・一本の決まり手＋ラウンドまで一致・判定決着は対象外）は上の「🎯 ピタリ」タブで。ピタリはこのサイトに入った予想だけで数える。<br>
+      <b>全ユーザー／YouTuberだけ</b>で、並べる人を切り替えられる。YouTuberだけ＝動画で予想を公開している格闘家・YouTuber（運営が選定）。<br>
+      <b>ピタリ</b>（KO・一本の決まり手＋ラウンドまで一致・判定決着は対象外）は<b>大会ごと</b>にだけ数える（直近の大会の「🎯 ピタリ」タブ）。通算には無い。<br>
       キックボクシングルールなどMMA以外の試合は、その大会の成績にだけ入り、通算には入らない。<br>
       予想しなかった試合・中止・体重超過・ドロー・無効試合は数えない。</p>`;
   fitRankNames(document.getElementById("main"));
