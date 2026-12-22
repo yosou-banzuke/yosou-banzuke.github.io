@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222210157">
+<link rel="stylesheet" href="css/style.css?v=20261222212457">
 <style>
 /* 予想者の「通算成績カード」。過去大会まで遡って採点した結果を、1スクショでXに貼れる形にする。
    上半分＝カード（スクショ範囲）、下＝大会ごとの明細（検証用。出典の動画へ飛べる）。 */
@@ -150,12 +150,12 @@ body { padding-bottom: 40px; }
 <div class="cr-detail" id="detail"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261222210157"></script>
-<script src="js/techniques.js?v=20261222210157"></script>
-<script src="js/demo-data.js?v=20261222210157"></script>
-<script src="js/api.js?v=20261222210157"></script>
-<script src="js/app.js?v=20261222210157"></script>
-<script src="js/glyph_fit.js?v=20261222210157"></script>
+<script src="js/config.js?v=20261222212457"></script>
+<script src="js/techniques.js?v=20261222212457"></script>
+<script src="js/demo-data.js?v=20261222212457"></script>
+<script src="js/api.js?v=20261222212457"></script>
+<script src="js/app.js?v=20261222212457"></script>
+<script src="js/glyph_fit.js?v=20261222212457"></script>
 <script>
 // 戦績は「的中（勝者を当てたか）」だけで見せる。シンプル優先（Gaku・2026-10-20）。
 // 勝ち方（KO/一本/判定）の一致はデータには持っているが、ピタリの定義が決まるまで表に出さない。
@@ -270,7 +270,10 @@ async function load() {
     <div class="cr-dots">${last}</div>
     <div class="cr-best"><div>ベスト大会<b>${best1}</b></div></div>
     ${C.channel
-      ? `<div class="cr-src">出典：<b>${esc(C.channel)}</b>（YouTube）の公開予想動画${C.videos}本から本人の発言のみ抽出。結果は日本語版Wikipediaの大会記事と照合。${esc(C.source_note || "メンバー限定配信・複数人出演回は除外。")}</div>`
+      // 12/22 事前番組・ゲスト出演・コラボ回も数えるようにしたので「複数人出演回は除外」は外した（Gaku「Xから入ると変な表示」）
+      ? (C.source_note
+        ? `<div class="cr-src">出典：YouTubeの公開動画${C.videos}本。${esc(C.source_note)}結果は日本語版Wikipediaの大会記事と照合。</div>`
+        : `<div class="cr-src">出典：YouTubeの公開予想動画${C.videos}本（主に<b>${esc(C.channel)}</b>。事前番組・ゲスト出演の回も含む）から本人の発言のみ抽出。複数人の回は本人の番だけを採点。結果は日本語版Wikipediaの大会記事と照合。メンバー限定配信は除外。</div>`)
       : /^m_yt_/.test(id) ? `<div class="cr-src">出典：本人の公開予想動画（大会ごとの予想カードに動画URLを記載）</div>` : ""}
     <div class="cr-foot"><span class="site">${esc(window.SITE_URL)}</span><span>#予想番付</span></div>`;
 
