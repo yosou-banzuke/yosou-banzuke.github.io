@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Xヘッダー 1500x500 の作り直し（12/22 Gaku「ちょっとダサい。近いけど」）。
+     ?v=a … ロゴ＋斜めの赤い切り込み（通年）／ ?v=b … 大会仕様（メインの2人＋みんなの予想のバー）
+     左下はアイコンが重なる・スマホは上下が切れる → 要素は x200〜1450・y90〜410 に収める -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#e60012; --gold:#d4af37; --ink:#f4f4f6; --bg:#08080a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1500px; height:500px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; }
+  .h { position:relative; width:1500px; height:500px; overflow:hidden; background:var(--bg); }
+  .slash { position:absolute; top:-80px; bottom:-80px; transform:skewX(-18deg); }
+  .logo { position:absolute; }
+  .tag { position:absolute; font-weight:900; letter-spacing:.06em; }
+  .gr { position:absolute; inset:0; background:repeating-linear-gradient(-18deg, #ffffff05 0 2px, transparent 2px 14px); }
+
+  /* A */
+  .a .s1 { left:930px; width:360px; background:linear-gradient(180deg,#b0000e,#e60012 55%,#7a0009); box-shadow:0 0 120px #e6001266; }
+  .a .s2 { left:1300px; width:26px; background:var(--gold); }
+  .a .s3 { left:870px; width:14px; background:#e60012aa; }
+  .a .glow { position:absolute; left:0; top:0; width:1100px; height:500px; background:radial-gradient(520px 300px at 520px 250px,#3a050b 0%,transparent 75%); }
+  .a .logo { left:250px; top:120px; width:820px; filter:drop-shadow(0 10px 30px #000); }
+  .a .tag { left:262px; top:320px; font-size:48px; }
+  .a .tag b { color:var(--gold); }
+  .a .big { position:absolute; right:-10px; top:40px; font-family:Anton; font-size:330px; line-height:1; color:#00000040; letter-spacing:-.01em; }
+
+  /* B */
+  .b .p { position:absolute; top:0; height:500px; width:520px; object-fit:cover; object-position:50% 12%; }
+  .b .pl { left:-40px; -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent); filter:saturate(1.05); }
+  .b .pr { right:-40px; -webkit-mask-image:linear-gradient(270deg,#000 55%,transparent); }
+  .b .tl { position:absolute; left:0; top:0; width:600px; height:500px; background:linear-gradient(90deg,#e6001255,transparent); mix-blend-mode:screen; }
+  .b .tr { position:absolute; right:0; top:0; width:600px; height:500px; background:linear-gradient(270deg,#1f6fff40,transparent); mix-blend-mode:screen; }
+  .b .mid { position:absolute; left:430px; right:430px; top:62px; display:flex; flex-direction:column; align-items:center; }
+  .b .logo { position:static; width:600px; filter:drop-shadow(0 8px 24px #000); }
+  .b .tag { position:static; margin-top:10px; font-size:38px; }
+  .b .ev { margin-top:22px; font-size:24px; font-weight:900; color:var(--gold); letter-spacing:.12em; }
+  .b .q { margin-top:8px; font-size:44px; font-weight:900; color:#fff; text-shadow:0 0 24px #e6001299; }
+  .b .vs { margin-top:6px; display:flex; align-items:center; gap:18px; font-size:30px; font-weight:900; }
+  .b .vs b { font-family:Anton; font-weight:400; font-size:34px; color:var(--red); }
+  .b .bar { margin-top:12px; width:600px; height:40px; display:flex; border-radius:6px; overflow:hidden; font-family:Anton; font-size:28px; }
+  .b .bar i { display:flex; align-items:center; font-style:normal; padding:0 14px; }
+  .b .bar .l { background:var(--red); }
+  .b .bar .r { background:#2457d6; justify-content:flex-end; }
+  .b .nm { width:600px; display:flex; justify-content:space-between; margin-top:6px; font-size:22px; font-weight:900; color:#d8d8e0; }
+  /* C＝ダブルメイン（12/22 Gaku「シェイときょうま、グスタボとミクル」） */
+  .c .pr2 { position:absolute; top:-8px; height:516px; width:300px; object-fit:cover; object-position:50% 10%; }
+  .c .lft { position:absolute; left:0; top:0; width:560px; height:500px; }
+  .c .rgt { position:absolute; right:0; top:0; width:560px; height:500px; }
+  .c .lft .x1 { left:-20px; -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent); }
+  .c .lft .x2 { left:250px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 60%,transparent); }
+  .c .rgt .x1 { right:250px; -webkit-mask-image:linear-gradient(270deg,transparent,#000 22%,#000 60%,transparent); }
+  .c .rgt .x2 { right:-20px; -webkit-mask-image:linear-gradient(270deg,#000 70%,transparent); }
+  .c .sh { position:absolute; inset:0; background:linear-gradient(0deg,#08080aee 0%,#08080a55 34%,transparent 55%); }
+  .c .lab { position:absolute; bottom:96px; width:100%; text-align:center; }
+  .c .lft .lab { padding-left:60px; }
+  .c .lab .t { font-size:20px; font-weight:900; color:var(--gold); letter-spacing:.1em; }
+  .c .lab .m { margin-top:4px; font-size:30px; font-weight:900; display:flex; justify-content:center; align-items:center; gap:12px; text-shadow:0 2px 8px #000; }
+  .c .lab .m b { font-family:Anton; font-weight:400; color:var(--red); font-size:32px; }
+  .c .mid { position:absolute; left:520px; right:520px; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:40px;
+            background:radial-gradient(260px 240px at 50% 48%,#2a0509 0%,transparent 80%); }
+  .c .logo { position:static; width:440px; filter:drop-shadow(0 8px 24px #000); }
+  .c .tag { position:static; margin-top:10px; font-size:30px; }
+  .c .ev { margin-top:18px; font-size:24px; font-weight:900; color:var(--gold); letter-spacing:.1em; }
+  .c .q { margin-top:4px; font-size:42px; font-weight:900; text-shadow:0 0 24px #e6001299; }
+</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+const q = new URLSearchParams(location.search), v = q.get("v") || "a";
+const LOGO = `<img class="logo" src="../../site/assets/logo/yosou_banzuke.png">`;
+if (v === "a") {
+  document.getElementById("p").innerHTML = `<div class="h a"><div class="glow"></div>
+    <div class="slash s3"></div><div class="slash s1"></div><div class="slash s2"></div><div class="gr"></div>
+    ${LOGO}<div class="tag">熱狂は、<b>予想から。</b></div></div>`;
+} else if (v === "c") {
+  const F = n => `../../site/assets/fighters/${n}.jpg`;
+  document.getElementById("p").innerHTML = `<div class="h c">
+    <div class="lft"><img class="pr2 x1" src="${F("f_shaydullaev")}"><img class="pr2 x2" src="${F("f_akimoto")}"><div class="sh"></div>
+      <div class="lab"><div class="t">フェザー級タイトルマッチ</div><div class="m">シェイドゥラエフ<b>VS</b>秋元強真</div></div></div>
+    <div class="rgt"><img class="pr2 x1" src="${F("f_gustavo")}"><img class="pr2 x2" src="${F("f_mikuru")}"><div class="sh"></div>
+      <div class="lab"><div class="t">ライト級タイトルマッチ</div><div class="m">グスタボ<b>VS</b>朝倉未来</div></div></div>
+    <div class="gr"></div>
+    <div class="mid">${LOGO}<div class="tag">熱狂は、予想から。</div><div class="ev">12.31 超RIZIN.6</div><div class="q">どっちが勝つ？</div></div></div>`;
+} else {
+  const L = +(q.get("l") || 62);
+  document.getElementById("p").innerHTML = `<div class="h b">
+    <img class="p pl" src="../../site/assets/fighters/f_shaydullaev.jpg"><img class="p pr" src="../../site/assets/fighters/f_akimoto.jpg">
+    <div class="tl"></div><div class="tr"></div><div class="gr"></div>
+    <div class="mid">${LOGO}<div class="tag">熱狂は、予想から。</div>
+      <div class="ev">12.31 超RIZIN.6 メイン</div>
+      <div class="vs"><span>シェイドゥラエフ</span><b>VS</b><span>秋元強真</span></div>
+      <div class="q">どっちが勝つ？</div></div></div></div>`;
+}
+document.title = "ready";
+</script>
+</body>
+</html>
