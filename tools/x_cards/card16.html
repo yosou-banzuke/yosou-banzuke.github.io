@@ -155,11 +155,11 @@ if (mode === "top3") {
       <div><div class="nm">${esc(r.name)}</div><div class="lb">勝敗予想 的中率</div>
         <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${NOTE_ONE}${FT}</div>`;
 } else if (mode === "howto" && q.get("s") === "0") {
-  const K = [["名前を入れる", "s1_join.jpg", "38%"], ["勝つ方をタップ", "s2_pick.jpg", "0%"], ["決定を押す", "s3_ok.jpg", "100%"], ["番付に載る", "s5_rank.jpg", "62%"]];
+  const K = [["名前を入れる", "s1_join.jpg", "38%"], ["勝つ方をタップ", "s2_pick.jpg", "0%"], ["決定を押す", "s3_ok.jpg", "100%"], ["番付に載る", "s5_rank_ghost.jpg", "58%"]];
   const ks = K.map(([t, f, y], n) => `<div class="k"><div class="cap"><i>${n + 1}</i>${t}</div>
       <div class="ph"><img style="--y:${y}" src="howto/${f}"></div></div>`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:50px">勝敗予想は、<b style="font-family:'Noto Sans JP';font-weight:900;font-size:50px;margin-left:0">スマホでこれだけ。</b></div>${LOGO}</div>
-    <div class="sc">${ks}</div>${FT}</div>`;
+    <div class="sc">${ks}</div><div class="nt" style="bottom:92px">※画面はイメージです。ランキングの一般ユーザーは見本です。</div>${FT}</div>`;
 } else if (mode === "howto") {
   const S = {
     1: { st:"STEP 1", h:"名前を決めるだけ。<br><em>登録完了。</em>",
@@ -169,12 +169,12 @@ if (mode === "top3") {
     3: { st:"STEP 3", h:"決まり手と<br>ラウンドは、<br><em>おまけ。</em>", hs:62,
          s:"当てたら<b>🎯ピタリ</b>。<br><b>入れなくてもOK。</b>", img:[["s3_how.jpg", "0%"], ["s3_ok.jpg", "0%"]] },
     4: { st:"STEP 4", h:"結果が出たら、<br><em>番付に載る。</em>",
-         s:"格闘家・YouTuberと<b>同じ物差し</b>で、<br>あなたの的中率が並ぶ。", img:[["s5_rank.jpg", "30%"]] },
+         s:"格闘家・YouTuberと<b>同じ物差し</b>で、<br>あなたの的中率が並ぶ。", img:[["s5_rank_ghost.jpg", "40%"]] },
   }[q.get("s")];
   const imgs = S.img.map(([f, y]) => `<img class="crop" style="--y:${y}" src="howto/${f}">`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:46px">勝敗予想のしかた</div>${LOGO}</div>
     <div class="hw"><div class="tx"><span class="st">${S.st}</span><div class="h" style="${S.hs ? `font-size:${S.hs}px` : ""}">${S.h}</div><div class="s">${S.s}</div></div>
-      <div class="ph">${imgs}</div></div>${FT}</div>`;
+      <div class="ph">${imgs}</div></div>${q.get("s") === "4" ? '<div class="nt" style="bottom:92px">※画面はイメージです。ランキングの一般ユーザーは見本です。</div>' : ""}${FT}</div>`;
 }
 document.title = "ready";
 </script>
