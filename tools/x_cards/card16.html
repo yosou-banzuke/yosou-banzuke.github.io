@@ -100,7 +100,21 @@
   .ov .ev { margin-top:22px; font-size:36px; font-weight:900; }
   .ov .ev b { color:var(--gold); }
   /* 概要 v2（12/22 Gaku「スマホでのキャプチャを存分に使って。概念的すぎ。発想変えて」）＝実際の4画面を並べる */
-  .sc { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:34px; padding:22px 70px 20px; min-height:0; }
+  /* ① 名前を入れる＝実画面だと情報が多くて分かりにくい→要点だけのデフォルメ画面（12/22 Gaku） */
+  .mk { width:100%; height:100%; background:linear-gradient(180deg,#16161c,#0b0b0f); display:flex; flex-direction:column;
+        justify-content:center; gap:5.5%; padding:0 8%; box-sizing:border-box; }
+  .mk .q { font-size:1.55em; font-weight:900; line-height:1.3; text-align:center; }
+  .mk .q em { font-style:normal; color:#f0cd5a; }
+  .mk .in { border:3px solid var(--gold); border-radius:12px; background:#1d1d24; padding:.5em .55em; font-size:1.2em; font-weight:700; white-space:nowrap; }
+  .mk .in::after { content:""; display:inline-block; width:3px; height:1.05em; background:#f0cd5a; margin-left:4px; vertical-align:-3px; }
+  .mk .lab { font-size:.8em; color:#9d9daa; font-weight:700; margin-bottom:8px; }
+  .mk .bt { position:relative; background:var(--red); border-radius:12px; text-align:center; padding:.6em 0; font-size:1.2em; font-weight:900; }
+  .mk .bt .fg { position:absolute; right:-.3em; bottom:-.9em; font-size:1.9em; filter:drop-shadow(0 3px 4px #000); }
+  .mk .ok { display:flex; flex-direction:column; gap:.45em; font-size:.95em; font-weight:700; color:#d8d8e0; }
+  .mk .ok b { color:#f0cd5a; margin-right:.35em; }
+  .sc .mk { font-size:18px; }
+  .hw .mk { height:100%; width:auto; aspect-ratio:692/1210; border-radius:26px; border:5px solid #2c2c35; font-size:22px; overflow:hidden; flex:none; }
+  .sc { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:34px; padding:18px 70px 44px; min-height:0; }
   .sc .k { position:relative; display:flex; flex-direction:column; align-items:center; min-height:0; }
   .sc .cap { display:flex; align-items:center; gap:10px; font-size:34px; font-weight:900; white-space:nowrap; margin-bottom:10px; }
   .sc .cap i { font-style:normal; font-family:Anton; font-size:34px; width:50px; height:50px; border-radius:50%; background:var(--red);
@@ -119,6 +133,10 @@
 <script>
 const X = window.XDATA, q = new URLSearchParams(location.search);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const MOCK1 = `<div class="mk"><div class="q">名前を決めて<br><em>予想スタート</em></div>
+  <div><div class="lab">ニックネーム</div><div class="in">格闘技ファン</div></div>
+  <div class="bt">この名前で始める<span class="fg">👆</span></div>
+  <div class="ok"><span><b>✓</b>メール不要</span><span><b>✓</b>パスワード不要</span><span><b>✓</b>無料・賭けなし</span></div></div>`;
 const LOGO = `<img class="logo" src="../../site/assets/logo/yosou_banzuke.png" alt="予想番付">`;
 const FT = `<div class="ft"><div class="q">あなたも参加！ 無料、賭けなし。→</div><div class="u">yosoubanzuke.com</div></div>`;
 const av = r => r.logo ?   // r.logo＝logos/ に画像がある（build_data.py が付ける）
@@ -155,15 +173,16 @@ if (mode === "top3") {
       <div><div class="nm">${esc(r.name)}</div><div class="lb">勝敗予想 的中率</div>
         <div class="pc">${pct(r)}</div><div class="ht">${HIT(r)}</div></div></div>${NOTE_ONE}${FT}</div>`;
 } else if (mode === "howto" && q.get("s") === "0") {
-  const K = [["名前を入れる", "s1_join.jpg", "38%"], ["勝つ方をタップ", "s2_pick.jpg", "0%"], ["決定を押す", "s3_ok.jpg", "100%"], ["番付に載る", "s5_rank_ghost.jpg", "58%"]];
+  
+  const K = [["名前を入れる", "MOCK1", ""], ["勝つ方をタップ", "s2_pick.jpg", "0%"], ["決定を押す", "s3_ok.jpg", "100%"], ["番付に載る", "s5_rank_ghost.jpg", "58%"]];
   const ks = K.map(([t, f, y], n) => `<div class="k"><div class="cap"><i>${n + 1}</i>${t}</div>
-      <div class="ph"><img style="--y:${y}" src="howto/${f}"></div></div>`).join("");
+      <div class="ph">${f === "MOCK1" ? MOCK1 : `<img style="--y:${y}" src="howto/${f}">`}</div></div>`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:50px">勝敗予想は、<b style="font-family:'Noto Sans JP';font-weight:900;font-size:50px;margin-left:0">スマホでこれだけ。</b></div>${LOGO}</div>
     <div class="sc">${ks}</div><div class="nt" style="bottom:92px">※画面はイメージです。ランキングの一般ユーザーは見本です。</div>${FT}</div>`;
 } else if (mode === "howto") {
   const S = {
     1: { st:"STEP 1", h:"名前を決めるだけ。<br><em>登録完了。</em>",
-         s:"メールアドレスもパスワードも<b>いらない</b>。<br>無料・賭けなし。", img:[["s1_join.jpg", "40%"]] },
+         s:"メールアドレスもパスワードも<b>いらない</b>。<br>無料・賭けなし。", img:[["MOCK1", ""]] },
     2: { st:"STEP 2", h:"<em>勝つと思う方</em>を<br>タップ。",
          s:"ランキングは<b>勝敗だけ</b>で決まる。<br>予想しない試合はノーカウント。", img:[["s2_pick.jpg", "0%"]] },
     3: { st:"STEP 3", h:"決まり手と<br>ラウンドは、<br><em>おまけ。</em>", hs:62,
@@ -171,7 +190,7 @@ if (mode === "top3") {
     4: { st:"STEP 4", h:"結果が出たら、<br><em>番付に載る。</em>",
          s:"格闘家・YouTuberと<b>同じ物差し</b>で、<br>あなたの的中率が並ぶ。", img:[["s5_rank_ghost.jpg", "40%"]] },
   }[q.get("s")];
-  const imgs = S.img.map(([f, y]) => `<img class="crop" style="--y:${y}" src="howto/${f}">`).join("");
+  const imgs = S.img.map(([f, y]) => f === "MOCK1" ? MOCK1 : `<img class="crop" style="--y:${y}" src="howto/${f}">`).join("");
   card.innerHTML = `<div class="c"><div class="hd"><div class="ttl" style="font-size:46px">勝敗予想のしかた</div>${LOGO}</div>
     <div class="hw"><div class="tx"><span class="st">${S.st}</span><div class="h" style="${S.hs ? `font-size:${S.hs}px` : ""}">${S.h}</div><div class="s">${S.s}</div></div>
       <div class="ph">${imgs}</div></div>${q.get("s") === "4" ? '<div class="nt" style="bottom:92px">※画面はイメージです。ランキングの一般ユーザーは見本です。</div>' : ""}${FT}</div>`;
