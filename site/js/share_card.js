@@ -175,8 +175,8 @@
        source,                                     // 出典の一行（YouTuber の予想だけ）。無ければ null
        others: [{ id, name, color, avatar }],      // 一緒に載せる他の予想者（YouTuber・インフルエンサー）。無し＝[]（12/23 Gaku「他のインフルエンサーとかを含めた予想結果に」）
        legend,                                     // others を載せる時の凡例の一行
-       rank: { pos, total, top:[{ name, color, avatar, shape, trim, hits, decided, pos, me }] } | null,
-                                                   // 答え合わせで並べる上位3人（others を載せた時だけ・12/23 Gaku「自分＋上位3人」）
+       ranks: [{ name, pos, total }],              // 答え合わせの順位：全体ランキング＋（入っていれば）グループ。pos=null はランク外
+                                                   // 12/23 Gaku「YouTuberと並べなくていい。グループ内と、全体ランキングで何位か」
        rows: [{ banner, names:[左,右], pick:"l"|"r", how, howShort, odds:[左の人数,右の人数],
                 win:"l"|"r"|null, res:"KO 1R", off:"中止"|"対象外"|null, mark:null|"hit"|"miss"|"pit",
                 crowd:[{ k: others の番号, side:"l"|"r" }] }],
@@ -193,8 +193,7 @@
     ]);
     const banners = rest.slice(0, rows.length), oImgs = rest.slice(rows.length);
     const RES = data.decided > 0;
-    const rank = RES && data.rank && data.rank.top && data.rank.top.length ? data.rank : null;
-    const topImgs = rank ? await Promise.all(rank.top.map(t => img(t.me ? data.member.avatar : t.avatar))) : [];
+    const ranks = RES && Array.isArray(data.ranks) ? data.ranks.filter(Boolean).slice(0, 2) : [];
 
     const cv = document.createElement("canvas");
     cv.width = W * S; cv.height = H * S;
@@ -222,7 +221,7 @@
       font(ctx, 700, sb.px, JP); ctx.fillStyle = C.goldHot; ctx.fillText(sb.text, nx, ay + 102);
       gradBar(ctx, 240, 6);
       top = 268;
-    } else top = scoreHead(ctx, data, ava, meM, evHead, rank, topImgs) + 22;
+    } else top = scoreHead(ctx, data, ava, meM, evHead, ranks) + 22;
 
     // ---- 予想した試合だけ（公式VSバナー＋予想した側に丸＋ファン予想のバー） ----
     const foot = 1196;
@@ -268,9 +267,10 @@
     return cv;
   }
 
-  // ---- 答え合わせの頭：成績の札（美食会の答え合わせの .score と同じ作り）＋上位3人。返り値＝頭の下端 ----
-  // 12/23 Gaku「試合結果、勝敗予想結果は美食会で作った感じのものがいい。何%だったのか」→「自分＋上位3人」「%は自分の的中率」
-  function scoreHead(ctx, data, ava, meM, evHead, rank, topImgs) {
+  // ---- 答え合わせの頭：成績の札（美食会の答え合わせの .score と同じ作り）＋順位の札。返り値＝頭の下端 ----
+  // 12/23 Gaku「勝敗予想結果は美食会で作った感じのものがいい。何%だったのか」→「%は自分の的中率」
+  // 順位は「YouTuberと並べなくていい。グループ内と、全体ランキングで何位か」（12/23）
+  function scoreHead(ctx, data, ava, meM, evHead, ranks) {
     const x = PAD, w = W - PAD * 2, y = 104, h = 214;
     // 札：金の縁・金から暗くなる地（美食会の .sc.top）
     const g = ctx.createLinearGradient(x, y, x + w * 0.7, y + h);
@@ -297,43 +297,31 @@
     const l3 = fit(ctx, `${data.decided}試合中${data.hits}試合的中${data.pitari ? `・ピタリ${data.pitari}` : ""}`, 900, JP, 44, 28, nw);
     font(ctx, 900, l3.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(l3.text, nx, y + 180);
     let by = y + h;
-    if (rank) {
-      // 上位3人（一番に王冠）。順位は的中率→的中数（サイトのランキングと同じ）。数字は「何試合中何試合」（%は自分だけ）
-      const ty = by + 14;
-      font(ctx, 700, 40, JP); ctx.fillStyle = "#c9c9d2"; ctx.textAlign = "left";
-      // 規定数（結果の出た試合の半分）に届かなかった時は順位を出さない＝サイトのランキングと同じ「ランク外」
-      const lead = rank.pos ? `YouTuberと並べると ${rank.total}人中` : `YouTuberと並べると　ランク外（予想した試合が規定数に届かず）`;
-      if (rank.pos) ctx.fillText(lead, x + 4, ty + 44);
-      else { const f0 = fit(ctx, lead, 700, JP, 40, 28, w - 8); font(ctx, 700, f0.px, JP); ctx.fillText(f0.text, x + 4, ty + 44); }
-      if (rank.pos) {
-        const lw = ctx.measureText(lead).width;
-        font(ctx, 700, 60, NUM); ctx.fillStyle = C.goldHot; ctx.fillText(String(rank.pos), x + 4 + lw + 12, ty + 48);
-        const nw2 = ctx.measureText(String(rank.pos)).width;
-        font(ctx, 900, 40, JP); ctx.fillText("位", x + 4 + lw + 12 + nw2 + 6, ty + 44);
-      }
-      const cy0 = ty + 64, chH = 92, gap = 14, cw = (w - gap * 2) / 3;
-      rank.top.forEach((t, i) => {
-        const cx = x + i * (cw + gap);
-        rrect(ctx, cx, cy0, cw, chH, 16);
-        ctx.fillStyle = (t.pos || i + 1) === 1 ? "#231d0e" : "#15151b"; ctx.fill();
-        ctx.lineWidth = t.me ? 4 : 2; ctx.strokeStyle = t.me ? C.redHot : (t.pos || i + 1) === 1 ? "#8a6d22" : "#2e2e38"; ctx.stroke();
-        const id = 62, icx = cx + 18 + id / 2, icy = cy0 + chH / 2;
-        icon(ctx, topImgs[i], t.me ? meM : t, icx, icy, id);
-        // 順位の札（1位は王冠＝美食会の答え合わせと同じ）
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        if ((t.pos || i + 1) === 1) { font(ctx, 400, 28, JP); ctx.fillText("👑", icx - id * 0.42, cy0 + 14); }
-        else { ctx.beginPath(); ctx.arc(icx - id * 0.42, cy0 + 16, 15, 0, Math.PI * 2); ctx.fillStyle = "#2a2a32"; ctx.fill();
-          ctx.lineWidth = 2; ctx.strokeStyle = "#08080a"; ctx.stroke();
-          ctx.fillStyle = "#fff"; font(ctx, 700, 22, NUM); ctx.fillText(String(t.pos || i + 1), icx - id * 0.42, cy0 + 17); }
-        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-        const tx = icx + id / 2 + 14, tw = cx + cw - 12 - tx;
-        const n2 = fit(ctx, t.name, 900, JP, 34, 22, tw);
-        font(ctx, 900, n2.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(n2.text, tx, cy0 + 40);
-        font(ctx, 700, 36, NUM); ctx.fillStyle = C.goldHot; ctx.fillText(`${t.hits}/${t.decided}`, tx, cy0 + 80);
-        const fw = ctx.measureText(`${t.hits}/${t.decided}`).width;
-        font(ctx, 700, 26, JP); ctx.fillStyle = "#a4a4b0"; ctx.fillText("試合的中", tx + fw + 6, cy0 + 79);
+    if (ranks.length) {
+      // 順位の札：全体ランキング（＋入っていればグループ）。1段目＝何のランキングか／2段目＝「12位 / 48人中」
+      // 数え方はサイトのランキングと同じ（picks.html が computeLeaderboard で数えて渡す）
+      const ty = by + 14, th = 112, gap = 14, tw = (w - gap * (ranks.length - 1)) / ranks.length;
+      ranks.forEach((r, i) => {
+        const tx = x + i * (tw + gap), first = r.pos === 1;
+        rrect(ctx, tx, ty, tw, th, 18);
+        ctx.fillStyle = first ? "#231d0e" : "#15151b"; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = first ? "#8a6d22" : "#2e2e38"; ctx.stroke();
+        const lx = tx + 26, lw = tw - 52;
+        const lb = fit(ctx, (first ? "👑 " : "") + String(r.name || ""), 700, JP, 30, 22, lw);
+        font(ctx, 700, lb.px, JP); ctx.fillStyle = "#c9c9d2"; ctx.textAlign = "left"; ctx.fillText(lb.text, lx, ty + 42);
+        if (r.pos) {
+          font(ctx, 700, 60, NUM); ctx.fillStyle = C.goldHot; ctx.fillText(String(r.pos), lx, ty + 98);
+          let cx = lx + ctx.measureText(String(r.pos)).width + 6;
+          font(ctx, 900, 38, JP); ctx.fillText("位", cx, ty + 96); cx += ctx.measureText("位").width + 14;
+          font(ctx, 700, 30, JP); ctx.fillStyle = "#a4a4b0"; ctx.fillText(`/ ${r.total}人中`, cx, ty + 96);
+        } else {
+          font(ctx, 900, 40, JP); ctx.fillStyle = "#c9c9d2"; ctx.fillText("ランク外", lx, ty + 96);
+          const rw2 = ctx.measureText("ランク外").width + 12;
+          const nt = fit(ctx, "（予想が規定数に届かず）", 700, JP, 24, 16, lw - rw2);
+          font(ctx, 700, nt.px, JP); ctx.fillStyle = "#8a8a96"; ctx.fillText(nt.text, lx + rw2, ty + 94);
+        }
       });
-      by = cy0 + chH;
+      by = ty + th;
     }
     gradBar(ctx, by + 16, 6);
     return by + 22;
