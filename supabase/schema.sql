@@ -1,3 +1,9 @@
+-- ★★★ 再実行禁止（2026-12-23）★★★
+-- このファイルには「誰でも書ける」古い決まり（using true / check true）が入っている。
+-- いま流すと、締めた決まり（2026-08-31_public_launch_rls.sql・2026-11-07_bishoku_link.sql・
+-- 2026-12-23_close_anyone_policies.sql）を開け直し、誰でも他人の名前・予想・応援を書き換えられる状態に戻る。
+-- 12/23 に実際に members と supports で戻っていたのを見つけて閉じた。履歴として残すだけ。
+
 -- RIZIN美食会予想 スキーマ（本番適用済み・ID方式はtext）
 -- SupabaseプロジェクトのSQL Editorにそのまま貼り付けて実行する
 

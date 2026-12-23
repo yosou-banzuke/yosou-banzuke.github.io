@@ -1,3 +1,9 @@
+-- ★★★ 再実行禁止（2026-12-23）★★★
+-- このファイルには「誰でも書ける」古い決まり（using true / check true）が入っている。
+-- いま流すと、締めた決まり（2026-08-31_public_launch_rls.sql・2026-11-07_bishoku_link.sql・
+-- 2026-12-23_close_anyone_policies.sql）を開け直し、誰でも他人の名前・予想・応援を書き換えられる状態に戻る。
+-- 12/23 に実際に members と supports で戻っていたのを見つけて閉じた。履歴として残すだけ。
+
 -- ★未実行分の結合SQL（全て冪等・何度流してもOK）。
 --   Supabase SQL Editor に丸ごと貼って実行 → その後 admin をリロード → ⚡同期。
 --   本番 fights に cancelled 列すら無いことを確認済み（未実行が溜まっている）。
