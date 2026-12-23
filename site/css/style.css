@@ -1124,7 +1124,15 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 :is(.st-names, .st-main) > .st-side { grid-row: 1 / -1; }   /* 見出しの帯が両列をまたぐので、左右の列は位置を明示する（自動配置だと帯を避けて下へずれる） */
 :is(.st-names, .st-main) > .st-side.c1 { grid-column: 1; }
 :is(.st-names, .st-main) > .st-side.c2 { grid-column: 2; }
-.st-names > .st-side { padding-top: 8px; padding-bottom: 0; }   /* 名前の段と表の間は仕切りの帯が持つ */
+/* 異名は上の縁と下の仕切り線のちょうど真ん中（Gaku 12/23「上下左右中央にして」）。
+   前は上8px・下（線まで）4px で、行送り1.3の字の箱も下に寄り、字が約3px低く見えた。
+   字の箱を行送り1にし、縁（0）〜仕切り線（30px）の真ん中＝15pxに字の中心が来るよう、上4px＋22pxの中で上下中央に置く。
+   異名が長くて2行に折れる時は段ごと伸びる（min-height） */
+.st-names > .st-side { padding-top: 4px; padding-bottom: 0; }
+.st-names .st-head { min-height: 22px; justify-content: center; }
+.st-names .st-nick { line-height: 1; }
+.st-names .st-nick.wrap { line-height: 1.15; }
+.st-nick.none { color: #5a5a66; font-family: "Noto Sans JP", sans-serif; font-weight: 700; }   /* 異名なし＝「ー」。字の色を沈めて、異名と見分ける */
 .st-names > .st-side > .st-head { grid-row: 1; margin-bottom: 0; }
 .st-main > .st-side { padding-top: 0; padding-bottom: 8px; }
 .st-main > .st-side > .g2 { grid-row: 1; }

@@ -72,9 +72,12 @@ function statsTape(f1, f2) {
 // 年齢は STATS の表の1段へ（「年齢はSTATSの空きスペースに入れよう。そこは異名だけ」→ 11/8 向かい合わせの表にして段を持たせた）。
 // 異名を囲む “ ” は外した（Gaku 11/8「異名も“”いらないかも」）。横のコーナー色の棒も外した（Gaku 11/8「異名の横のコーナー色はいらない」）＝左右は列の位置と上の縁の赤青で分かる。
 // 異名は列の中央（Gaku 11/8「異名は中央に」）
+// 片方だけ異名が無い時は「ー」（Gaku 12/23「異名ない人は棒線引いといて」。前は空欄で、片側だけ抜けて見えた）。
+// 2人とも無い試合は今までどおり段ごと出さない（「ー ー」の段を足すと1画面の予算552pxを超える試合が出る）
 function statsHead(x, cls) {
   return `<div class="st-side ${cls}">
-    <div class="st-head">${x?.nickname ? `<span class="st-nick" title="${esc(x.nickname)}">${esc(x.nickname)}</span>` : ""}</div>
+    <div class="st-head">${x?.nickname ? `<span class="st-nick" title="${esc(x.nickname)}">${esc(x.nickname)}</span>`
+      : `<span class="st-nick none" aria-label="異名なし">ー</span>`}</div>
   </div>`;
 }
 // 前戦は左右の列のまま（相手の名前が長い）。左右の段は subgrid で高さをそろえる
