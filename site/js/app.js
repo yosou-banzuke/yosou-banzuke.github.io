@@ -181,10 +181,10 @@
   // ★ランキングに載せる予想者（YouTuber・格闘家）は名簿で決める（Gaku 12/23「ランキングに載せる人と、各試合の勝敗に載せる人は分けて。
   // 裏で計測していいけど、ランキングに載せると情報量が多すぎる」）。名簿に無い動画の予想者は、ランキング（ランク外の一覧も）と
   // フォローの候補に出さない。予想そのものは各試合の下（みんなの予想・割合）に残る。登録した一般の人と美食会はこれまでどおり。
-  // 名簿＝Gakuが選んだ11人（12/23 ジョビン向け素材と同じ顔ぶれ）＋金原正徳（12/23「ランキングに組み込まないと」）。北方・細川は載せない（12/23）
+  // 名簿＝Gakuが選んだ11人（12/23 ジョビン向け素材と同じ顔ぶれ）＋金原正徳（12/23「ランキングに組み込まないと」）＋伊澤星花（12/23）。北方・細川・久保優太・斎藤裕は載せない／格闘キャストは「また今度」（取り込みは済み・裏で計測・12/23）
   window.RANKED_YT = new Set([
     "m_yt_922c02ef", "m_yt_mmavoyagegi", "m_yt_b91a384d", "m_yt_ogichannel", "m_yt_yusukeyachi", "m_yt_shintaroishiwatari",
-    "m_yt_kyomaakimoto", "m_yt_kawajiri", "m_yt_shinyaaoki", "m_yt_kyojihoriguchi", "m_yt_inoue_yusaku", "m_yt_kaneharamasanorinoki",
+    "m_yt_kyomaakimoto", "m_yt_kawajiri", "m_yt_shinyaaoki", "m_yt_kyojihoriguchi", "m_yt_inoue_yusaku", "m_yt_kaneharamasanorinoki", "m_yt_seikaizawacoro",
   ]);
   // 以前の「ランキングにだけ出さない人」の一覧と同じ使い方（RANK_HIDDEN.includes(id)）で、名簿の外の動画予想者を外す
   window.RANK_HIDDEN = { includes: (id) => /^m_yt_/.test(String(id || "")) && !window.RANKED_YT.has(id) };

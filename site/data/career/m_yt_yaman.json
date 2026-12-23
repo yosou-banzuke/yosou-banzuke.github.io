@@ -4,7 +4,7 @@
  "color": "#7b68ee",
  "channel": "超やーまんチャンネル",
  "generated": "2026-12-23",
- "videos": 10,
+ "videos": 14,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -88,6 +88,45 @@
   {
    "event": "RIZIN.45",
    "date": "2023-12-31",
+   "no": 5,
+   "f1": "久保優太",
+   "f2": "安保瑠輝也",
+   "pick": "久保優太",
+   "pick_method": "判定",
+   "winner": "久保優太",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
+   "no": 8,
+   "f1": "三浦孝太",
+   "f2": "皇治",
+   "pick": "三浦孝太",
+   "pick_method": "判定",
+   "winner": "皇治",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
+   "no": 14,
+   "f1": "平本蓮",
+   "f2": "YA-MAN",
+   "pick": "YA-MAN",
+   "pick_method": "KO",
+   "winner": "平本蓮",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
    "no": 16,
    "f1": "フアン・アーチュレッタ",
    "f2": "朝倉海",
@@ -148,6 +187,19 @@
    "winner": "久保優太",
    "method": "KO",
    "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 11,
+   "f1": "朝倉未来",
+   "f2": "平本蓮",
+   "pick": "朝倉未来",
+   "pick_method": "判定",
+   "winner": "平本蓮",
+   "method": "KO",
+   "hit": false,
    "how": false
   },
   {
@@ -281,6 +333,32 @@
    "how": false
   },
   {
+   "event": "RIZIN LANDMARK 12",
+   "date": "2025-11-03",
+   "no": 13,
+   "f1": "秋元強真",
+   "f2": "萩原京平",
+   "pick": "萩原京平",
+   "pick_method": "KO",
+   "winner": "秋元強真",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 9,
+   "f1": "クレベル・コイケ",
+   "f2": "ヴガール・ケラモフ",
+   "pick": "ヴガール・ケラモフ",
+   "pick_method": "不明",
+   "winner": "クレベル・コイケ",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN.53",
    "date": "2026-05-10",
    "no": 3,
@@ -408,10 +486,13 @@
    "https://www.youtube.com/watch?v=MHTP6fHLZ-4"
   ],
   "RIZIN.45": [
+   "https://www.youtube.com/watch?v=TQce262Coh4",
+   "https://www.youtube.com/watch?v=X_QUK_zDjnI",
    "https://www.youtube.com/watch?v=enBo0UZ3Peg"
   ],
   "超RIZIN.3": [
-   "https://www.youtube.com/watch?v=cnXoGE5haJo"
+   "https://www.youtube.com/watch?v=cnXoGE5haJo",
+   "https://www.youtube.com/watch?v=vziTO-43HtI"
   ],
   "RIZIN.49": [
    "https://www.youtube.com/watch?v=K6dOoBittkM"
@@ -424,6 +505,9 @@
   ],
   "RIZIN LANDMARK 12": [
    "https://www.youtube.com/watch?v=Az6B3rRrpH4"
+  ],
+  "RIZIN 師走の超強者祭り": [
+   "https://www.youtube.com/watch?v=hT8dOku_v1M"
   ],
   "RIZIN.53": [
    "https://www.youtube.com/watch?v=RfF2950EtgY"

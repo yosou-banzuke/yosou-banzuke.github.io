@@ -140,6 +140,32 @@
   {
    "event": "RIZIN LANDMARK vol.1",
    "date": "2021-10-02",
+   "no": 2,
+   "f1": "今成正和",
+   "f2": "春日井たけし",
+   "pick": "春日井たけし",
+   "pick_method": "判定",
+   "winner": "今成正和",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
+   "no": 3,
+   "f1": "鈴木博昭",
+   "f2": "奥田啓介",
+   "pick": "鈴木博昭",
+   "pick_method": "KO",
+   "winner": "鈴木博昭",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
    "no": 4,
    "f1": "朝倉未来",
    "f2": "萩原京平",
@@ -322,6 +348,19 @@
   {
    "event": "RIZIN.48",
    "date": "2024-09-29",
+   "no": 6,
+   "f1": "牛久絢太郎",
+   "f2": "佐藤将光",
+   "pick": "牛久絢太郎",
+   "pick_method": "判定",
+   "winner": "佐藤将光",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
    "no": 8,
    "f1": "フアン・アーチュレッタ",
    "f2": "ラジャブアリ・シェイドゥラエフ",
@@ -354,6 +393,19 @@
    "pick": "キム・スーチョル",
    "pick_method": "判定",
    "winner": "井上直樹",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
+   "no": 11,
+   "f1": "ホベルト・サトシ・ソウザ",
+   "f2": "ルイス・グスタボ",
+   "pick": "ルイス・グスタボ",
+   "pick_method": "不明",
+   "winner": "ホベルト・サトシ・ソウザ",
    "method": "KO",
    "hit": false,
    "how": false
@@ -550,6 +602,19 @@
    "pick_method": "KO",
    "winner": "秋元強真",
    "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 14,
+   "f1": "パトリッキー・ピットブル",
+   "f2": "野村駿太",
+   "pick": "野村駿太",
+   "pick_method": "KO",
+   "winner": "野村駿太",
+   "method": "DEC",
    "hit": true,
    "how": false
   },
@@ -798,6 +863,19 @@
    "winner": "神龍誠",
    "method": "SUB",
    "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 13",
+   "date": "2026-04-12",
+   "no": 10,
+   "f1": "堀江圭功",
+   "f2": "パトリッキー・ピットブル",
+   "pick": "パトリッキー・ピットブル",
+   "pick_method": "KO",
+   "winner": "堀江圭功",
+   "method": "DEC",
+   "hit": false,
    "how": false
   },
   {
