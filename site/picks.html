@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223203205">
+<link rel="stylesheet" href="css/style.css?v=20261223203537">
 <style>
 /* SNSで一枚歩きする「予想カード」。2026-10-19 作り直し：
    スマホで1スクショ＝そのままXに貼れる、を唯一の目的にする。
@@ -117,13 +117,13 @@ body.has-shot .pk-wrap { display:none; }
 <p class="pk-hint" id="hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223203205"></script>
-<script src="js/techniques.js?v=20261223203205"></script>
-<script src="js/demo-data.js?v=20261223203205"></script>
-<script src="js/api.js?v=20261223203205"></script>
-<script src="js/app.js?v=20261223203205"></script>
-<script src="js/share_card.js?v=20261223203205"></script>
-<script src="js/glyph_fit.js?v=20261223203205"></script>
+<script src="js/config.js?v=20261223203537"></script>
+<script src="js/techniques.js?v=20261223203537"></script>
+<script src="js/demo-data.js?v=20261223203537"></script>
+<script src="js/api.js?v=20261223203537"></script>
+<script src="js/app.js?v=20261223203537"></script>
+<script src="js/share_card.js?v=20261223203537"></script>
+<script src="js/glyph_fit.js?v=20261223203537"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
 const RES_LABEL = { KO: "KO", SUB: "一本", DEC: "判定", DRAW: "ドロー", NC: "無効" };
@@ -258,7 +258,8 @@ async function load() {
   document.getElementById("acts").innerHTML = window.shareButton(share, location.href, "この予想カードをポスト") + links;
   if (!shot.length) return;
   makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links, others,
-    source: src.length ? `出典：${chans.join("／")}（YouTube${src.length > 1 ? `・${src.length}本` : ""}）` : null });
+    source: src.length ? `出典：${chans.join("／")}（YouTube${src.length > 1 ? `・${src.length}本` : ""}）` : null,
+    sourceShort: chans.length > 1 ? `出典：${chans[0]}ほか${chans.length - 1}チャンネル（YouTube・${src.length}本）` : null });
 }
 
 // ---- 画像の予想カード（12/23 Gaku「自分の予想をペライチで…Xにそのまま投稿できる…サイズもバッチリ…一番下にバナー」） ----
@@ -276,7 +277,7 @@ async function makeShot(o) {
     const others = withOthers ? o.others : [];
     const cv = await ShareCard.render({
       event: { name: o.ev.name, date: fmtDate(o.ev.event_date) }, member,
-      count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source,
+      count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source, sourceShort: o.sourceShort,
       others, legend: others.length ? `小さい丸＝YouTuber ${others.length}人の予想（動画の発言から・出典はサイトに）` : "",
       rows: o.rows.map(r => ({ ...r, crowd: withOthers ? r.crowd : [] })),
     });

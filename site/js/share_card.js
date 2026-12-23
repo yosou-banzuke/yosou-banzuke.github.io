@@ -201,7 +201,7 @@
     font(ctx, 700, 44, NUM); ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.fillText(data.event.date || "", W - PAD, 80);
     ctx.textAlign = "left";
     const AD = 104, ay = 112;
-    icon(ctx, ava, data.member, PAD + AD / 2, ay + AD / 2, AD);
+    icon(ctx, ava, { ...data.member, trim: data.member.trim || (others.length ? C.redHot : "") }, PAD + AD / 2, ay + AD / 2, AD);   // 縁の色＝バナーの上の自分の丸と同じ
     const nx = PAD + AD + 30;
     const nm = fit(ctx, String(data.member.name || ""), 900, JP, 62, 46, W - PAD - nx);
     font(ctx, 900, nm.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(nm.text, nx, ay + 50);
@@ -217,8 +217,11 @@
     const foot = 1196, top = 268;
     let bottom = foot - 18;
     // 下から：出典（YouTuber 本人のカード）・凡例（他の予想者を載せた時）。出典を示せない予想は載せない＝運営の決まり
-    for (const [t, col] of [[data.source, "#a4a4b0"], [others.length ? data.legend : "", "#c9c9d2"]]) {
-      if (!t) continue;
+    for (const [t0, col] of [[data.source, "#a4a4b0"], [others.length ? data.legend : "", "#c9c9d2"]]) {
+      if (!t0) continue;
+      // 出典のチャンネルが多くて入らない時は「〇〇ほかN」の言い方に（チャンネル名そのものは縮めない）
+      font(ctx, 500, 26, JP);
+      const t = t0 === data.source && data.sourceShort && ctx.measureText(t0).width > W - PAD * 2 ? data.sourceShort : t0;
       const s = fit(ctx, t, 500, JP, 32, 24, W - PAD * 2);
       font(ctx, 500, s.px, JP); ctx.fillStyle = col; ctx.fillText(s.text, PAD, bottom - 4);
       bottom -= 46;
@@ -231,7 +234,7 @@
       const ri = Math.floor(i / G.cols), inRow = Math.min(G.cols, rows.length - ri * G.cols), ci = i % G.cols;
       const rowW = inRow * G.cw + (inRow - 1) * G.gx;
       const x = GP + (aw - rowW) / 2 + ci * (G.cw + G.gx), y = y0 + ri * (cell.h + G.gy);
-      drawFight(ctx, r, banners[i], x, y, cell, data.member, ava, others, oImgs);
+      drawFight(ctx, r, banners[i], x, y, cell, { ...data.member, trim: data.member.trim || (others.length ? C.redHot : "") }, ava, others, oImgs);
     });
 
     // ---- 一番下のバナー（Gaku「一番下にはもちろんバナー」） ----
