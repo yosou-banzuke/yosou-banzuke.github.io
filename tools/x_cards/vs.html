@@ -70,7 +70,8 @@ const o = O[ft.id] || { total: 0, by: {}, who: [] };
 // 割合はサイトの voteBar と同じ丸め（左を四捨五入・右は残り）
 const n = o.total, a = o.by[ft.fighter1_id] || 0;
 const p1 = n ? Math.round(a / n * 100) : 0, p2 = n ? 100 - p1 : 0;
-const seg = (cls, p) => p ? `<i class="${cls}" style="flex:${p}">${p >= 15 ? p + "%" : ""}</i>` : "";
+// 少ない側の数字も必ず見せる（12/23：シェイドゥラエフ戦で秋元側14%が消えていた）。字が収まる幅だけは確保する
+const seg = (cls, p) => p ? `<i class="${cls}" style="flex:${p};min-width:205px">${p}%</i>` : "";
 const bar = n ? seg("r", p1) + seg("b", p2) : `<i class="n"></i>`;
 const ava = p => p.ava ? `<img src="../../site/${p.ava}">` : `<div class="ini">${esc(p.name.slice(0, 1))}</div>`;
 const MAX = 4;
