@@ -609,9 +609,9 @@
     // 美食会の扱いの経緯：11/11「一般ランキングにハメ太郎はいてもいい」→11/24「インナーで誰からも見られない形」（一般には隠す）
     // →12/23「メインサイトでは別名で出す」（下の PUBLIC_ALIAS）。名前の付け替えは画面ごとにやると漏れるので、読み取りの入口で一括
     // ★12/23 Gaku：メインサイトでは美食会の3人も別名で一般の予想者として出す（隠さない）★
-    // 「はめ太郎はHAKU。抜き太郎はカタカナでシンジュクさん。丸山先生は丸山先生。メインサイトの方だけね。美食会の名前はそのまま」
+    // 「はめ太郎はHAKU。抜き太郎は新宿さん（12/23 Gaku訂正：シンジュク→新宿さん）。丸山先生は丸山先生。メインサイトの方だけね。美食会の名前はそのまま」
     // 美食会の3人が見ている時（isBishokuViewer）と管理画面では元の名前のまま。名前のかぶり確認（includeHidden）も別名で見せる
-    const PUBLIC_ALIAS = { m_hame: "HAKU", m_nuki: "シンジュクさん", m_maruyama: "丸山先生" };
+    const PUBLIC_ALIAS = { m_hame: "HAKU", m_nuki: "新宿さん", m_maruyama: "丸山先生" };
     const hideGroup = (name, args, rows) => {
       if (!Array.isArray(rows) || !window.BISHOKU || /admin\.html$/.test(location.pathname)) return rows;
       if (typeof window.isBishokuViewer === "function" && window.isBishokuViewer()) return rows;
