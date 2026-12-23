@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223192802">
+<link rel="stylesheet" href="css/style.css?v=20261223193533">
 </head>
 <body>
 <div id="app-header"></div>
@@ -30,14 +30,14 @@
 <div class="pg-spot" id="pg-spot" hidden></div><div class="pick-guide" id="pick-guide" aria-hidden="true"><span class="pg-t"></span><span class="pg-a"></span><span class="pg-x">予想を入れる<i class="pg-arw"></i></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223192802"></script>
-<script src="js/techniques.js?v=20261223192802"></script>
-<script src="js/demo-data.js?v=20261223192802"></script>
-<script src="js/api.js?v=20261223192802"></script>
-<script src="js/app.js?v=20261223192802"></script>
-<script src="js/glyph_fit.js?v=20261223192802"></script>
-<script src="js/stats.js?v=20261223192802"></script>
-<script src="js/bishoku_summary.js?v=20261223192802"></script>
+<script src="js/config.js?v=20261223193533"></script>
+<script src="js/techniques.js?v=20261223193533"></script>
+<script src="js/demo-data.js?v=20261223193533"></script>
+<script src="js/api.js?v=20261223193533"></script>
+<script src="js/app.js?v=20261223193533"></script>
+<script src="js/glyph_fit.js?v=20261223193533"></script>
+<script src="js/stats.js?v=20261223193533"></script>
+<script src="js/bishoku_summary.js?v=20261223193533"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
 // 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
@@ -771,7 +771,22 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty("--hdr-h"
   .observe(document.getElementById("app-header"));
 // カードは予想のたびに差し替わる（replaceCard）ので、描き直しを見張って合わせ直す
 let NICK_T = 0;
-const refitNicks = () => { clearTimeout(NICK_T); NICK_T = setTimeout(() => { fitNicks(); }, 30); };
+// 試合の見出しは1行（Gaku 11/7「2段になってる・文字ダサい」）。題が長い試合（「ヘビー級GP JAPANトーナメント決勝」
+// 「青木真也引退試合 ライト級（71.0kg）」「女子スーパーアトム級」）は390px幅で2段に折れ、カードが27px伸びて1画面の予算を超えていた（12/23）。
+// 折れる時だけ題と階級の字を小さくして1行に収める（番号の大きさはそのまま）。11pxでも入らなければ折り返しを許す
+function fitLabels() {
+  document.querySelectorAll(".fight-label.top").forEach(el => {
+    el.style.fontSize = "";
+    const fno = el.querySelector(".fno");
+    if (!fno) return;
+    // 2段目に落ちた＝番号の箱の下端より下から始まる（同じ段なら、字が小さいほど下がるが番号の下端は越えない）
+    const wrapped = () => [...el.children].some(k => k.offsetTop >= fno.offsetTop + fno.offsetHeight - 2);
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (wrapped() && fs > 11) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+    if (wrapped()) el.style.fontSize = "";
+  });
+}
+const refitNicks = () => { clearTimeout(NICK_T); NICK_T = setTimeout(() => { fitNicks(); fitLabels(); }, 30); };
 new MutationObserver(refitNicks).observe(document.getElementById("main"), { childList: true, subtree: true });
 addEventListener("resize", refitNicks);
 document.fonts?.ready.then(refitNicks);

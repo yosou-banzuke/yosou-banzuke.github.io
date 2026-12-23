@@ -36,6 +36,7 @@ window.DEMO_SEED = {
     {
       id: "f_yasui",
       name: "安井飛馬",
+      nickname: "ブレダンのヤワラくん",   // Gaku確定 12/23（出典は nickname_overrides.json）
       highlight_url: "assets/fighters/f_yasui.jpg",
       birth_date: "2000-12-29",
       backbone: "柔道",
@@ -363,6 +364,7 @@ window.DEMO_SEED = {
     {
       id: "f_inada_sho",
       name: "稲田将",
+      nickname: "遅咲きのメガトンホープ",   // Gaku確定 12/23（出典は nickname_overrides.json）
       highlight_url: "assets/fighters/f_inada_sho.jpg",
       birth_date: "1989-06-22",
       team: "BOND GYM",
@@ -389,6 +391,7 @@ window.DEMO_SEED = {
     {
       id: "f_kindaichi_kosuke",
       name: "金田一孝介",
+      nickname: "尾張の狩人",   // Gaku確定 12/23（出典は nickname_overrides.json）
       highlight_url: "assets/fighters/f_kindaichi_kosuke.jpg",
       birth_date: "1989-08-29",
       team: "フリー",
@@ -487,6 +490,7 @@ window.DEMO_SEED = {
     {
       id: "f_muramoto",
       name: "村元友太郎",
+      nickname: "北陸の牛若丸",   // Gaku確定 12/23（出典は nickname_overrides.json）
       birth_date: "1994-10-03",
       height_cm: 167, reach_cm: 165,
       belt: "DEEPフライ級王者",
@@ -2603,6 +2607,7 @@ window.DEMO_SEED = {
     {
       id: "f_edpolo",
       name: "エドポロキング",
+      nickname: "アンダーグラウンド・ホームランキング",   // Gaku確定 12/23（出典は nickname_overrides.json）
       highlight_url: "assets/fighters/f_edpolo.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/ff09f5ef5defda63494470e1efd5cad5b37a425f_xlarge.jpg",
       backbone: "野球",
@@ -2614,6 +2619,7 @@ window.DEMO_SEED = {
     {
       id: "f_sudario",
       name: "スダリオ剛",
+      nickname: "土俵際の大将",   // Gaku確定 12/23（出典は nickname_overrides.json）
       highlight_url: "assets/fighters/f_sudario.jpg",   // 公式に単独ポートレートが無い（_tags に無し・2026-12-23）→ 超RIZIN.6 のVSバナー（左＝本人）から切り出し
       birth_date: "1997-05-13",   // data-mma と ja.wikipedia が一致
       team: "HI ROLLERS ENTERTAINMENT",   // ja.wikipedia（出典：ゴング格闘技）
