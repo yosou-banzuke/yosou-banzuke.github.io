@@ -282,16 +282,18 @@
   };
   // 的中率が競ったら小数点まで出す（Gaku指示・2026-11-07「せったときは小数点まで」）。
   // 隣り合う行が同じ整数の%に丸まるのに率は違う、という並びだけ、違いが見える桁（最大2桁）まで出す
+  // 12/23 Gaku：ランキングの的中率は全員「小数1桁」にそろえる（.0 も書く＝桁がそろって見やすい・画像と同じ表記）。
+  // 1桁で同じに見えるのに率が違う並びだけ、2桁まで出す
   window.rateLabels = function (rows) {
-    const pct = r => r.rate === null ? null : Math.round(r.rate * 100);
-    const out = rows.map(r => window.fmtRate(r.rate));
+    const pct = r => r.rate === null ? null : (r.rate * 100).toFixed(1);
+    const out = rows.map(r => r.rate === null ? window.fmtRate(r.rate) : `${(r.rate * 100).toFixed(1)}%`);
     for (let i = 0; i < rows.length; ) {
       let j = i + 1;
       while (j < rows.length && pct(rows[i]) !== null && pct(rows[j]) === pct(rows[i])) j++;
       const grp = rows.slice(i, j);
       const n = new Set(grp.map(r => r.rate)).size;
       if (n > 1) {
-        let d = 1;
+        let d = 2;
         while (d < 2 && new Set(grp.map(r => (r.rate * 100).toFixed(d))).size < n) d++;
         grp.forEach((r, k) => { out[i + k] = `${(r.rate * 100).toFixed(d)}%`; });
       }
