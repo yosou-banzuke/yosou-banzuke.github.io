@@ -1,0 +1,311 @@
+{
+ "member_id": "m_yt_osawa_kenji",
+ "name": "大沢ケンジ",
+ "color": "#cd5c5c",
+ "channel": "RIZIN公式の事前番組・ゲスト出演",
+ "generated": "2026-12-23",
+ "videos": 8,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "RIZIN.18",
+   "date": "2019-08-18",
+   "no": 6,
+   "f1": "上迫博仁",
+   "f2": "イーブス・ランドゥー",
+   "pick": "上迫博仁",
+   "pick_method": "不明",
+   "winner": "上迫博仁",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.44",
+   "date": "2023-09-24",
+   "no": 10,
+   "f1": "クレベル・コイケ",
+   "f2": "金原正徳",
+   "pick": "金原正徳",
+   "pick_method": "判定",
+   "winner": "金原正徳",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.46",
+   "date": "2024-04-29",
+   "no": 10,
+   "f1": "鈴木千裕",
+   "f2": "金原正徳",
+   "pick": "金原正徳",
+   "pick_method": "一本",
+   "winner": "鈴木千裕",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 1,
+   "f1": "新居すぐる",
+   "f2": "摩嶋一整",
+   "pick": "摩嶋一整",
+   "pick_method": "判定",
+   "winner": "摩嶋一整",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 3,
+   "f1": "鈴木博昭",
+   "f2": "YA-MAN",
+   "pick": "YA-MAN",
+   "pick_method": "不明",
+   "winner": "YA-MAN",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 4,
+   "f1": "RENA",
+   "f2": "ケイト・ロータス",
+   "pick": "RENA",
+   "pick_method": "KO",
+   "winner": "RENA",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 6,
+   "f1": "芦澤竜誠",
+   "f2": "皇治",
+   "pick": "皇治",
+   "pick_method": "不明",
+   "winner": "芦澤竜誠",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 9,
+   "f1": "斎藤裕",
+   "f2": "久保優太",
+   "pick": "斎藤裕",
+   "pick_method": "不明",
+   "winner": "久保優太",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 11,
+   "f1": "朝倉未来",
+   "f2": "平本蓮",
+   "pick": "朝倉未来",
+   "pick_method": "不明",
+   "winner": "平本蓮",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.49",
+   "date": "2024-12-31",
+   "no": 9,
+   "f1": "久保優太",
+   "f2": "ラジャブアリ・シェイドゥラエフ",
+   "pick": "ラジャブアリ・シェイドゥラエフ",
+   "pick_method": "不明",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.49",
+   "date": "2024-12-31",
+   "no": 13,
+   "f1": "堀口恭司",
+   "f2": "エンカジムーロ・ズールー",
+   "pick": "エンカジムーロ・ズールー",
+   "pick_method": "KO",
+   "winner": "堀口恭司",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
+   "no": 7,
+   "f1": "中村大介",
+   "f2": "桜庭大世",
+   "pick": "桜庭大世",
+   "pick_method": "一本",
+   "winner": "中村大介",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
+   "no": 15,
+   "f1": "朝倉未来",
+   "f2": "鈴木千裕",
+   "pick": "朝倉未来",
+   "pick_method": "判定",
+   "winner": "朝倉未来",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
+   "no": 16,
+   "f1": "クレベル・コイケ",
+   "f2": "ラジャブアリ・シェイドゥラエフ",
+   "pick": "クレベル・コイケ",
+   "pick_method": "一本",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.51",
+   "date": "2025-09-28",
+   "no": 1,
+   "f1": "大和哲也",
+   "f2": "奥山貴大",
+   "pick": "大和哲也",
+   "pick_method": "不明",
+   "winner": "奥山貴大",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.51",
+   "date": "2025-09-28",
+   "no": 2,
+   "f1": "金田一孝介",
+   "f2": "チャートゥ・バンビロール",
+   "pick": "金田一孝介",
+   "pick_method": "不明",
+   "winner": "チャートゥ・バンビロール",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.51",
+   "date": "2025-09-28",
+   "no": 5,
+   "f1": "矢地祐介",
+   "f2": "芳賀ビラル海",
+   "pick": "矢地祐介",
+   "pick_method": "不明",
+   "winner": "矢地祐介",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.51",
+   "date": "2025-09-28",
+   "no": 10,
+   "f1": "伊藤裕樹",
+   "f2": "山本アーセン",
+   "pick": "山本アーセン",
+   "pick_method": "不明",
+   "winner": "山本アーセン",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 2,
+   "f1": "新井丈",
+   "f2": "イ・ジョンヒョン",
+   "pick": "新井丈",
+   "pick_method": "不明",
+   "winner": "イ・ジョンヒョン",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 8,
+   "f1": "大島沙緒里",
+   "f2": "ケイト・ロータス",
+   "pick": "ケイト・ロータス",
+   "pick_method": "判定",
+   "winner": "大島沙緒里",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.52",
+   "date": "2026-03-07",
+   "no": 12,
+   "f1": "秋元強真",
+   "f2": "パッチー・ミックス",
+   "pick": "秋元強真",
+   "pick_method": "不明",
+   "winner": "秋元強真",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  }
+ ],
+ "event_videos": {
+  "RIZIN.18": [
+   "https://www.youtube.com/watch?v=TingvQByjQg"
+  ],
+  "RIZIN.44": [
+   "https://www.youtube.com/watch?v=48ZBRlyVYqA"
+  ],
+  "RIZIN.46": [
+   "https://www.youtube.com/watch?v=gfcjhUNsXDo"
+  ],
+  "超RIZIN.3": [
+   "https://www.youtube.com/watch?v=Xo9Sxbtlbfg"
+  ],
+  "RIZIN.49": [
+   "https://www.youtube.com/watch?v=ie6pVhrXov0"
+  ],
+  "RIZIN男祭り": [
+   "https://www.youtube.com/watch?v=JQAE0USd-9g"
+  ],
+  "RIZIN.51": [
+   "https://www.youtube.com/watch?v=j0tmYi3Re4o"
+  ],
+  "RIZIN.52": [
+   "https://www.youtube.com/watch?v=L5WGwbdRjYk"
+  ]
+ },
+ "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"
+}

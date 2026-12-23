@@ -1,0 +1,29 @@
+{
+ "member_id": "m_yt_7487b80a",
+ "name": "元谷友貴",
+ "color": "#e84393",
+ "channel": "元谷友貴",
+ "generated": "2026-12-23",
+ "videos": 1,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "超RIZIN.3",
+   "date": "2024-07-28",
+   "no": 6,
+   "f1": "芦澤竜誠",
+   "f2": "皇治",
+   "pick": "皇治",
+   "pick_method": "不明",
+   "winner": "芦澤竜誠",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  }
+ ],
+ "event_videos": {
+  "超RIZIN.3": [
+   "https://www.youtube.com/watch?v=4Mpq7kiQAl4"
+  ]
+ }
+}

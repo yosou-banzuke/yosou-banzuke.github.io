@@ -2,8 +2,8 @@
  "member_id": "m_yt_ito_hiroki",
  "name": "伊藤裕樹",
  "color": "#e17055",
- "channel": "RIZIN公式の事前番組・ゲスト出演",
- "generated": "2026-12-22",
+ "channel": "伊藤裕樹のありのまま",
+ "generated": "2026-12-23",
  "videos": 5,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
@@ -240,7 +240,8 @@
    "method": "KO",
    "hit": true,
    "how": true,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_03"
   }
  ],
  "event_videos": {
@@ -260,5 +261,5 @@
    "https://www.youtube.com/watch?v=67ozvfXXnFo"
   ]
  },
- "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"
+ "source_note": "本人のチャンネル（伊藤裕樹のありのまま）と、RIZIN公式の事前番組・他の人の番組への出演回から、本人の発言を2回の判定で確かめた予想だけを採点。"
 }

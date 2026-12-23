@@ -3,8 +3,8 @@
  "name": "久保優太",
  "color": "#bfef45",
  "channel": "久保優太ちゃんねる",
- "generated": "2026-12-22",
- "videos": 22,
+ "generated": "2026-12-23",
+ "videos": 24,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -348,6 +348,19 @@
   {
    "event": "RIZIN.51",
    "date": "2025-09-28",
+   "no": 3,
+   "f1": "山木麻弥",
+   "f2": "石坂空志",
+   "pick": "石坂空志",
+   "pick_method": "不明",
+   "winner": "石坂空志",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.51",
+   "date": "2025-09-28",
    "no": 1,
    "f1": "大和哲也",
    "f2": "奥山貴大",
@@ -362,11 +375,11 @@
    "event": "RIZIN.51",
    "date": "2025-09-28",
    "no": 3,
-   "f1": "山木麻弥",
-   "f2": "石坂空志",
-   "pick": "石坂空志",
-   "pick_method": "不明",
-   "winner": "石坂空志",
+   "f1": "冨澤大智",
+   "f2": "平本丈",
+   "pick": "冨澤大智",
+   "pick_method": "KO",
+   "winner": "冨澤大智",
    "method": "DEC",
    "hit": true,
    "how": false
@@ -465,6 +478,32 @@
   {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
+   "no": 1,
+   "f1": "芦澤竜誠",
+   "f2": "ジョリー",
+   "pick": "芦澤竜誠",
+   "pick_method": "判定",
+   "winner": "ジョリー",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 8,
+   "f1": "福田龍彌",
+   "f2": "安藤達也",
+   "pick": "安藤達也",
+   "pick_method": "判定",
+   "winner": "福田龍彌",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
    "no": 9,
    "f1": "クレベル・コイケ",
    "f2": "ヴガール・ケラモフ",
@@ -487,6 +526,19 @@
    "method": "DEC",
    "hit": false,
    "how": false
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 11,
+   "f1": "扇久保博正",
+   "f2": "元谷友貴",
+   "pick": "扇久保博正",
+   "pick_method": "判定",
+   "winner": "扇久保博正",
+   "method": "DEC",
+   "hit": true,
+   "how": true
   },
   {
    "event": "RIZIN 師走の超強者祭り",
@@ -630,7 +682,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm15"
+   "portal_event": "ev_lm15",
+   "portal_fight": "lm15_09"
   },
   {
    "event": "RIZIN LANDMARK 15",
@@ -644,7 +697,23 @@
    "method": "KO",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm15"
+   "portal_event": "ev_lm15",
+   "portal_fight": "lm15_11"
+  },
+  {
+   "event": "超RIZIN.5 浪速の超復活祭り",
+   "date": "2026-09-10",
+   "no": 6,
+   "f1": "カルシャガ・ダウトベック",
+   "f2": "平本蓮",
+   "pick": "平本蓮",
+   "pick_method": "判定",
+   "winner": "平本蓮",
+   "method": "DEC",
+   "hit": true,
+   "how": true,
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_06"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -658,7 +727,8 @@
    "method": "KO",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_07"
   }
  ],
  "event_videos": {
@@ -698,7 +768,8 @@
    "https://www.youtube.com/watch?v=Y4qak0oAZQ8"
   ],
   "RIZIN 師走の超強者祭り": [
-   "https://www.youtube.com/watch?v=a0gC5HIIV3M"
+   "https://www.youtube.com/watch?v=a0gC5HIIV3M",
+   "https://www.youtube.com/watch?v=rjfn0lfjfus"
   ],
   "RIZIN.52": [
    "https://www.youtube.com/watch?v=oXQNLtHuc9s",
@@ -708,6 +779,7 @@
    "https://www.youtube.com/watch?v=93jrIre2IWA"
   ],
   "超RIZIN.5 浪速の超復活祭り": [
+   "https://www.youtube.com/watch?v=KlomSwbI6Wg",
    "https://www.youtube.com/watch?v=mXLtGbA05X8"
   ]
  }

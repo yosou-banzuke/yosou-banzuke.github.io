@@ -3,8 +3,8 @@
  "name": "秋元強真",
  "color": "#6c5ce7",
  "channel": "秋元強真 Kyoma Akimoto",
- "generated": "2026-12-22",
- "videos": 19,
+ "generated": "2026-12-23",
+ "videos": 21,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -283,6 +283,19 @@
   {
    "event": "RIZIN男祭り",
    "date": "2025-05-04",
+   "no": 2,
+   "f1": "上田貴央",
+   "f2": "ヴィニシウス",
+   "pick": "上田貴央",
+   "pick_method": "一本",
+   "winner": "ヴィニシウス",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
    "no": 1,
    "f1": "平本丈",
    "f2": "田丸辰",
@@ -297,13 +310,13 @@
    "event": "RIZIN男祭り",
    "date": "2025-05-04",
    "no": 2,
-   "f1": "上田貴央",
-   "f2": "ヴィニシウス",
-   "pick": "上田貴央",
-   "pick_method": "一本",
-   "winner": "ヴィニシウス",
-   "method": "DEC",
-   "hit": false,
+   "f1": "山本アーセン",
+   "f2": "冨澤大智",
+   "pick": "山本アーセン",
+   "pick_method": "不明",
+   "winner": "山本アーセン",
+   "method": "SUB",
+   "hit": true,
    "how": false
   },
   {
@@ -957,6 +970,19 @@
    "how": true
   },
   {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
+   "no": 11,
+   "f1": "ダニー・サバテロ",
+   "f2": "井上直樹",
+   "pick": "井上直樹",
+   "pick_method": "判定",
+   "winner": "ダニー・サバテロ",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN.52",
    "date": "2026-03-07",
    "no": 1,
@@ -1449,7 +1475,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_03"
   },
   {
    "event": "RIZIN.54",
@@ -1463,7 +1490,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_02"
   },
   {
    "event": "RIZIN.54",
@@ -1477,7 +1505,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_01"
   },
   {
    "event": "RIZIN.54",
@@ -1491,7 +1520,8 @@
    "method": "SUB",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_07"
   },
   {
    "event": "RIZIN.54",
@@ -1505,7 +1535,8 @@
    "method": "SUB",
    "hit": true,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_05"
   },
   {
    "event": "RIZIN.54",
@@ -1519,7 +1550,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_06"
   },
   {
    "event": "RIZIN.54",
@@ -1533,7 +1565,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_08"
   },
   {
    "event": "RIZIN.54",
@@ -1547,7 +1580,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_r54"
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_09"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1561,7 +1595,8 @@
    "method": "SUB",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_01"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1575,7 +1610,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_03"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1589,7 +1625,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_05"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1603,7 +1640,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_04"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1617,7 +1655,8 @@
    "method": "DEC",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_06"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -1631,7 +1670,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_08"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1645,7 +1685,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_04"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1659,7 +1700,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_10"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1673,7 +1715,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_01"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1687,7 +1730,8 @@
    "method": "KO",
    "hit": true,
    "how": true,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_05"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1701,7 +1745,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_07"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1715,7 +1760,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_06"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1729,7 +1775,8 @@
    "method": "KO",
    "hit": true,
    "how": true,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_02"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1743,7 +1790,113 @@
    "method": "KO",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_03"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 1,
+   "f1": "力也",
+   "f2": "木村琉音",
+   "pick": "木村琉音",
+   "pick_method": "KO",
+   "winner": "力也",
+   "method": "DEC",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_01"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 7,
+   "f1": "キム・ギョンピョ",
+   "f2": "ヌルハン・ズマガジー",
+   "pick": "ヌルハン・ズマガジー",
+   "pick_method": "判定",
+   "winner": "ヌルハン・ズマガジー",
+   "method": "KO",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_04"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 8,
+   "f1": "牛久絢太郎",
+   "f2": "リー・カイウェン",
+   "pick": "牛久絢太郎",
+   "pick_method": "判定",
+   "winner": "牛久絢太郎",
+   "method": "DEC",
+   "hit": true,
+   "how": true,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_05"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 10,
+   "f1": "鹿志村仁之介",
+   "f2": "太田忍",
+   "pick": "太田忍",
+   "pick_method": "判定",
+   "winner": "鹿志村仁之介",
+   "method": "SUB",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_08"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 11,
+   "f1": "福田龍彌",
+   "f2": "キム・スーチョル",
+   "pick": "福田龍彌",
+   "pick_method": "KO",
+   "winner": "福田龍彌",
+   "method": "DEC",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_09"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 12,
+   "f1": "井上直樹",
+   "f2": "イリスベク・ティレノフ",
+   "pick": "井上直樹",
+   "pick_method": "判定",
+   "winner": "イリスベク・ティレノフ",
+   "method": "DEC",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_11"
+  },
+  {
+   "event": "RIZIN.55",
+   "date": "2026-11-08",
+   "no": 13,
+   "f1": "神龍誠",
+   "f2": "トニー・ララミー",
+   "pick": "神龍誠",
+   "pick_method": "判定",
+   "winner": "トニー・ララミー",
+   "method": "DEC",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_lm17",
+   "portal_fight": "r55_10"
   }
  ],
  "event_videos": {
@@ -1780,6 +1933,7 @@
    "https://www.youtube.com/watch?v=NEhzXNT5mDo"
   ],
   "RIZIN.52": [
+   "https://www.youtube.com/watch?v=GdzosbX35Cg",
    "https://www.youtube.com/watch?v=m0Fe5qQNpPQ"
   ],
   "RIZIN LANDMARK 13": [
@@ -1799,6 +1953,9 @@
   ],
   "RIZIN LANDMARK 16": [
    "https://www.youtube.com/watch?v=uU-QWzbPgCY"
+  ],
+  "RIZIN.55": [
+   "https://www.youtube.com/watch?v=ixKPI7iteqY"
   ]
  }
 }

@@ -3,8 +3,8 @@
  "name": "堀口恭司",
  "color": "#daa520",
  "channel": "Kyoji Horiguchi",
- "generated": "2026-12-22",
- "videos": 16,
+ "generated": "2026-12-23",
+ "videos": 18,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -268,6 +268,19 @@
    "how": false
   },
   {
+   "event": "RIZIN.44",
+   "date": "2023-09-24",
+   "no": 10,
+   "f1": "クレベル・コイケ",
+   "f2": "金原正徳",
+   "pick": "クレベル・コイケ",
+   "pick_method": "一本",
+   "winner": "金原正徳",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN.47",
    "date": "2024-06-09",
    "no": 9,
@@ -303,6 +316,19 @@
    "pick_method": "一本",
    "winner": "矢地祐介",
    "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
+   "no": 8,
+   "f1": "フアン・アーチュレッタ",
+   "f2": "ラジャブアリ・シェイドゥラエフ",
+   "pick": "ラジャブアリ・シェイドゥラエフ",
+   "pick_method": "KO",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "SUB",
    "hit": true,
    "how": false
   },
@@ -435,6 +461,71 @@
    "method": "KO",
    "hit": false,
    "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 1,
+   "f1": "元谷友貴",
+   "f2": "ヒロヤ",
+   "pick": "元谷友貴",
+   "pick_method": "一本",
+   "winner": "元谷友貴",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 2,
+   "f1": "ホセ・トーレス",
+   "f2": "扇久保博正",
+   "pick": "ホセ・トーレス",
+   "pick_method": "KO",
+   "winner": "扇久保博正",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 3,
+   "f1": "伊藤裕樹",
+   "f2": "エンカジムーロ・ズールー",
+   "pick": "エンカジムーロ・ズールー",
+   "pick_method": "KO",
+   "winner": "伊藤裕樹",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 4,
+   "f1": "アリベク・ガジャマトフ",
+   "f2": "征矢貴",
+   "pick": "征矢貴",
+   "pick_method": "KO",
+   "winner": "アリベク・ガジャマトフ",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 5,
+   "f1": "神龍誠",
+   "f2": "山本アーセン",
+   "pick": "神龍誠",
+   "pick_method": "一本",
+   "winner": "神龍誠",
+   "method": "SUB",
+   "hit": true,
+   "how": true
   },
   {
    "event": "超RIZIN.4 真夏の喧嘩祭り",
@@ -660,6 +751,19 @@
   {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
+   "no": 11,
+   "f1": "ダニー・サバテロ",
+   "f2": "井上直樹",
+   "pick": "ダニー・サバテロ",
+   "pick_method": "判定",
+   "winner": "ダニー・サバテロ",
+   "method": "DEC",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN 師走の超強者祭り",
+   "date": "2025-12-31",
    "no": 12,
    "f1": "ホベルト・サトシ・ソウザ",
    "f2": "イルホム・ノジモフ",
@@ -734,7 +838,8 @@
    "method": "SUB",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_01"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -748,7 +853,8 @@
    "method": "DEC",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_03"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -762,7 +868,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_05"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -776,7 +883,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_04"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -790,7 +898,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_06"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -804,7 +913,8 @@
    "method": "KO",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_07"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -818,7 +928,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_08"
   }
  ],
  "event_videos": {
@@ -840,6 +951,9 @@
   "RIZIN.42": [
    "https://www.youtube.com/watch?v=yzHNKhkee3k"
   ],
+  "RIZIN.44": [
+   "https://www.youtube.com/watch?v=dQZH6NY-5FQ"
+  ],
   "RIZIN.47": [
    "https://www.youtube.com/watch?v=pvoxn1ES85c"
   ],
@@ -850,6 +964,7 @@
    "https://www.youtube.com/watch?v=ZA6V4i_QzrI"
   ],
   "超RIZIN.4 真夏の喧嘩祭り": [
+   "https://www.youtube.com/watch?v=wBG85aF9Cog",
    "https://www.youtube.com/watch?v=zkpKpzF20so"
   ],
   "RIZIN.51": [

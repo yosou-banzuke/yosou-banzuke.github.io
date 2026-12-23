@@ -143,19 +143,32 @@
       return list.filter(Boolean);
     } catch (e) { return []; }
   };
+  // 遡りの予想のうち、通算に足すもの。サイトの大会（portal_event）の分は1試合ずつ（portal_fight）サイトの試合に対応させ、
+  //  ・その試合にサイトの予想がある → サイトの予想を正として足さない（二重に数えない）
+  //  ・サイトに無い試合／サイトで数えない試合（中止・体重超過・キック・無効）→ 足さない（サイトの数え方に揃える）
+  //  ・それ以外 → 足す（コラボ回などでサイトが取りこぼした試合を埋める）
+  // 旧：サイトにその大会の予想が1件でもあれば、遡りを大会まるごと捨てていた（2026-12-23 修正）
+  window.retroKeep = function (picks, liveFights, fById) {
+    return (picks || []).filter(x => {
+      if (!x.portal_event) return true;
+      if (!x.portal_fight || liveFights.has(x.portal_fight)) return false;
+      const f = fById[x.portal_fight]; if (!f) return false;
+      const s = window.scoreFight({ winner_id: f.winner_id }, f, { scope: "career" });
+      return !!(s && s.counted);
+    });
+  };
   // computeLeaderboard の opts.extra に渡す形（member_id → { answered, decided, hits }）。ピタリは遡りに無い
   window.retroExtra = function (retro, fights, predictions) {
     const fById = Object.fromEntries(fights.map(f => [f.id, f]));
-    const liveEv = {};
+    const liveF = {};
     for (const p of predictions) {
       const f = fById[p.fight_id]; if (!f) continue;
       const s = window.scoreFight(p, f, { scope: "career" });
-      if (s && s.counted) (liveEv[p.member_id] ||= new Set()).add(f.event_id);
+      if (s && s.counted) (liveF[p.member_id] ||= new Set()).add(f.id);
     }
     const out = {};
     for (const C of retro || []) {
-      const lv = liveEv[C.member_id] || new Set();
-      const ps = (C.picks || []).filter(x => !(x.portal_event && lv.has(x.portal_event)));
+      const ps = window.retroKeep(C.picks, liveF[C.member_id] || new Set(), fById);
       if (ps.length) out[C.member_id] = { answered: ps.length, decided: ps.length, hits: ps.filter(x => x.hit).length };
     }
     return out;
@@ -165,7 +178,16 @@
   //  - 斎藤裕：「勝敗予想しない方針に変わったように見受けられるなら抜く。不公平じゃん？」
   //    RIZIN.54までは「勝敗予想」、超RIZIN.5から「展開予想」。RIZIN.55（nkdSWqhsDYs）は注目カードだけで勝者を言わない（「五分五分」）
   //  - 久保優太：「久保はずそう」＝自分の勝敗予想はLANDMARK 15（2026-07）が最後で、以降は直前解説だけ
-  window.RANK_HIDDEN = ["m_yt_tsuruya", "m_yt_yutakasaito", "m_yt_69bc9bd4"];
+  // ★ランキングに載せる予想者（YouTuber・格闘家）は名簿で決める（Gaku 12/23「ランキングに載せる人と、各試合の勝敗に載せる人は分けて。
+  // 裏で計測していいけど、ランキングに載せると情報量が多すぎる」）。名簿に無い動画の予想者は、ランキング（ランク外の一覧も）と
+  // フォローの候補に出さない。予想そのものは各試合の下（みんなの予想・割合）に残る。登録した一般の人と美食会はこれまでどおり。
+  // 名簿＝Gakuが選んだ11人（12/23 ジョビン向け素材と同じ顔ぶれ）＋金原正徳（12/23「ランキングに組み込まないと」）。北方・細川は載せない（12/23）
+  window.RANKED_YT = new Set([
+    "m_yt_922c02ef", "m_yt_mmavoyagegi", "m_yt_b91a384d", "m_yt_ogichannel", "m_yt_yusukeyachi", "m_yt_shintaroishiwatari",
+    "m_yt_kyomaakimoto", "m_yt_kawajiri", "m_yt_shinyaaoki", "m_yt_kyojihoriguchi", "m_yt_inoue_yusaku", "m_yt_kaneharamasanorinoki",
+  ]);
+  // 以前の「ランキングにだけ出さない人」の一覧と同じ使い方（RANK_HIDDEN.includes(id)）で、名簿の外の動画予想者を外す
+  window.RANK_HIDDEN = { includes: (id) => /^m_yt_/.test(String(id || "")) && !window.RANKED_YT.has(id) };
   // 美食会は特別グループ。一般の人の画面には出さない（Gaku 11/11「表からは美食会の要素を消して。一般客の動線に美食会がいないか」
   // 「一般ランキングにはハメ太郎はいてもいい」）。美食会の名前を選んでいるブラウザ＝3人が見ている時だけ、常時掲載・上に固定・予想まとめを出す。
   // 一般の人には規定数どおり＝実力でランクインした時だけ載る

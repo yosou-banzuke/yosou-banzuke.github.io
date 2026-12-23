@@ -1,0 +1,74 @@
+{
+ "member_id": "m_yt_336fd122",
+ "name": "前田日明",
+ "color": "#4363d8",
+ "channel": "前田日明チャンネル",
+ "generated": "2026-12-23",
+ "videos": 3,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "超RIZIN.2",
+   "date": "2023-07-30",
+   "no": 8,
+   "f1": "朝倉未来",
+   "f2": "ヴガール・ケラモフ",
+   "pick": "ヴガール・ケラモフ",
+   "pick_method": "判定",
+   "winner": "ヴガール・ケラモフ",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
+   "no": 9,
+   "f1": "太田忍",
+   "f2": "芦澤竜誠",
+   "pick": "太田忍",
+   "pick_method": "KO",
+   "winner": "太田忍",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
+   "no": 16,
+   "f1": "フアン・アーチュレッタ",
+   "f2": "朝倉海",
+   "pick": "朝倉海",
+   "pick_method": "KO",
+   "winner": "朝倉海",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
+   "no": 3,
+   "f1": "金太郎",
+   "f2": "秋元強真",
+   "pick": "金太郎",
+   "pick_method": "不明",
+   "winner": "秋元強真",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  }
+ ],
+ "event_videos": {
+  "超RIZIN.2": [
+   "https://www.youtube.com/watch?v=8lUwXIVS-2E"
+  ],
+  "RIZIN.45": [
+   "https://www.youtube.com/watch?v=mkkXQO7jct4"
+  ],
+  "RIZIN.48": [
+   "https://www.youtube.com/watch?v=QUtGnL7Tr54"
+  ]
+ }
+}

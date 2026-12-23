@@ -3,8 +3,8 @@
  "name": "井上雄策",
  "color": "#6b8e23",
  "channel": "RIZIN公式 事前番組",
- "generated": "2026-12-22",
- "videos": 13,
+ "generated": "2026-12-23",
+ "videos": 12,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -92,7 +92,7 @@
    "f1": "スパイク・カーライル",
    "f2": "キム・ギョンピョ",
    "pick": "スパイク・カーライル",
-   "pick_method": "判定",
+   "pick_method": "不明",
    "winner": "スパイク・カーライル",
    "method": "SUB",
    "hit": true,
@@ -122,32 +122,6 @@
    "winner": "堀口恭司",
    "method": "DEC",
    "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.48",
-   "date": "2024-09-29",
-   "no": 8,
-   "f1": "フアン・アーチュレッタ",
-   "f2": "ラジャブアリ・シェイドゥラエフ",
-   "pick": "フアン・アーチュレッタ",
-   "pick_method": "不明",
-   "winner": "ラジャブアリ・シェイドゥラエフ",
-   "method": "SUB",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.50",
-   "date": "2025-03-30",
-   "no": 1,
-   "f1": "魚井フルスイング",
-   "f2": "赤田プレイボイ功輝",
-   "pick": "赤田プレイボイ功輝",
-   "pick_method": "判定",
-   "winner": "魚井フルスイング",
-   "method": "DEC",
-   "hit": false,
    "how": false
   },
   {
@@ -225,19 +199,6 @@
    "pick_method": "不明",
    "winner": "エドポロキング",
    "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.50",
-   "date": "2025-03-30",
-   "no": 10,
-   "f1": "ルイス・グスタボ",
-   "f2": "野村駿太",
-   "pick": "ルイス・グスタボ",
-   "pick_method": "判定",
-   "winner": "野村駿太",
-   "method": "DEC",
    "hit": false,
    "how": false
   },
@@ -348,32 +309,6 @@
   {
    "event": "超RIZIN.4 真夏の喧嘩祭り",
    "date": "2025-07-27",
-   "no": 2,
-   "f1": "ホセ・トーレス",
-   "f2": "扇久保博正",
-   "pick": "扇久保博正",
-   "pick_method": "判定",
-   "winner": "扇久保博正",
-   "method": "DEC",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "超RIZIN.4 真夏の喧嘩祭り",
-   "date": "2025-07-27",
-   "no": 3,
-   "f1": "伊藤裕樹",
-   "f2": "エンカジムーロ・ズールー",
-   "pick": "伊藤裕樹",
-   "pick_method": "KO",
-   "winner": "伊藤裕樹",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "超RIZIN.4 真夏の喧嘩祭り",
-   "date": "2025-07-27",
    "no": 4,
    "f1": "アリベク・ガジャマトフ",
    "f2": "征矢貴",
@@ -469,7 +404,7 @@
    "f1": "パトリッキー・ピットブル",
    "f2": "野村駿太",
    "pick": "野村駿太",
-   "pick_method": "KO",
+   "pick_method": "不明",
    "winner": "野村駿太",
    "method": "DEC",
    "hit": true,
@@ -487,19 +422,6 @@
    "method": "DEC",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN.51",
-   "date": "2025-09-28",
-   "no": 3,
-   "f1": "冨澤大智",
-   "f2": "平本丈",
-   "pick": "冨澤大智",
-   "pick_method": "不明",
-   "winner": "冨澤大智",
-   "method": "DEC",
-   "hit": true,
-   "how": false
   },
   {
    "event": "RIZIN.51",
@@ -526,19 +448,6 @@
    "method": "DEC",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN.51",
-   "date": "2025-09-28",
-   "no": 7,
-   "f1": "梅野源治",
-   "f2": "芦澤竜誠",
-   "pick": "梅野源治",
-   "pick_method": "不明",
-   "winner": "梅野源治",
-   "method": "DEC",
-   "hit": true,
-   "how": false
   },
   {
    "event": "RIZIN.51",
@@ -630,19 +539,6 @@
    "method": "SUB",
    "hit": true,
    "how": false
-  },
-  {
-   "event": "RIZIN.52",
-   "date": "2026-03-07",
-   "no": 1,
-   "f1": "NOEL",
-   "f2": "イ・ボミ",
-   "pick": "NOEL",
-   "pick_method": "一本",
-   "winner": "NOEL",
-   "method": "SUB",
-   "hit": true,
-   "how": true
   },
   {
    "event": "RIZIN.52",
@@ -755,7 +651,7 @@
    "f1": "ダイキ・ライトイヤー",
    "f2": "梅野源治",
    "pick": "梅野源治",
-   "pick_method": "判定",
+   "pick_method": "不明",
    "winner": "ダイキ・ライトイヤー",
    "method": "SUB",
    "hit": false,
@@ -768,7 +664,7 @@
    "f1": "松嶋こよみ",
    "f2": "ライアン・カファロ",
    "pick": "松嶋こよみ",
-   "pick_method": "不明",
+   "pick_method": "KO",
    "winner": "ライアン・カファロ",
    "method": "SUB",
    "hit": false,
@@ -924,12 +820,13 @@
    "f1": "ヴガール・ケラモフ",
    "f2": "高木凌",
    "pick": "高木凌",
-   "pick_method": "不明",
+   "pick_method": "KO",
    "winner": "ヴガール・ケラモフ",
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_03"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -943,7 +840,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_05"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -957,7 +855,8 @@
    "method": "DEC",
    "hit": true,
    "how": false,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_04"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -971,7 +870,8 @@
    "method": "DEC",
    "hit": true,
    "how": true,
-   "portal_event": "ev_cho5"
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_06"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
@@ -980,12 +880,13 @@
    "f1": "朝倉未来",
    "f2": "青木真也",
    "pick": "朝倉未来",
-   "pick_method": "不明",
+   "pick_method": "KO",
    "winner": "朝倉未来",
    "method": "KO",
    "hit": true,
-   "how": false,
-   "portal_event": "ev_cho5"
+   "how": true,
+   "portal_event": "ev_cho5",
+   "portal_fight": "cho5_07"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -999,7 +900,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_10"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1013,7 +915,8 @@
    "method": "KO",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_01"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1027,7 +930,8 @@
    "method": "KO",
    "hit": true,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_05"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1041,7 +945,8 @@
    "method": "DEC",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_06"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1055,7 +960,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_02"
   },
   {
    "event": "RIZIN LANDMARK 16",
@@ -1069,7 +975,8 @@
    "method": "KO",
    "hit": false,
    "how": false,
-   "portal_event": "ev_lm16"
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_03"
   }
  ],
  "event_videos": {
@@ -1078,9 +985,6 @@
   ],
   "RIZIN.47": [
    "https://www.youtube.com/watch?v=FFLSzKj-6T4"
-  ],
-  "RIZIN.48": [
-   "https://www.youtube.com/watch?v=lkzaQL8a_0U"
   ],
   "RIZIN.50": [
    "https://www.youtube.com/watch?v=kSIpb4Km59I"

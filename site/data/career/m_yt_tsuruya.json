@@ -1,0 +1,29 @@
+{
+ "member_id": "m_yt_tsuruya",
+ "name": "鶴屋怜",
+ "color": "#ff7f50",
+ "channel": "鶴屋怜格闘チャンネル",
+ "generated": "2026-12-23",
+ "videos": 1,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
+   "no": 15,
+   "f1": "朝倉未来",
+   "f2": "鈴木千裕",
+   "pick": "鈴木千裕",
+   "pick_method": "KO",
+   "winner": "朝倉未来",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  }
+ ],
+ "event_videos": {
+  "RIZIN男祭り": [
+   "https://www.youtube.com/watch?v=POK3FDBKoVk"
+  ]
+ }
+}

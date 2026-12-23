@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223145557">
+<link rel="stylesheet" href="css/style.css?v=20261223172816">
 <style>
 /* 予想者の「通算成績カード」。過去大会まで遡って採点した結果を、1スクショでXに貼れる形にする。
    上半分＝カード（スクショ範囲）、下＝大会ごとの明細（検証用。出典の動画へ飛べる）。 */
@@ -161,12 +161,12 @@ body { padding-bottom: 40px; }
 <div class="cr-detail" id="detail"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223145557"></script>
-<script src="js/techniques.js?v=20261223145557"></script>
-<script src="js/demo-data.js?v=20261223145557"></script>
-<script src="js/api.js?v=20261223145557"></script>
-<script src="js/app.js?v=20261223145557"></script>
-<script src="js/glyph_fit.js?v=20261223145557"></script>
+<script src="js/config.js?v=20261223172816"></script>
+<script src="js/techniques.js?v=20261223172816"></script>
+<script src="js/demo-data.js?v=20261223172816"></script>
+<script src="js/api.js?v=20261223172816"></script>
+<script src="js/app.js?v=20261223172816"></script>
+<script src="js/glyph_fit.js?v=20261223172816"></script>
 <script>
 // 戦績は「的中（勝者を当てたか）」だけで見せる。シンプル優先（Gaku・2026-10-20）。
 // 勝ち方（KO/一本/判定）の一致はデータには持っているが、ピタリの定義が決まるまで表に出さない。
@@ -181,6 +181,7 @@ function ring(v) {
 }
 
 // サイト稼働後の大会（Supabase）を、遡りデータと同じ形に揃える
+const FBYID = {};   // 結果の出た大会の全試合（遡りをサイトの試合に1試合ずつ対応させる・app.js retroKeep）
 async function livePicks(memId) {
   const [events, fighters] = await Promise.all([DB.listEvents(), DB.listFighters()]);
   const FMAP = fighterMap(fighters);
@@ -188,12 +189,13 @@ async function livePicks(memId) {
   for (const ev of events) {
     if (ev.status !== "finished") continue;
     const fights = await DB.listFights(ev.id);
+    for (const f of fights) FBYID[f.id] = f;
     const preds = await DB.listPredictions({ fightIds: fights.map(f => f.id), memberId: memId });
     for (const p of preds) {
       const f = fights.find(x => x.id === p.fight_id);
       const s = f && window.scoreFight(p, f, { scope: "career" });
       if (!s || !s.counted) continue;
-      out.push({ event: ev.name, event_id: ev.id, date: ev.event_date, live: true,
+      out.push({ event: ev.name, event_id: ev.id, fight_id: f.id, date: ev.event_date, live: true,
         f1: FMAP[f.fighter1_id]?.name, f2: FMAP[f.fighter2_id]?.name, pick: FMAP[p.winner_id]?.name,
         pick_method: M2[p.method] || "不明", winner: FMAP[f.winner_id]?.name, method: f.result_method,
         hit: !!s.winnerHit, how: !!s.winnerHit && M2[p.method] === M2[f.result_method] });
@@ -231,9 +233,8 @@ async function load() {
   if (me) { C.name = me.name; C.color = me.color || C.color; }
   let live = [];
   try { live = await livePicks(id); } catch (e) { live = []; }
-  const liveEv = new Set(live.map(x => x.event_id));
-  // サイトに載っている大会は本番データを優先（遡り分と二重に数えない）
-  const retro = C.picks.filter(x => !(x.portal_event && liveEv.has(x.portal_event)));
+  // サイトに予想がある試合はサイトの予想を優先（遡り分と二重に数えない）。1試合ずつ突き合わせる（app.js retroKeep・2026-12-23）
+  const retro = window.retroKeep(C.picks, new Set(live.map(x => x.fight_id)), FBYID);
   const all = [...retro, ...live].sort((a, b) => (a.date + String(a.no || 0)).localeCompare(b.date + String(b.no || 0)));
   if (!all.length) {
     card.innerHTML = id === getMemberId()

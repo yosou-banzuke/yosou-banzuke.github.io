@@ -1,0 +1,265 @@
+{
+ "member_id": "m_yt_satoshi",
+ "name": "ホベルト・サトシ・ソウザ",
+ "color": "#469990",
+ "channel": "RIZIN公式の事前番組・ゲスト出演",
+ "generated": "2026-12-23",
+ "videos": 8,
+ "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
+ "picks": [
+  {
+   "event": "RIZIN.24",
+   "date": "2020-09-27",
+   "no": 1,
+   "f1": "矢地祐介",
+   "f2": "大原樹理",
+   "pick": "矢地祐介",
+   "pick_method": "不明",
+   "winner": "大原樹理",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.24",
+   "date": "2020-09-27",
+   "no": 8,
+   "f1": "久米鷹介",
+   "f2": "北岡悟",
+   "pick": "久米鷹介",
+   "pick_method": "不明",
+   "winner": "久米鷹介",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
+   "no": 1,
+   "f1": "渡部修斗",
+   "f2": "内藤頌貴",
+   "pick": "内藤頌貴",
+   "pick_method": "不明",
+   "winner": "渡部修斗",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK vol.1",
+   "date": "2021-10-02",
+   "no": 4,
+   "f1": "朝倉未来",
+   "f2": "萩原京平",
+   "pick": "朝倉未来",
+   "pick_method": "不明",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.39",
+   "date": "2022-10-23",
+   "no": 9,
+   "f1": "武田光司",
+   "f2": "ザック・ゼイン",
+   "pick": "武田光司",
+   "pick_method": "不明",
+   "winner": "武田光司",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 1,
+   "f1": "雑賀達也",
+   "f2": "アリ・アブドゥルカリコフ",
+   "pick": "アリ・アブドゥルカリコフ",
+   "pick_method": "不明",
+   "winner": "アリ・アブドゥルカリコフ",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 8,
+   "f1": "斎藤裕",
+   "f2": "平本蓮",
+   "pick": "平本蓮",
+   "pick_method": "不明",
+   "winner": "斎藤裕",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 9,
+   "f1": "牛久絢太郎",
+   "f2": "朝倉未来",
+   "pick": "朝倉未来",
+   "pick_method": "不明",
+   "winner": "朝倉未来",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 8",
+   "date": "2024-02-24",
+   "no": 4,
+   "f1": "阿部大治",
+   "f2": "押忍マン洸太",
+   "pick": "阿部大治",
+   "pick_method": "不明",
+   "winner": "阿部大治",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 8",
+   "date": "2024-02-24",
+   "no": 5,
+   "f1": "芦田崇宏",
+   "f2": "鈴木博昭",
+   "pick": "鈴木博昭",
+   "pick_method": "不明",
+   "winner": "鈴木博昭",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 8",
+   "date": "2024-02-24",
+   "no": 9,
+   "f1": "ルイス・グスタボ",
+   "f2": "堀江圭功",
+   "pick": "ルイス・グスタボ",
+   "pick_method": "不明",
+   "winner": "ルイス・グスタボ",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 8,
+   "f1": "太田忍",
+   "f2": "金太郎",
+   "pick": "太田忍",
+   "pick_method": "一本",
+   "winner": "太田忍",
+   "method": "SUB",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 9,
+   "f1": "高木凌",
+   "f2": "リー・カイウェン",
+   "pick": "高木凌",
+   "pick_method": "一本",
+   "winner": "高木凌",
+   "method": "KO",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.53",
+   "date": "2026-05-10",
+   "no": 11,
+   "f1": "イルホム・ノジモフ",
+   "f2": "ルイス・グスタボ",
+   "pick": "ルイス・グスタボ",
+   "pick_method": "KO",
+   "winner": "ルイス・グスタボ",
+   "method": "KO",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN.54",
+   "date": "2026-08-11",
+   "no": 3,
+   "f1": "平本丈",
+   "f2": "ジョリー",
+   "pick": "ジョリー",
+   "pick_method": "一本",
+   "winner": "平本丈",
+   "method": "KO",
+   "hit": false,
+   "how": false,
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_01"
+  },
+  {
+   "event": "RIZIN.54",
+   "date": "2026-08-11",
+   "no": 9,
+   "f1": "佐藤将光",
+   "f2": "パッチー・ミックス",
+   "pick": "佐藤将光",
+   "pick_method": "判定",
+   "winner": "佐藤将光",
+   "method": "DEC",
+   "hit": true,
+   "how": true,
+   "portal_event": "ev_r54",
+   "portal_fight": "r54_08"
+  },
+  {
+   "event": "RIZIN LANDMARK 16",
+   "date": "2026-10-03",
+   "no": 9,
+   "f1": "堀江圭功",
+   "f2": "宇佐美正パトリック",
+   "pick": "堀江圭功",
+   "pick_method": "一本",
+   "winner": "堀江圭功",
+   "method": "KO",
+   "hit": true,
+   "how": false,
+   "portal_event": "ev_lm16",
+   "portal_fight": "lm16_03"
+  }
+ ],
+ "event_videos": {
+  "RIZIN.24": [
+   "https://www.youtube.com/watch?v=pxyZxRNhSds"
+  ],
+  "RIZIN LANDMARK vol.1": [
+   "https://www.youtube.com/watch?v=20tbeobPVCI"
+  ],
+  "RIZIN.39": [
+   "https://www.youtube.com/watch?v=LYm_VDajMM8"
+  ],
+  "RIZIN LANDMARK 5": [
+   "https://www.youtube.com/watch?v=DpWDhjefNmM"
+  ],
+  "RIZIN LANDMARK 8": [
+   "https://www.youtube.com/watch?v=bFgsE58RFyo"
+  ],
+  "RIZIN.53": [
+   "https://www.youtube.com/watch?v=z278IdbQQvk"
+  ],
+  "RIZIN.54": [
+   "https://www.youtube.com/watch?v=K79gVcnW9WM"
+  ],
+  "RIZIN LANDMARK 16": [
+   "https://www.youtube.com/watch?v=67ozvfXXnFo"
+  ]
+ },
+ "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"
+}
