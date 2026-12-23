@@ -19,19 +19,19 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223145557">
+<link rel="stylesheet" href="css/style.css?v=20261223165946">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223145557"></script>
-<script src="js/techniques.js?v=20261223145557"></script>
-<script src="js/demo-data.js?v=20261223145557"></script>
-<script src="js/api.js?v=20261223145557"></script>
-<script src="js/app.js?v=20261223145557"></script>
-<script src="js/glyph_fit.js?v=20261223145557"></script>
+<script src="js/config.js?v=20261223165946"></script>
+<script src="js/techniques.js?v=20261223165946"></script>
+<script src="js/demo-data.js?v=20261223165946"></script>
+<script src="js/api.js?v=20261223165946"></script>
+<script src="js/app.js?v=20261223165946"></script>
+<script src="js/glyph_fit.js?v=20261223165946"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -126,7 +126,7 @@ const PH_LINK = `<a class="ph-link" href="philosophy.html"><b>熱狂は、予想
 async function renderPlayerSelect() {
   // 名前のかぶり確認と美食会の札のため全員を見る（一般の画面からは美食会を消すが、ここは表示しない／LINEの鍵のブラウザにだけ札を出す）
   const [members, teaser, rankCard, isGroup] = await Promise.all([DB.listMembers({ includeHidden: true }), nextEventTeaser(), joinRankCard(), bishokuDevice()]);
-  window._nameKeys = new Set(members.map(m => nameKey(m.name)));
+  window._nameKeys = new Set(members.flatMap(m => [m.name, m._real_name].filter(Boolean).map(nameKey)));
   // 美食会は特別グループ。3人の札は、美食会のLINEのリンクで開いたブラウザにだけ出す
   // （Gaku 11/11「表からは美食会の要素を消して」「ハメ太郎、丸山先生、抜き太郎のこのサンプルは、あんまり良くない」）。
   // インフルエンサーは予想の出典であって"なりすまし入口"にしない。
@@ -283,7 +283,7 @@ async function startGuest() {
   if (_guestBusy) return;
   const name = (document.getElementById("gname").value || "").trim();
   // 画面を開いてから他の人が同じ名前で登録したかもしれないので、押した時に一覧を取り直す
-  try { window._nameKeys = new Set((await DB.listMembers({ includeHidden: true })).map(m => nameKey(m.name))); } catch (e) { /* 取れなければ手元の一覧で見る */ }
+  try { window._nameKeys = new Set((await DB.listMembers({ includeHidden: true })).flatMap(m => [m.name, m._real_name].filter(Boolean).map(nameKey)));   /* 美食会の別名と元の名前の両方をふさぐ（12/23） */ } catch (e) { /* 取れなければ手元の一覧で見る */ }
   const problem = guestNameProblem(name);
   if (problem) { showGuestMsg(problem); return; }
   const pal = ["#e17055", "#00b894", "#0984e3", "#e84393", "#00cec9", "#6c5ce7", "#fdcb6e", "#d63031"];

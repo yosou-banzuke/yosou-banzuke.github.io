@@ -610,13 +610,14 @@
     // 11/11 は「一般ランキングにはハメ太郎はいてもいい」だったが、11/24 で切り離しに変わった。
     // 画面ごとに外すと漏れる（ランキング・大会の成績・みんなの予想・戦績ページ…）ので、読み取りの入口で一括して外す。
     // 美食会の3人が見ている時（isBishokuViewer）と管理画面では全部見せる。名前のかぶり確認は { includeHidden: true } で全員を見る
+    // ★12/23 Gaku：メインサイトでは美食会の3人も別名で一般の予想者として出す（隠さない）★
+    // 「はめ太郎はHAKU。抜き太郎はカタカナでシンジュクさん。丸山先生は丸山先生。メインサイトの方だけね。美食会の名前はそのまま」
+    // 美食会の3人が見ている時（isBishokuViewer）と管理画面では元の名前のまま。名前のかぶり確認（includeHidden）も別名で見せる
+    const PUBLIC_ALIAS = { m_hame: "HAKU", m_nuki: "シンジュクさん", m_maruyama: "丸山先生" };
     const hideGroup = (name, args, rows) => {
       if (!Array.isArray(rows) || !window.BISHOKU || /admin\.html$/.test(location.pathname)) return rows;
-      if (args[0] && args[0].includeHidden) return rows;
       if (typeof window.isBishokuViewer === "function" && window.isBishokuViewer()) return rows;
-      const hid = new Set(window.BISHOKU);
-      if (name === "listMembers") return rows.filter(m => !hid.has(m.id));
-      if (name === "listPredictions" || name === "listSupports") return rows.filter(r => !hid.has(r.member_id));
+      if (name === "listMembers") return rows.map(m => PUBLIC_ALIAS[m.id] ? Object.assign({}, m, { name: PUBLIC_ALIAS[m.id], _real_name: m.name }) : m);
       return rows;
     };
     // 同じページで同じものを何度も取りに行かない（11/24 監査：TOPで members と events を2回ずつ）。
