@@ -54,6 +54,26 @@ window.TECHNIQUES = [
 ];
 
 window.TECH_LABEL = Object.fromEntries(window.TECHNIQUES.map(t => [t.id, t.label]));
+
+// 予想の画面で決まり手を2段で選ぶための種類（12/23 Gaku「選ぶときパンパンに詰まってる」）。
+// 技の名前・IDはそのまま。種類の区切りは上の TECHNIQUES のコメント（パンチ／蹴り／肘・膝／詰め・絞め／腕関節／足関節／首・脊椎）に合わせた。
+// ボディ（パンチ・蹴り）は両方に置く（どちらから選んでも同じ技）。技が1つの種類は押したらそのまま決まる
+window.TECH_GROUPS = {
+  KO: [
+    { id: "punch", label: "パンチ", ids: ["right_straight", "left_straight", "right_hook", "left_hook", "upper", "body"] },
+    { id: "kick", label: "蹴り", ids: ["high_kick", "middle_kick", "low_kick", "body"] },
+    { id: "elbow_knee", label: "肘・膝", ids: ["elbow", "knee"] },
+    { id: "gnp", label: "パウンド", ids: ["gnp"] },
+    { id: "ko_other", label: "その他", ids: ["ko_other"] },
+  ],
+  SUB: [
+    { id: "choke", label: "絞め", ids: ["rnc", "guillotine", "triangle", "darce", "anaconda", "front_choke", "kata_gatame", "north_south"] },
+    { id: "arm", label: "腕の関節", ids: ["armbar", "kimura"] },
+    { id: "leg", label: "足の関節", ids: ["leglock", "kneebar"] },
+    { id: "neck", label: "首・背骨", ids: ["neck_crank", "twister"] },
+    { id: "sub_other", label: "その他", ids: ["sub_other"] },
+  ],
+};
 window.techsFor = (method) => window.TECHNIQUES.filter(t => t.method === method);
 
 // 略称マスタ：ALL PICKSの表など狭い場所で使う。長い技だけ短くする（無ければフルラベル）。

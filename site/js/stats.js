@@ -4,13 +4,15 @@
 // その場で判断できるように：戦績・勝ち方の割合・前戦（WIN／LOSE）。トグルで直近5試合（Gaku依頼11/7）
 // 開閉はカードを描き直しても保つ（選手をタップするたびに閉じないように）
 const statsOpen = new Set();
+// 決着の書き方の表記ゆれ（データは「判定 (全会一致)」「1R KO (パンチ)」の半角かっこ）を、画面では全角かっこに揃える（12/23 見え方の棚卸し）
+const howJa = (s) => String(s).replace(/\s*\(/g, "（").replace(/\)/g, "）");
 // 結果は記号でなく語で（Gaku 11/8「まるばつじゃなくて WIN LOSE にしよ」）
 const RMARK = { W: ["WIN", "w"], L: ["LOSE", "l"], D: ["DRAW", "d"], NC: ["NC", "d"] };
 const recentOf = (x) => [...(x?.history || [])].sort((a, b) => String(b.d).localeCompare(String(a.d)));
 // 日付は WIN／LOSE の下に小さく（11/8）。決着の説明の後ろに付けると説明が1行ぶん伸び、カードがスマホの1画面に収まらなくなる
 const resMark = (r, d) => { const [s, c] = RMARK[r] || ["?", "d"]; return `<span class="rm ${c}">${s}${d ? `<small>${esc(d)}</small>` : ""}</span>`; };
 const histRow = (r) => `<div class="st-row">${resMark(r.r, r.d)}<span class="st-body"><span class="st-opp">${esc(r.opp)}</span>
-  ${r.how ? `<span class="st-how">${esc(r.how)}</span>` : ""}</span></div>`;
+  ${r.how ? `<span class="st-how">${esc(howJa(r.how))}</span>` : ""}</span></div>`;
 // STATS は向かい合わせの表（Gaku 11/8「情報としては抜け漏れなくていいんだけど配置とかレイアウトデザインに余地あり」）：
 // 項目名（戦績・KO・一本・判定・年齢）を真ん中に1回だけ置き、左右の数字を同じ段で向かい合わせる＝比べたいものが横に並ぶ。
 // 前は左右それぞれに「KO 0 一本 7 判定 16」の凡例と割合入りのバーを持ち、年齢は戦績の横の空きに浮いていた。
@@ -145,5 +147,5 @@ function recordRow(r, byName) {
   const opp = byName?.[r.opp];
   return `<div class="st-row">${resMark(r.r, r.d)}<span class="st-body">${opp
     ? `<a class="st-opp lk" href="fighter.html?id=${opp.id}">${esc(r.opp)}<i>›</i></a>` : `<span class="st-opp">${esc(r.opp)}</span>`}
-    ${r.how ? `<span class="st-how">${esc(r.how)}</span>` : ""}</span></div>`;
+    ${r.how ? `<span class="st-how">${esc(howJa(r.how))}</span>` : ""}</span></div>`;
 }

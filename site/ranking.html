@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223172816">
+<link rel="stylesheet" href="css/style.css?v=20261223180626">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -162,12 +162,12 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223172816"></script>
-<script src="js/techniques.js?v=20261223172816"></script>
-<script src="js/demo-data.js?v=20261223172816"></script>
-<script src="js/api.js?v=20261223172816"></script>
-<script src="js/app.js?v=20261223172816"></script>
-<script src="js/glyph_fit.js?v=20261223172816"></script>
+<script src="js/config.js?v=20261223180626"></script>
+<script src="js/techniques.js?v=20261223180626"></script>
+<script src="js/demo-data.js?v=20261223180626"></script>
+<script src="js/api.js?v=20261223180626"></script>
+<script src="js/app.js?v=20261223180626"></script>
+<script src="js/glyph_fit.js?v=20261223180626"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 // 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
@@ -443,15 +443,15 @@ function render() {
         ${W ? `<div class="rk-who-tag">${W.kind === "follow" ? "★" : "👥"} ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
         <div class="rk-ttl">${single ? esc(single.name) + (MODE === "pitari" ? " ピタリ" : "") : "通算ランキング"}${KIND === "yt" ? `<small class="rk-kind">YouTuber</small>` : ""}</div>
         <p class="rk-scope">${single ? `${esc(fmtDate(single.event_date))}・直近の大会の成績`
-          : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前のYouTube予想も含む`}</p>
+          : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前の動画の予想も含む`}</p>
       </div>
       ${MODE === "win"
-        ? `${rankGrid(rows)}<p class="rk-rule">勝敗の的中率で順位（同じ率なら当てた数）。決まり手・ラウンドは関係なし</p>`
+        ? `${rankGrid(rows)}<p class="rk-rule">勝敗の的中率で順位（同じ率なら当てた数）</p>`
         : `${pitariTable(allRows)}<p class="rk-rule">勝ち方・ラウンドまで当てた数。順位には関係なし</p>`}
       <div class="rk-cta"><b>あなたの予想も、番付に。</b><span>参加無料</span></div>
       <div class="rk-foot"><img class="rk-logo" src="assets/logo/yosou_banzuke.png" alt="予想番付" width="360" height="82"><span class="site">${esc(window.SITE_URL)}</span></div>
     </div>
-    <p class="rk-tap">名前をタップすると、その人の通算の戦績が見られます。</p>
+    <p class="rk-tap">名前を押すと、その人の戦績へ。</p>
 
       ${MODE === "win" ? unrankedGrid(unranked, rankMin(fights, scope), single ? "この大会で" : "通算") : ""}
       ${absent.length ? `<p class="rk-absent">${single ? "この大会を予想していない" : "結果の出た予想がまだない"}：${absent.map(r => esc(r.member.name)).join("・")}</p>` : ""}
@@ -460,14 +460,11 @@ function render() {
         (single ? single.name + "の勝敗予想ランキング" : "通算の勝敗予想ランキング") +
         (rows[0] && rows[0].rate !== null ? `　1位 ${rows[0].member.name}（${rows[0].hits}/${rows[0].decided}的中）` : "") +
         " #予想番付", W ? RankLists.link(W.name, W.ids, VIEW === "recent" ? { view: "recent" } : null) : location.href, "ランキングをポスト")}</div>`}
-      <p class="rk-note">通算も直近も<b>的中率</b>で並べ、同じ率なら当てた数が多い方が上。<br>
-      <b>通算</b>はこれまでの勝敗予想の結果すべて＝このサイトの全大会に、サイト開設前のYouTube予想動画（本人の発言だけを大会結果と照合）を足したもの。名前をタップした戦績ページと同じ数字。少ない予想で率が跳ねないよう、結果の出た予想が<b>${window.CAREER_MIN}試合以上</b>の人からランクイン。<br>
-      <b>直近</b>はその大会だけの成績で、結果の出た試合の<b>半分以上</b>を予想した人からランクイン。<br>
-      <b>★ フォロー中</b>・<b>＋ 作る</b>で、比べる顔ぶれを自分で選べる（友達だけ・推しのYouTuberだけ等）。並べ方とランクインの決まりは総合と同じ。顔ぶれはこの端末に保存し、「🔗 送る」のリンクならどの端末でも同じ順位表が開く。<br>
-      <b>全ユーザー／YouTuberだけ</b>で、並べる人を切り替えられる。YouTuberだけ＝動画で予想を公開している格闘家・YouTuber（運営が選定）。<br>
-      <b>ピタリ</b>（KO・一本の決まり手＋ラウンドまで一致・判定決着は対象外）は<b>大会ごと</b>にだけ数える（直近の大会の「🎯 ピタリ」タブ）。通算には無い。<br>
-      キックボクシングルールなどMMA以外の試合は、その大会の成績にだけ入り、通算には入らない。<br>
-      予想しなかった試合・中止・体重超過・ドロー・無効試合は数えない。</p>`;
+      <!-- 12/23 見え方の棚卸し：8段落あった説明を要点だけに。細かい決まりは運用哲学のページの「ルール」にある -->
+      <p class="rk-note"><b>通算</b>＝このサイトの全大会＋サイト開設前の動画の予想（本人の発言だけ・メンバー限定の動画は含まない）。結果の出た予想が<b>${window.CAREER_MIN}試合</b>からランクイン。<br>
+      <b>直近</b>＝その大会だけ。結果の出た試合の<b>半分以上</b>を予想した人から。<br>
+      <b>★ フォロー中・＋ 作る</b>＝比べる顔ぶれを自分で選べる。<br>
+      <a href="philosophy.html#rules" style="color:#e4e4ea;font-weight:700">くわしいルール ›</a></p>`;
   fitRankNames(document.getElementById("main"));
 }
 

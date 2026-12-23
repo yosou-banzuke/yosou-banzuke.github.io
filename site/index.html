@@ -19,19 +19,19 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223172816">
+<link rel="stylesheet" href="css/style.css?v=20261223180626">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223172816"></script>
-<script src="js/techniques.js?v=20261223172816"></script>
-<script src="js/demo-data.js?v=20261223172816"></script>
-<script src="js/api.js?v=20261223172816"></script>
-<script src="js/app.js?v=20261223172816"></script>
-<script src="js/glyph_fit.js?v=20261223172816"></script>
+<script src="js/config.js?v=20261223180626"></script>
+<script src="js/techniques.js?v=20261223180626"></script>
+<script src="js/demo-data.js?v=20261223180626"></script>
+<script src="js/api.js?v=20261223180626"></script>
+<script src="js/app.js?v=20261223180626"></script>
+<script src="js/glyph_fit.js?v=20261223180626"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -111,12 +111,13 @@ async function joinRankCard() {
     const you = `<div class="rk-cell you"><span class="lb-rank">?</span><span class="lb-ava you-ava">?</span>
         <span class="rk-body"><span class="you-nm">あなた</span><span class="rk-nums"><span class="lb-hit">—</span></span></span></div>`;
     const grid = window.rankGrid(rows).replace(/<\/div><\/div>$/, you + "</div></div>");
-    const scope = evs.length ? `${esc(evs[evs.length - 1].name)}まで・サイト開設前のYouTube予想も含む通算ランキング` : "通算ランキング";
+    // 12/23 短く：「・サイト開設前のYouTube予想も含む」はランキングのページの見出しと説明に任せる
+    const scope = evs.length ? `通算ランキング（${esc(evs[evs.length - 1].name)}まで）` : "通算ランキング";
     return `<div class="jr-card">
         <div class="jr-head"><h3 class="jr-ttl"><span>予想通りに全くいかない。</span><span class="jr-hot">だから面白い。</span></h3><p class="jr-scope">${scope}</p></div>
         ${grid}
-        <div class="rk-cta"><b>あなたの予想も、番付に。</b><span>参加無料</span></div>
-      </div>`;
+        <div class="rk-cta"><b>あなたの予想も、番付に。</b></div>
+      </div>`;   // 「参加無料」はすぐ下の「無料。賭けなし。」と重なるので外した（12/23）
   } catch (e) { console.warn("[joinRankCard]", e); return ""; }
 }
 
@@ -149,7 +150,7 @@ async function renderPlayerSelect() {
     ${teaser}
     <div class="ps-hero">
       <div class="title-row"><h1 class="page-title">はじめての人はこちら</h1><span class="en-label">JOIN FREE</span></div>
-      <p class="page-sub">名前を決めるだけで登録完了。今すぐ予想＆応援できる。</p>
+      <p class="page-sub">名前を決めるだけで、すぐ予想できる。</p>
     </div>
     ${rankCard}
     <!-- 11/10 Gaku「これださい」：絵文字の丸札3つ → 宣言1行（句点だけ赤）。札にしない・面を塗らない。
@@ -163,12 +164,11 @@ async function renderPlayerSelect() {
       <button onclick="startGuest()"
         style="width:100%;margin-top:10px;padding:13px;font-size:15px;font-weight:900;border:none;border-radius:8px;background:#e60012;color:#fff;cursor:pointer">この名前で始める →</button>
       <!-- 11/18 右上の「新規登録」と食い違わないように（前は「登録不要」「アカウント連携（近日）」）。小さい灰色をやめて読める色に -->
-      <p style="font-size:12.5px;line-height:1.65;color:#c4c4ce;margin:10px 0 0">記録はこのブラウザに入ります。別のスマホでも使いたくなったら、あとで自分のページからパスワードを決めればOK。メールアドレスは要りません。</p>
+      <p style="font-size:12.5px;line-height:1.65;color:#c4c4ce;margin:10px 0 0">メールアドレスは要りません。別のスマホでも使うときは、あとでパスワードを決めればOK。</p>
     </div>
     <div class="rules-box">
-      <b class="gold">ランキングは勝敗だけ。</b>勝つと思う方を選ぶだけでOK。<br>
-      KO・一本の決まり手とラウンドまで当てれば<b class="gold">🎯ピタリ</b>（判定決着は対象外・おまけ・ランキングには関係なし）。
-      予想しない試合はノーカウント。
+      <b class="gold">ランキングは勝敗だけ。</b>勝つと思う方を選ぶだけでOK。予想しない試合は数えない。<br>
+      決まり手とラウンドまで当たれば<b class="gold">ピタリ</b>（おまけ）。
     </div>
     ${friends.length ? LOGIN_BOX : back}
     ${PH_LINK}`;
@@ -184,7 +184,7 @@ async function renderPlayerSelect() {
 const LOGIN_BOX = `
     <div class="lg-wrap" id="login">
       <div class="lg-ttl">前に参加した人はこちら<span>LOGIN</span></div>
-      <p class="lg-sub">前に決めた名前とパスワードで、別のスマホやブラウザからでも続きができます。</p>
+      <p class="lg-sub">名前とパスワードで、別のスマホからも続きができます。</p>
       <p class="lg-now" id="lg-now"></p>
       <form class="lg-box" onsubmit="event.preventDefault(); doLogin();">
         <label for="lg-name">名前</label>
@@ -194,7 +194,7 @@ const LOGIN_BOX = `
         <button class="lg-go" id="lg-go" type="submit">ログイン</button>
         <p class="lg-msg" id="lg-msg" role="alert" aria-live="polite"></p>
       </form>
-      <p class="lg-note">パスワードは、前に使っていた端末で決めておきます。<b>右上の自分の名前</b>を押すと出る「自分のページ」から決められます。メールアドレスは要りません。</p>
+      <p class="lg-note">パスワードは、前の端末で<b>右上の自分の名前</b>を押して決めておきます。</p>
     </div>`;
 const LOGIN_MSG = {
   noname: "その名前は見つかりませんでした。",

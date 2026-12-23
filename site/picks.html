@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223172816">
+<link rel="stylesheet" href="css/style.css?v=20261223180626">
 <style>
 /* SNSで一枚歩きする「予想カード」。2026-10-19 作り直し：
    スマホで1スクショ＝そのままXに貼れる、を唯一の目的にする。
@@ -92,6 +92,7 @@ body { padding-bottom: 24px; }
 .pk-actions button, .pk-actions a { background:#1a1a20; color:#eee; border:1px solid #33333a; border-radius:8px;
   padding:9px 14px; font-size:12.5px; cursor:pointer; }
 .pk-hint { max-width:440px; margin:8px auto 0; text-align:center; font-size:10.5px; color:#6a6a72; }
+.pk-wrap:has(.pk-empty) ~ .pk-hint { display:none; }   /* 読み込み中は出さない（12/23） */
 </style>
 </head>
 <body>
@@ -100,12 +101,12 @@ body { padding-bottom: 24px; }
 <p class="pk-hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223172816"></script>
-<script src="js/techniques.js?v=20261223172816"></script>
-<script src="js/demo-data.js?v=20261223172816"></script>
-<script src="js/api.js?v=20261223172816"></script>
-<script src="js/app.js?v=20261223172816"></script>
-<script src="js/glyph_fit.js?v=20261223172816"></script>
+<script src="js/config.js?v=20261223180626"></script>
+<script src="js/techniques.js?v=20261223180626"></script>
+<script src="js/demo-data.js?v=20261223180626"></script>
+<script src="js/api.js?v=20261223180626"></script>
+<script src="js/app.js?v=20261223180626"></script>
+<script src="js/glyph_fit.js?v=20261223180626"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
 const RES_LABEL = { KO: "KO", SUB: "一本", DEC: "判定", DRAW: "ドロー", NC: "無効" };
@@ -187,7 +188,8 @@ async function load() {
     : `<div class="pk-ring">${ring(0)}<div class="val"><b>${preds.length}</b><small>試合予想</small></div></div>`;
   const tally = decided
     ? `<div class="pk-tally"><span class="t-hit">○ ${hits}</span><span class="t-miss">✕ ${decided - hits}</span>${pitari ? `<span class="t-pit">ピタリ ${pitari}</span>` : ""}<span class="t-n">${decided}試合決着</span></div>`
-    : `<div class="pk-tally"><span class="t-pit">${preds.length}試合を予想</span>${daysToEvent(ev) > 0 ? `<span class="t-n">決戦まで${daysToEvent(ev)}日</span>` : ""}</div>`;
+    // 12/23：予想した数は左の丸の中に出ているので、ここでは繰り返さない（前は「0 試合予想」「0試合を予想」が並んだ）
+    : (daysToEvent(ev) > 0 ? `<div class="pk-tally"><span class="t-n">決戦まで${daysToEvent(ev)}日</span></div>` : "");
 
   // 出典：台帳由来（site/data/sources.json）。美食会メンバー本人の予想には出典欄は無い。
   const src = (SRC[memId] || {})[evId] || [];

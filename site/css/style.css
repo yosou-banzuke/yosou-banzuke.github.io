@@ -63,7 +63,11 @@ img { max-width: 100%; display: block; }
 .nav-link.active { color: #fff; }
 .nav-link.active::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 0; height: 3px;
   background: var(--red-hot); transform: skewX(-30deg); }
-.header-right { display: flex; align-items: center; gap: 8px; }
+/* 右側は残った幅だけを使う（12/23：名前は全角8文字まで決められるが、375px幅で札に使えるのは約80px。
+   前は札が最大128pxまで伸びて、ナビの「選手」に重なっていた）。ナビは縮めない＝長い名前は札の中で「…」になる */
+.header-inner nav { flex: 0 0 auto; }
+.header-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.header-right .member-chip { min-width: 0; }
 .demo-badge {
   font-size: 9px; color: var(--gold); border: 1px solid rgba(212, 175, 55, .5);
   padding: 1px 6px; letter-spacing: .18em; white-space: nowrap;
@@ -534,6 +538,10 @@ button.corner-btn:active { transform: scale(.98); }
   border-top: 1px solid var(--line); font-size: 13px;
 }
 .pred-row .pwho { font-weight: 700; min-width: 64px; }
+/* みんなの予想の6人目から（12/23）：押したら開く。行と同じ幅・同じ線で、字だけの控えめな札 */
+.pred-open { display: block; width: 100%; padding: 10px 16px; border: 0; border-top: 1px solid var(--line); background: none;
+  color: #c9c9d2; font: 700 12.5px/1 "Noto Sans JP", sans-serif; letter-spacing: .06em; text-align: center; cursor: pointer; }
+.pred-open::after { content: " ▾"; color: var(--muted); }
 .pred-row .pdetail { color: var(--muted); flex: 1; font-size: 12px; }
 .pred-row .ptier { font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--muted); }
 .pred-row .ptier.pitari { color: var(--gold-hot); }
@@ -1297,10 +1305,10 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 .vb > .b { background: linear-gradient(270deg, #061328, #123a74 55%, #1f5fbf); padding-right: 8px; justify-content: flex-end;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .vb > .r + .b { margin-left: calc(var(--gap) - var(--cut)); }
-/* 真ん中に薄く「ODDS」（Gaku 11/8「邪魔しないけど、見たら、あ、オッズかと分かる感じ」）。割合の数字は両端に寄るので真ん中は空いている */
+/* 真ん中に薄く「ファン予想」（11/8は「ODDS」＝Gaku「見たら、あ、オッズかと分かる感じ」→ 12/23 Gaku「ODDS ファン予想にしよう」）。割合の数字は両端に寄るので真ん中は空いている */
 .vb { position: relative; }
-.vb:not(.mini)::after { content: "ODDS"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  font: 600 10px/1 var(--num); letter-spacing: .32em; margin-left: .16em; color: rgba(255, 255, 255, .3); }
+.vb:not(.mini)::after { content: "ファン予想"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  font: 700 9.5px/1 "Noto Sans JP", sans-serif; letter-spacing: .2em; margin-left: .1em; white-space: nowrap; color: rgba(255, 255, 255, .34); }
 .vb.mini { --cut: 3px; --gap: 2px; height: 7px; margin-top: 4px; }
 .vb.mini > i { padding: 0; }
 
@@ -1401,6 +1409,12 @@ body.wiz-open { overflow: hidden; }
 .wiz-opt:active { transform: scale(.98); }
 .wiz-opt.sel { color: #1a1405; background: linear-gradient(135deg, var(--gold-hot), #b8902a); }
 .wiz-opts.grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 56px; align-content: start; gap: 8px; }
+/* 決まり手は2段（12/23 Gaku「選ぶときパンパンに詰まってる」・11/7「ボタンで押して階層を作る」）：
+   ①種類（パンチ／蹴り…）＝どう勝つ？と同じ大きい札 ②その種類の技＝縦に1列。技の名前が長いので字は小さめ */
+.wiz-opts.list { gap: 8px; }
+.wiz-opts.list .wiz-opt { min-height: 46px; max-height: 84px; font-size: 19px; letter-spacing: .02em; line-height: 1.25; padding: 0 22px;
+  word-break: keep-all; overflow-wrap: anywhere; }   /* 技の名前は「・」と「（」の所でだけ折る（語の途中で折らない） */
+.wiz-grp { margin: 2px 14px 0; font: 900 12px/1 "Noto Sans JP", sans-serif; letter-spacing: .12em; color: var(--gold-hot); }
 .wiz-opts.grid .wiz-opt { min-height: 0; max-height: none; font-size: 14px; letter-spacing: 0; padding: 0 8px; line-height: 1.25;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 /* これでいい？：勝者の札1枚＋答えた分だけ */

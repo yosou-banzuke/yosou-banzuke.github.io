@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223172816">
+<link rel="stylesheet" href="css/style.css?v=20261223180626">
 <style>
 /* 予想者の「通算成績カード」。過去大会まで遡って採点した結果を、1スクショでXに貼れる形にする。
    上半分＝カード（スクショ範囲）、下＝大会ごとの明細（検証用。出典の動画へ飛べる）。 */
@@ -99,6 +99,8 @@ body { padding-bottom: 40px; }
 .cr-actions .cr-follow { min-width:118px; border-color:var(--red); background:var(--red); color:#fff; font-weight:900; font-size:13.5px; }
 .cr-actions .cr-follow.on { background:#1a0709; color:#ffd9dc; }
 .cr-hint { max-width:440px; margin:8px auto 0; text-align:center; font-size:10.5px; color:#6a6a72; }
+.cr-wrap:has(.cr-empty) ~ .cr-hint { display:none; }   /* 読み込み中は出さない（12/23） */
+.cr-how { margin:0 0 10px; font-size:11.5px; line-height:1.65; color:#8a8a96; }
 /* 明細（スクショ範囲外） */
 .cr-detail { max-width:440px; margin:22px auto 0; padding:0 10px; }
 .cr-detail h2 { font-size:13px; color:#c9c9d2; margin:0 0 8px; letter-spacing:.06em; }
@@ -161,12 +163,12 @@ body { padding-bottom: 40px; }
 <div class="cr-detail" id="detail"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223172816"></script>
-<script src="js/techniques.js?v=20261223172816"></script>
-<script src="js/demo-data.js?v=20261223172816"></script>
-<script src="js/api.js?v=20261223172816"></script>
-<script src="js/app.js?v=20261223172816"></script>
-<script src="js/glyph_fit.js?v=20261223172816"></script>
+<script src="js/config.js?v=20261223180626"></script>
+<script src="js/techniques.js?v=20261223180626"></script>
+<script src="js/demo-data.js?v=20261223180626"></script>
+<script src="js/api.js?v=20261223180626"></script>
+<script src="js/app.js?v=20261223180626"></script>
+<script src="js/glyph_fit.js?v=20261223180626"></script>
 <script>
 // 戦績は「的中（勝者を当てたか）」だけで見せる。シンプル優先（Gaku・2026-10-20）。
 // 勝ち方（KO/一本/判定）の一致はデータには持っているが、ピタリの定義が決まるまで表に出さない。
@@ -283,9 +285,10 @@ async function load() {
     <div class="cr-best"><div>ベスト大会<b>${best1}</b></div></div>
     ${C.channel
       // 12/22 事前番組・ゲスト出演・コラボ回も数えるようにしたので「複数人出演回は除外」は外した（Gaku「Xから入ると変な表示」）
+      // 12/23 カード（スクショされる面）は短く。抽出と照合のやり方はカードの下の明細の頭へ（SRC_HOW）
       ? (C.source_note
-        ? `<div class="cr-src">出典：YouTubeの公開動画${C.videos}本。${esc(C.source_note)}結果は日本語版Wikipediaの大会記事と照合。</div>`
-        : `<div class="cr-src">出典：YouTubeの公開予想動画${C.videos}本（主に<b>${esc(C.channel)}</b>。事前番組・ゲスト出演の回も含む）から本人の発言のみ抽出。複数人の回は本人の番だけを採点。結果は日本語版Wikipediaの大会記事と照合。メンバー限定配信は除外。</div>`)
+        ? `<div class="cr-src">出典：YouTubeの公開動画${C.videos}本。${esc(C.source_note)}</div>`
+        : `<div class="cr-src">出典：YouTubeの公開予想動画${C.videos}本（主に<b>${esc(C.channel)}</b>）・本人の発言のみ</div>`)
       : /^m_yt_/.test(id) ? `<div class="cr-src">出典：本人の公開予想動画（大会ごとの予想カードに動画URLを記載）</div>` : ""}
     <div class="cr-foot"><span class="site">${esc(window.SITE_URL)}</span><span>#予想番付</span></div>`;
 
@@ -301,7 +304,9 @@ async function load() {
 
   // 明細
   const vids = C.event_videos || {};
-  document.getElementById("detail").innerHTML = `<h2>大会ごとの明細</h2>` + evs.slice().reverse().map(e => {
+  // 出典の作り方（12/23 カードから移した）。動画から取った人だけ
+  const SRC_HOW = C.channel ? `<p class="cr-how">動画の予想は、事前番組・ゲスト出演の回も含めて本人の発言だけを取り出し、複数人の回は本人の番だけを採点。結果は日本語版Wikipediaの大会記事と照合。メンバー限定の動画は含みません。</p>` : "";
+  document.getElementById("detail").innerHTML = `<h2>大会ごとの明細</h2>` + SRC_HOW + evs.slice().reverse().map(e => {
     const h = e.picks.filter(x => x.hit).length;
     const rows = e.picks.map(x => `<div class="cr-pk"><span class="mk ${x.hit ? "h" : "m"}">${x.hit ? "○" : "✕"}</span>
       <div class="b">${esc(x.pick)}<span>${esc(x.f1)} vs ${esc(x.f2)}${!x.hit && x.winner ? `／勝者 ${esc(x.winner)}` : ""}</span></div>

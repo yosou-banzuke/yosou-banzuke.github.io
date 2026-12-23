@@ -56,10 +56,10 @@ const CSS = `
                clip-path:polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
   .odds > .r + .b { margin-left:calc(var(--gap) - var(--cut)); }
   .odds > .n { flex:1; background:#1a1a20; }   /* まだ誰も予想していない */
-  /* 真ん中に薄く「ODDS」（Gaku 11/8「邪魔しないけど、見たら、あ、オッズかと分かる感じ」・各カードの .vb と同じ） */
+  /* 真ん中に薄く「ファン予想」（11/8「ODDS」→ 12/23 Gaku「ODDS ファン予想にしよう」・各カードの .vb と同じ） */
   .odds { position:relative; }
-  .odds::after { content:"ODDS"; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); pointer-events:none;
-                 font:600 calc(15px * var(--u) + 2px)/1 var(--num, "Oswald"), sans-serif; letter-spacing:.32em; margin-left:.16em; color:rgba(255,255,255,.3); }
+  .odds::after { content:"ファン予想"; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); pointer-events:none; white-space:nowrap;
+                 font:700 calc(14px * var(--u) + 2px)/1 "Noto Sans JP", sans-serif; letter-spacing:.2em; margin-left:.1em; color:rgba(255,255,255,.34); }
   .sheet.bare .fc { display:flex; flex-direction:column; }   /* 写真の下の余白（垂れる丸の分）とバーの上の余白を足し算にする（縦に積むだけだと大きい方に呑まれて、バーが決まり手に寄りすぎた） */
   .ph { position:relative; margin-bottom:calc(var(--ic) / 2 + 34px * var(--u)); }
   .ph .banner { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:calc(8px * var(--u)); }

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223172816">
+<link rel="stylesheet" href="css/style.css?v=20261223180626">
 </head>
 <body>
 <div id="app-header"></div>
@@ -30,14 +30,14 @@
 <div class="pg-spot" id="pg-spot" hidden></div><div class="pick-guide" id="pick-guide" aria-hidden="true"><span class="pg-t"></span><span class="pg-a"></span><span class="pg-x">予想を入れる<i class="pg-arw"></i></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223172816"></script>
-<script src="js/techniques.js?v=20261223172816"></script>
-<script src="js/demo-data.js?v=20261223172816"></script>
-<script src="js/api.js?v=20261223172816"></script>
-<script src="js/app.js?v=20261223172816"></script>
-<script src="js/glyph_fit.js?v=20261223172816"></script>
-<script src="js/stats.js?v=20261223172816"></script>
-<script src="js/bishoku_summary.js?v=20261223172816"></script>
+<script src="js/config.js?v=20261223180626"></script>
+<script src="js/techniques.js?v=20261223180626"></script>
+<script src="js/demo-data.js?v=20261223180626"></script>
+<script src="js/api.js?v=20261223180626"></script>
+<script src="js/app.js?v=20261223180626"></script>
+<script src="js/glyph_fit.js?v=20261223180626"></script>
+<script src="js/stats.js?v=20261223180626"></script>
+<script src="js/bishoku_summary.js?v=20261223180626"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
 // 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
@@ -350,7 +350,7 @@ function picksRows(f) {
     .map(s => MEMBERS.find(m => m.id === s.member_id)).filter(Boolean)
     .sort((a, b) => friendRank(a.id) - friendRank(b.id));
   if (!preds.length && !cheerOnly.length) return `<div class="pred-row"><span class="pdetail">まだ予想なし</span></div>`;
-  return preds.map(({ p, m, s }) => {
+  const rowsHTML = preds.map(({ p, m, s }) => {
     const kim = p.method === "DEC" ? "判定" : (p.technique ? TECH_LABEL[p.technique] : null);
     const detail = [FMAP[p.winner_id]?.name, kim, (p.method !== "DEC" && p.round) ? `${p.round}R` : null].filter(Boolean).join("・");
     if (!s || !s.counted) return `<div class="pred-row"><span class="pwho">${avatarHTML(m, "pava")}${esc(m?.name)}</span><span class="pdetail">${esc(detail)}</span>${supTag(p.member_id)}</div>`;
@@ -363,9 +363,18 @@ function picksRows(f) {
       ${supTag(p.member_id)}
       ${tier}
     </div>`;
-  }).join("") + cheerOnly.map(m =>
+  }).concat(cheerOnly.map(m =>
     `<div class="pred-row"><span class="pwho">${avatarHTML(m, "pava")}${esc(m.name)}</span><span class="pdetail">予想なし</span>${supTag(m.id)}</div>`
-  ).join("");
+  ));
+  // 5人を超える分はたたむ（12/23 見え方の棚卸し：1試合に最大14人並び、19試合でページが約20,000pxになっていた）。
+  // 自分の予想がたたんだ側に入る時は開いたまま
+  const SHOW = 5;
+  if (rowsHTML.length <= SHOW + 1) return rowsHTML.join("");
+  const mineAt = preds.findIndex(x => x.p.member_id === getMemberId());
+  if (mineAt >= SHOW) return rowsHTML.join("");
+  return rowsHTML.slice(0, SHOW).join("") +
+    `<div class="pred-more" hidden>${rowsHTML.slice(SHOW).join("")}</div>` +
+    `<button type="button" class="pred-open" onclick="this.previousElementSibling.hidden=false;this.remove()">ほか${rowsHTML.length - SHOW}人を見る</button>`;
 }
 
 // その試合で「全員の勝者予想が揃っているか」を判定する。
@@ -600,7 +609,7 @@ addEventListener("resize", refreshGuide);
 // 予想の画面：1試合ずつ質問に答えていく（Gaku 11/7）
 //   どっちが勝つ？ → どう勝つ？（KO/TKO・一本・判定）→ 決まり手は？ → ラウンドは？ → これでいい？ → 決定
 //   判定ならその先は無い。決まり手を入れない人は各段の「入れない」で「これでいい？」へ。決定するまで保存しない
-const WIZ = { list: [], i: 0, step: "win", trail: [], pend: null, one: false };   // one＝カードから1試合だけ開いた
+const WIZ = { list: [], i: 0, step: "win", trail: [], pend: null, one: false, grp: null };   // one＝カードから1試合だけ開いた／grp＝決まり手の種類
 const WIZ_KEYS = ["winner_id", "method", "technique", "round"];
 const wizSaved = (f) => myPreds[f.id]?.winner_id || null;
 const wizBase = (f) => Object.fromEntries(WIZ_KEYS.map(k => [k, myPreds[f.id]?.[k] || null]));
@@ -620,7 +629,7 @@ function hideWiz() {
 }
 function closeWiz() { if (history.state?.wiz) history.back(); else hideWiz(); }
 addEventListener("popstate", () => { if (!document.getElementById("wiz").hidden) hideWiz(); });
-function wizGo(k) { clearTimeout(WIZ_T); Object.assign(WIZ, { i: k, step: "win", trail: [], pend: wizBase(WIZ.list[k]) }); drawWiz(); }
+function wizGo(k) { clearTimeout(WIZ_T); Object.assign(WIZ, { i: k, step: "win", trail: [], pend: wizBase(WIZ.list[k]), grp: null }); drawWiz(); }
 function wizTo(step) { WIZ.trail.push(WIZ.step); WIZ.step = step; drawWiz(); }
 function wizBack() {
   clearTimeout(WIZ_T);
@@ -657,8 +666,17 @@ function drawWiz(pop) {
       `<div class="wiz-opts">${METHODS.map(x => opt(p.method === x.id, `wizHow('${x.id}')`, x.label)).join("")}</div>` +
       `<div class="wiz-foot">ランキングは勝敗だけで決まる。ここからは入れなくてもOK</div>` + nav(skip);
   } else if (WIZ.step === "tech") {
-    w.innerHTML = head("決まり手は？") +
-      `<div class="wiz-opts grid">${techsFor(p.method).map(t => opt(p.technique === t.id, `wizTech('${t.id}')`, fnm(t.label).replace("（", "<wbr>（"))).join("")}</div>` + nav(skip);
+    // 1段目＝種類（12/23 Gaku「選ぶときパンパンに詰まってる」→ 13〜15個を2列に詰めるのをやめた）
+    const gs = wizGroups(p.method);
+    w.innerHTML = head("決まり手は？") + (gs.length
+      ? `<div class="wiz-opts">${gs.map(g => opt(g.ids.includes(p.technique), `wizGrp('${g.id}')`, g.label)).join("")}</div>`
+      : `<div class="wiz-opts grid">${techsFor(p.method).map(t => opt(p.technique === t.id, `wizTech('${t.id}')`, fnm(t.label).replace("（", "<wbr>（"))).join("")}</div>`) + nav(skip);
+  } else if (WIZ.step === "tech2") {
+    // 2段目＝その種類の技を縦に1列
+    const g = wizGroups(p.method).find(x => x.id === WIZ.grp) || { label: "", ids: [] };
+    w.innerHTML = head("決まり手は？") + `<div class="wiz-grp">${esc(g.label)}</div>` +
+      `<div class="wiz-opts list">${g.ids.map(id => opt(p.technique === id, `wizTech('${id}')`,
+        esc(TECH_LABEL[id] || id).replace(/（/g, "<wbr>（").replace(/・/g, "・<wbr>"))).join("")}</div>` + nav(skip);
   } else if (WIZ.step === "rnd") {
     w.innerHTML = head("ラウンドは？") +
       `<div class="wiz-opts">${Array.from({ length: f.rounds || 3 }, (_, i) => i + 1)
@@ -703,12 +721,20 @@ function wizHow(m) {
   wizTo(m === "DEC" ? "ok" : "tech");   // 判定ならその先の分岐は無い
 }
 function wizTech(id) { WIZ.pend.technique = id; wizTo("rnd"); }
+// 決まり手の種類（パンチ・蹴り…）。技が1つだけの種類はそのまま決める
+const wizGroups = (m) => (window.TECH_GROUPS || {})[m] || [];
+function wizGrp(gid) {
+  const g = wizGroups(WIZ.pend.method).find(x => x.id === gid);
+  if (!g) return;
+  if (g.ids.length === 1) return wizTech(g.ids[0]);
+  WIZ.grp = gid; wizTo("tech2");
+}
 function wizRound(r) { WIZ.pend.round = r; wizTo("ok"); }
 // 「入れない」：その段から先を空にして「これでいい？」へ
 function wizSkip() {
   const p = WIZ.pend, st = WIZ.step;
   if (st === "how") Object.assign(p, { method: null, technique: null, round: null });
-  if (st === "tech") Object.assign(p, { technique: null, round: null });
+  if (st === "tech" || st === "tech2") Object.assign(p, { technique: null, round: null });
   if (st === "rnd") p.round = null;
   wizTo("ok");
 }
