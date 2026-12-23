@@ -39,6 +39,11 @@
   }
 
   const font = (ctx, w, px, fam) => { ctx.font = `${w} ${px}px ${fam}`; };
+  // 読ませる字の点検（pr/x_posts/X画像の規格.md：横1080pxの画像で44px＝スマホのタイムラインで約13pt。これ未満は読めない）。
+  // 対象＝見出し・小見出し・的中率・何試合中何試合・順位。試合ごとの決着の字・ファン予想の％・注記（※）は「タップして見る細部」で対象外
+  const READ_MIN = 44;
+  let SMALL = [];
+  const need = (px, what) => { if (px < READ_MIN) SMALL.push(`${what}：${Math.round(px)}px`); };
   const ifont = (ctx, w, px, fam) => { ctx.font = `italic ${w} ${px}px ${fam}`; };   // 斜体（Xの画像の見出し・数字）
   const SKEW = Math.tan(-6 * Math.PI / 180);   // mount.html の transform:skewX(-6deg)
   // 斜めに倒した字（左下を起点に倒す）
@@ -229,12 +234,20 @@
     // 大会名は番号まで（RIZIN.55／超RIZIN.6／RIZIN LANDMARK 16）。空白で切ると LANDMARK が「RIZIN」だけになる
     const evName = String(data.event.name || ""), evM = evName.match(/^.*?\d+/);
     const evHead = evM ? evM[0] : evName.split(" ")[0];
+    SMALL = [];
     const T = slashTitle(ctx, [{ t: String(data.member.name || ""), c: C.redHot, gap: .14 }, { t: RES ? "の予想結果" : "の勝敗予想", c: C.ink }],
       PAD - 6, 112, 96, 56, W - PAD * 2);
-    const sub = `${evHead}　${data.event.date || ""}　${data.count}試合を予想`;
-    const sb = fit(ctx, sub, 700, JP, 32, 24, W - PAD - T.after);
-    font(ctx, 700, sb.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "left"; ctx.fillText(sb.text, T.after, 162);
-    let top = RES ? scoreHead(ctx, data, ava, meM, ranks, 190) + 26 : 196;
+    need(T.px, "見出し");
+    // 小見出し：44px で入る言い方を選ぶ（12/23 Gaku「タップしないと全部見えないになってない？ルールも踏襲して」）。年→曜日→「を予想」の順に削る
+    const dShort = String(data.event.date || "").replace(/^\d{4}\./, ""), dBare = dShort.replace(/（.*?）/, "");
+    const subs = [`${evHead}　${dShort}　${data.count}試合を予想`, `${evHead}　${dBare}　${data.count}試合を予想`, `${evHead}　${dBare}　${data.count}試合`, `${evHead}　${data.count}試合`];
+    const subW = W - PAD - T.after;
+    font(ctx, 700, READ_MIN, JP);
+    const sub = subs.find(t => ctx.measureText(t).width <= subW) || subs[subs.length - 1];
+    const sb = fit(ctx, sub, 700, JP, READ_MIN, 36, subW);
+    need(sb.px, "小見出し");
+    font(ctx, 700, sb.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "left"; ctx.fillText(sb.text, T.after, 174);
+    let top = RES ? scoreHead(ctx, data, ava, meM, ranks, 200) + 26 : 206;
 
     // ---- 予想した試合だけ（公式VSバナー＋予想した側に丸＋ファン予想のバー） ----
     // 下の帯＝Xの画像と同じ固定の帯（tools/x_cards/footer_banner_fix.png をそのまま・12/23 Gaku「今後マジで変えないで」＝加工しない）
@@ -266,6 +279,8 @@
     });
 
     // ---- 一番下の帯（Gaku「一番下にはもちろんバナー」）＝Xの画像と同じ固定の帯 ----
+    if (SMALL.length) console.warn("[ShareCard] タイムラインで読めない大きさの字（44px未満）:", SMALL.join("／"));
+    cv.readCheck = SMALL.slice();
     if (band) ctx.drawImage(band, 0, foot, W, bandH);
     else {   // 帯の画像が読めない時だけ字で
       ctx.fillStyle = "#0a0a0c"; ctx.fillRect(0, foot, W, bandH);
@@ -279,49 +294,55 @@
   // 12/23 Gaku「勝敗予想結果は美食会で作った感じのものがいい。何%だったのか」→「%は自分の的中率」
   // 順位は「YouTuberと並べなくていい。グループ内と、全体ランキングで何位か」（12/23）
   function scoreHead(ctx, data, ava, meM, ranks, y) {
-    const x = PAD, w = W - PAD * 2, h = 200;
+    const x = PAD, w = W - PAD * 2, h1 = 150, rh = 72, h = h1 + (ranks.length ? 14 + rh * ranks.length + 8 : 0);
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, "#17171c"); g.addColorStop(1, "#0f0f13");
     rrect(ctx, x, y, w, h, 6); ctx.fillStyle = g; ctx.fill();
     ctx.fillStyle = C.red; ctx.fillRect(x, y, 10, h);
-    // 左：自分の丸＋的中率（Anton の斜体・赤）＋何試合中何試合
-    const AD = 118, acx = x + 34 + AD / 2, acy = y + h / 2;
+    // 上の段：自分の丸＋的中率（Anton の斜体・赤・小数1桁＝サイトと同じ）＋右に何試合中何試合
+    const AD = 112, acx = x + 30 + AD / 2, acy = y + h1 / 2;
     icon(ctx, ava, meM, acx, acy, AD);
-    const rate = data.decided ? (data.hits / data.decided * 100).toFixed(1) : "0.0";   // サイトと同じ小数1桁
-    const rx = acx + AD / 2 + 30;
+    const rate = data.decided ? (data.hits / data.decided * 100).toFixed(1) : "0.0";
+    const rx = acx + AD / 2 + 26;
     ifont(ctx, 400, 124, DISP); ctx.fillStyle = C.redHot; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     ctx.fillText(rate, rx, y + 128);
     const rw = ctx.measureText(rate).width;
     font(ctx, 900, 52, JP); ctx.fillText("%", rx + rw + 6, y + 128);
-    const blockR = rx + rw + 6 + ctx.measureText("%").width;
-    const l3 = `${data.decided}試合中${data.hits}試合的中${data.pitari ? `・ピタリ${data.pitari}` : ""}`;
-    const right = ranks.length ? x + w - 24 - 230 * ranks.length - 20 : x + w - 30;
-    const f3 = fit(ctx, l3, 900, JP, 34, 22, Math.max(blockR, right) - rx);
-    font(ctx, 900, f3.px, JP); ctx.fillStyle = C.ink; ctx.fillText(f3.text, rx, y + 176);
-    // 右：順位（全体ランキング＋入っていればグループ）。1段目＝何の順位か／2段目＝Anton の数字＋位／3段目＝何人中
-    if (ranks.length) {
-      const cw = 230, x0 = x + w - 24 - cw * ranks.length;
-      ranks.forEach((r, i) => {
-        const cx = x0 + i * cw, mid = cx + cw / 2;
-        ctx.fillStyle = C.line; ctx.fillRect(cx, y + 26, 2, h - 52);   // 区切りの縦線
-        const lb = fit(ctx, r.name || "", 700, JP, 26, 18, cw - 28);
-        font(ctx, 700, lb.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText(lb.text, mid, y + 58);
-        if (r.pos) {
-          ifont(ctx, 400, 92, DISP); const nw = ctx.measureText(String(r.pos)).width;
-          font(ctx, 900, 36, JP); const iw = ctx.measureText("位").width;
-          const sx = mid - (nw + 6 + iw) / 2;
-          ctx.textAlign = "left"; ctx.fillStyle = r.pos === 1 ? C.redHot : C.ink;
-          ifont(ctx, 400, 92, DISP); ctx.fillText(String(r.pos), sx, y + 146);
-          font(ctx, 900, 36, JP); ctx.fillText("位", sx + nw + 6, y + 144);
-          font(ctx, 700, 24, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText(`${r.total}人中`, mid, y + 180);
-        } else {
-          font(ctx, 900, 40, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText("ランク外", mid, y + 136);
-          const nt = fit(ctx, "予想が規定数に届かず", 700, JP, 22, 16, cw - 24);
-          font(ctx, 700, nt.px, JP); ctx.fillText(nt.text, mid, y + 176);
-        }
-      });
-      ctx.textAlign = "left";
+    const bx = rx + rw + 6 + ctx.measureText("%").width + 30, bw = x + w - 28 - bx;
+    const l1 = fit(ctx, `${data.decided}試合中${data.hits}試合的中`, 900, JP, 48, 36, bw);
+    need(l1.px, "何試合中何試合");
+    font(ctx, 900, l1.px, JP); ctx.fillStyle = C.ink; ctx.fillText(l1.text, bx, y + (data.pitari ? 74 : 96));
+    if (data.pitari) {
+      font(ctx, 900, READ_MIN, JP); ctx.fillStyle = C.mute; ctx.fillText(`ピタリ${data.pitari}`, bx, y + 128);
     }
+    // 下の段：順位を1行ずつ（左＝何の順位か／右＝Anton の数字＋位＋何人中）。数え方はサイトのランキングと同じ（picks.html が数えて渡す）
+    if (ranks.length) {
+      ctx.fillStyle = C.line; ctx.fillRect(x + 30, y + h1 + 6, w - 58, 2);
+      ranks.forEach((r, i) => {
+        const ry = y + h1 + 14 + i * rh, base = ry + rh / 2 + 16, R = x + w - 28;
+        // 右から：何人中 → 位 → 数字（ランク外は字だけ）
+        ctx.textAlign = "right";
+        let lx = R;
+        if (r.pos) {
+          font(ctx, 700, READ_MIN, JP); ctx.fillStyle = C.mute; ctx.fillText(`／${r.total}人中`, lx, base);
+          lx -= ctx.measureText(`／${r.total}人中`).width + 6;
+          ctx.fillStyle = r.pos === 1 ? C.redHot : C.ink;
+          font(ctx, 900, READ_MIN + 4, JP); ctx.fillText("位", lx, base);
+          lx -= ctx.measureText("位").width + 6;
+          ifont(ctx, 400, 76, DISP); ctx.fillText(String(r.pos), lx, base + 4);
+          lx -= ctx.measureText(String(r.pos)).width + 26;
+        } else {
+          font(ctx, 900, READ_MIN, JP); ctx.fillStyle = C.mute; ctx.fillText("ランク外", lx, base);
+          lx -= ctx.measureText("ランク外").width + 26;
+        }
+        // 何の順位か（グループ名は利用者が付けた名前＝長ければ縮める。見出しの点検の対象）
+        ctx.textAlign = "left";
+        const lb = fit(ctx, r.name || "", 700, JP, READ_MIN, 30, lx - (x + 34));
+        need(lb.px, "順位の見出し");
+        font(ctx, 700, lb.px, JP); ctx.fillStyle = C.ink; ctx.fillText(lb.text, x + 34, base);
+      });
+    }
+    ctx.textAlign = "left";
     return y + h;
   }
 
