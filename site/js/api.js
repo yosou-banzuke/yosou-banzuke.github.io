@@ -464,6 +464,37 @@
         }
         return { ok: false, reason: "badpass" };
       },
+      // ---------- 自分のアイコン画像（2026-12-23・Gaku「登録なしでも自由だけど登録はできるようにしたい」） ----------
+      // 仕組み＝supabase/migrations/2026-12-23_member_avatar.sql の頭。置き場は avatars/<uid>/<時刻>.<拡張子>。
+      // 新しいのを置いて名前の行に書いてから、同じフォルダの古いのを消す（1人3ファイルまでの制限があるため）
+      async setMyAvatar(memberId, blob) {
+        const uid = await window.ensureAuth();
+        if (!uid) throw new Error("noauth");
+        const bucket = client.storage.from("avatars");
+        const path = `${uid}/${Date.now()}.${blob.type === "image/webp" ? "webp" : "jpg"}`;
+        const up = await bucket.upload(path, blob, { contentType: blob.type, cacheControl: "31536000", upsert: false });
+        if (up.error) throw up.error;
+        const url = bucket.getPublicUrl(path).data.publicUrl;
+        const rows = await q(client.from("members").update({ avatar_url: url }).eq("id", memberId).select("id"));
+        if (!rows.length) { await bucket.remove([path]); throw new Error("notowner"); }
+        await this._dropOldAvatars(uid, path);
+        return url;
+      },
+      async clearMyAvatar(memberId) {
+        const uid = await window.ensureAuth();
+        const rows = await q(client.from("members").update({ avatar_url: null }).eq("id", memberId).select("id"));
+        if (!rows.length) throw new Error("notowner");
+        if (uid) await this._dropOldAvatars(uid, null);
+      },
+      // 片付けに失敗しても、名前の行はもう新しい画像を指しているので、利用者には何も見せない
+      async _dropOldAvatars(uid, keep) {
+        try {
+          const bucket = client.storage.from("avatars");
+          const { data } = await bucket.list(uid);
+          const old = (data || []).map(o => `${uid}/${o.name}`).filter(p => p !== keep);
+          if (old.length) await bucket.remove(old);
+        } catch (e) { console.warn("[avatar] 古い画像の片付けに失敗:", e); }
+      },
       // ログアウト＝このブラウザから外れる。次に開いた時は新しい匿名ユーザーで始まる
       async logout() { await client.auth.signOut(); },
       async resetDemo() {},
@@ -572,7 +603,8 @@
     const READS = ["listMembers", "listFighters", "listEvents", "getEvent", "listFights",
                    "listPredictions", "listSupports"];
     const WRITES = ["upsertPrediction", "deletePrediction", "upsertMember",
-                    "upsertSupport", "deleteSupport", "upsertFighter", "upsertFight", "upsertEvent"];
+                    "upsertSupport", "deleteSupport", "upsertFighter", "upsertFight", "upsertEvent",
+                    "setMyAvatar", "clearMyAvatar"];
     const db = Object.create(supa);
     // ★美食会は一般の人に見せない（Gaku 11/24「美食会は美食会でインナーで誰からも見られない形で楽しむのみ」）★
     // 11/11 は「一般ランキングにはハメ太郎はいてもいい」だったが、11/24 で切り離しに変わった。

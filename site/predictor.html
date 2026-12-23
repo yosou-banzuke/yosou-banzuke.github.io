@@ -138,6 +138,17 @@ body { padding-bottom: 40px; }
 .me-msg.ok { color:#fff; }
 .me-msg:empty { display:none; }
 .me-sub { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid #24242c; }
+/* アイコン（12/23 Gaku「登録なしでも自由だけど登録はできるようにしたい」）。上げなければ頭文字の丸のまま。
+   画像は正方形256pxに切り出して縮めてから送る。仕組みの正本＝supabase/migrations/2026-12-23_member_avatar.sql の頭 */
+.me-ico { display:flex; gap:14px; align-items:center; margin-top:12px; padding-bottom:14px; border-bottom:1px solid #24242c; }
+.me-ava { width:64px; height:64px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:26px; color:#0a0a0d; box-shadow:0 0 0 3px rgba(255,255,255,.08); }
+.me-ico-b { flex:1; min-width:0; }
+.me-ico-h { font:900 13.5px/1.3 "Noto Sans JP",sans-serif; color:#fff; }
+.me-ico-h small { margin-left:6px; font-weight:700; font-size:11.5px; color:#9a9aa6; }
+.me-ico-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; }
+.me-ico-btns .me-btn { padding:10px 14px; }
+.me-ico-note { margin-top:8px; font-size:11.5px; line-height:1.6; color:#8a8a96; }
 .me-link { background:none; border:1px solid #3a3a44; border-radius:8px; padding:10px 14px; color:#e4e4ea; font:700 13px/1 "Noto Sans JP",sans-serif; cursor:pointer; }
 </style>
 </head>
@@ -153,8 +164,8 @@ body { padding-bottom: 40px; }
 <script src="js/config.js?v=20261223143434"></script>
 <script src="js/techniques.js?v=20261223143434"></script>
 <script src="js/demo-data.js?v=20261223143434"></script>
-<script src="js/api.js?v=20261223143434"></script>
-<script src="js/app.js?v=20261223143434"></script>
+<script src="js/api.js?v=20261223144448"></script>
+<script src="js/app.js?v=20261223144448"></script>
 <script src="js/glyph_fit.js?v=20261223143434"></script>
 <script>
 // 戦績は「的中（勝者を当てたか）」だけで見せる。シンプル優先（Gaku・2026-10-20）。
@@ -250,7 +261,7 @@ async function load() {
   card.innerHTML = `
     <div class="cr-top"><span class="cr-brand">予想<span>番付</span></span><span class="cr-tag">CAREER</span></div>
     <div class="cr-hero">
-      ${avatarHTML({ id, name: C.name, color: C.color || "#00cec9" }, "cr-ava")}
+      ${avatarHTML({ id, name: C.name, color: C.color || "#00cec9", avatar_url: me && me.avatar_url }, "cr-ava")}
       <div><div class="cr-name">${esc(C.name)}</div>
         <div class="cr-span">${y0}–${y1}・${evs.length}大会・${n}試合を採点</div></div>
     </div>
@@ -332,9 +343,94 @@ async function renderMe(me) {
       ${ready ? pwForm("パスワード（8文字以上）", "決める") : `<p class="me-p">パスワードを決める機能は、まもなく使えるようになります。</p>`}
       <div class="me-sub"><button class="me-link" onclick="leaveMe('drop')">このブラウザから外れる</button></div>`;
   }
+  // アイコンは持ち主のブラウザだけ。列がまだ無い（SQL未実行）間は欄ごと出さない
+  const icon = !friend && owner && "avatar_url" in me && typeof DB.setMyAvatar === "function" ? iconBlock(me) : "";
   box.innerHTML = `<div class="me-in"><div class="me-ttl">自分のページ<span class="me-only">あなたにだけ見えています</span></div>
-    ${body}<p class="me-msg" id="me-msg" role="alert" aria-live="polite"></p></div>`;
+    ${icon}${body}<p class="me-msg" id="me-msg" role="alert" aria-live="polite"></p></div>`;
   box.hidden = false;
+}
+// ---------- アイコン（12/23） ----------
+let iconBlob = null;
+function iconBlock(me, preview) {
+  const has = !!window.ownAvatarURL(me);
+  const face = preview
+    ? `<img class="me-ava ava-img" src="${esc(preview)}" alt="">`
+    : avatarHTML(me, "me-ava");
+  const btns = preview
+    ? `<button class="me-btn" id="ico-go" onclick="saveIcon()">この画像にする</button><button class="me-link" onclick="cancelIcon()">やめる</button>`
+    : `<label class="me-btn">画像を選ぶ<input type="file" accept="image/*" hidden onchange="pickIcon(this)"></label>`
+      + (has ? `<button class="me-link" onclick="dropIcon()">外す</button>` : "");
+  return `<div class="me-ico" id="me-ico">${face}<div class="me-ico-b">
+      <div class="me-ico-h">アイコン<small>${preview ? "これでいい？" : has ? "" : "上げなくても大丈夫です"}</small></div>
+      <div class="me-ico-btns">${btns}</div>
+      ${preview || !has ? `<p class="me-ico-note">ランキングや予想の横に出ます。真ん中を正方形に切り取ります。他人の写真や、人を不快にする画像は使わないでください（運営が外すことがあります）。</p>` : ""}
+    </div></div>`;
+}
+async function myMember() { return (await DB.listMembers()).find(m => m.id === qp("id")); }
+function paintIcon(me, preview) {
+  document.getElementById("me-ico").outerHTML = iconBlock(me, preview);
+  const hero = document.querySelector(".cr-hero .cr-ava");
+  if (hero && !preview) hero.outerHTML = avatarHTML({ ...me, color: me.color || "#00cec9" }, "cr-ava");
+}
+function iconMsg(text, ok) {
+  const msg = document.getElementById("me-msg");
+  msg.className = "me-msg" + (ok ? " ok" : "");
+  msg.textContent = text;
+}
+// 選んだ画像を、真ん中の正方形256pxに切り出して縮める（送るのはこれだけ・元の写真は送らない）
+async function pickIcon(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  iconMsg("");
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ng; i.src = url; });
+    const S = 256, side = Math.min(img.naturalWidth, img.naturalHeight);
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, S, S);
+    g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    const enc = (type, qy) => new Promise(ok => cv.toBlob(ok, type, qy));
+    let b = await enc("image/webp", .85);
+    if (!b || b.type !== "image/webp") b = await enc("image/jpeg", .88);   // webp を書けないブラウザ（古いSafari）
+    if (!b || b.size > 200 * 1024) throw new Error("toolarge");
+    iconBlob = b;
+    paintIcon(await myMember(), URL.createObjectURL(b));
+  } catch (e) {
+    console.warn("[icon]", e);
+    iconMsg("この画像は読み込めませんでした。JPEG・PNG などの写真や画像を選んでください。");
+  }
+}
+async function saveIcon() {
+  if (!iconBlob) return;
+  const go = document.getElementById("ico-go");
+  go.disabled = true;
+  try {
+    await DB.setMyAvatar(qp("id"), iconBlob);
+    iconBlob = null;
+    paintIcon(await myMember());
+    iconMsg("アイコンを変えました。", true);
+  } catch (e) {
+    console.error(e);
+    const s = String((e && (e.statusCode + " " + e.message)) || e);
+    iconMsg(/notowner|row-level|policy|403/i.test(s) ? "このブラウザからは変えられません。名前を作った端末か、ログインし直してから試してください。"
+      : /size|large|413/i.test(s) ? "画像が大きすぎました。別の画像で試してください。"
+      : "変えられませんでした。時間をおいてもう一度試してください。");
+    go.disabled = false;
+  }
+}
+async function cancelIcon() { iconBlob = null; iconMsg(""); paintIcon(await myMember()); }
+async function dropIcon() {
+  if (!confirm("アイコンを外して、頭文字の丸に戻しますか？")) return;
+  try {
+    await DB.clearMyAvatar(qp("id"));
+    paintIcon(await myMember());
+    iconMsg("アイコンを外しました。", true);
+  } catch (e) {
+    console.error(e);
+    iconMsg("外せませんでした。時間をおいてもう一度試してください。");
+  }
 }
 async function savePw() {
   const pw = document.getElementById("me-pw").value;

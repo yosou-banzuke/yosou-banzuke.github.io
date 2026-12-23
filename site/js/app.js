@@ -402,9 +402,12 @@
   // 動画で予想を公開している予想者（is_curated・m_yt_*）には ava-pub を付けて、アイコンの外に細い輪を出す（Gaku 11/17）。
   // 呼び出し側が {id,name,color} だけ渡すページ（predictor.html）もあるので、id の接頭辞でも判定する
   window.isPublicPredictor = (m) => !!(m && (m.is_curated || String(m.id || "").startsWith("m_yt_")));
+  // 一般の人が自分のページで上げたアイコン（12/23）＝members.avatar_url。DBの制約と同じく、avatars の公開URL以外は使わない
+  const AVATAR_BASE = `${(window.PORTAL_CONFIG || {}).SUPABASE_URL}/storage/v1/object/public/avatars/`;
+  window.ownAvatarURL = (m) => m && typeof m.avatar_url === "string" && m.avatar_url.startsWith(AVATAR_BASE) ? m.avatar_url : null;
   window.avatarHTML = (m, cls = "ava") => {
     if (window.isPublicPredictor(m)) cls += " ava-pub";
-    const src = m && window.AVATARS[m.id];
+    const src = m && (window.AVATARS[m.id] || window.ownAvatarURL(m));
     if (src) return `<img class="${cls} ava-img" src="${esc(src)}" alt="" loading="lazy">`;
     const ini = String(m?.name || "?").trim().slice(0, 1);
     const c = /^#[0-9a-f]{6}$/i.test(m?.color || "") ? m.color : "#555555";
