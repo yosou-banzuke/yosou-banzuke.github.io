@@ -19,20 +19,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223202504">
+<link rel="stylesheet" href="css/style.css?v=20261223203205">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223202504"></script>
-<script src="js/techniques.js?v=20261223202504"></script>
-<script src="js/demo-data.js?v=20261223202504"></script>
-<script src="js/api.js?v=20261223202504"></script>
-<script src="js/app.js?v=20261223202504"></script>
-<script src="js/share_card.js?v=20261223202504"></script>
-<script src="js/glyph_fit.js?v=20261223202504"></script>
+<script src="js/config.js?v=20261223203205"></script>
+<script src="js/techniques.js?v=20261223203205"></script>
+<script src="js/demo-data.js?v=20261223203205"></script>
+<script src="js/api.js?v=20261223203205"></script>
+<script src="js/app.js?v=20261223203205"></script>
+<script src="js/share_card.js?v=20261223203205"></script>
+<script src="js/glyph_fit.js?v=20261223203205"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -206,13 +206,22 @@ async function joinSample() {
       // ファン予想のバーは本物の割合（大会ページと同じく美食会も数える）。勝ち方は見本の並び
       let all = [];
       try { all = await DB.listPredictions({ fightIds: fs.map(f => f.id), includeHidden: true }); } catch (e) {}
+      // 他のYouTuberの予想も本物（予想カードの既定＝あり と同じ見え方）
+      const [MBS] = await Promise.all([DB.listMembers(), window.AVATARS_READY]);
+      const MB = Object.fromEntries(MBS.map(m => [m.id, m]));
+      const ext = all.filter(x => /^m_yt_/.test(x.member_id) && x.winner_id && MB[x.member_id]);
+      const cnt = {}; ext.forEach(x => { cnt[x.member_id] = (cnt[x.member_id] || 0) + 1; });
+      const others = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])
+        .map(id => ({ id, name: MB[id].name, color: MB[id].color || "#4a4a55", avatar: (window.AVATARS || {})[id] || null }));
+      const oIdx = Object.fromEntries(others.map((o, k) => [o.id, k]));
       const rows = fs.map((f, i) => {
         const cp = all.filter(x => x.fight_id === f.id);
         return { banner: f.image_url || null, names: [FM[f.fighter1_id].name, FM[f.fighter2_id].name], pick: i % 2 ? "r" : "l", how: how[i], howShort: how[i],
-          odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length], win: null, res: "", off: null, mark: null };
+          odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length], win: null, res: "", off: null, mark: null,
+          crowd: ext.filter(x => x.fight_id === f.id).map(x => ({ k: oIdx[x.member_id], side: x.winner_id === f.fighter1_id ? "l" : "r" })) };
       });
       const cv = await ShareCard.render({ event: { name: up.name, date: fmtDate(up.event_date) }, member: { id: "you", name: "あなた", color: "#e60012" },
-        count: rows.length, decided: 0, rows }, { scale: 1 });
+        count: rows.length, decided: 0, rows, others, legend: others.length ? `小さい丸＝YouTuber ${others.length}人の予想（動画の発言から・出典はサイトに）` : "" }, { scale: 1 });
       const blob = await ShareCard.toBlob(cv, 0.86);
       const im = document.getElementById("jc-img");
       im.src = URL.createObjectURL(blob);

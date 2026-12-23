@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223202504">
+<link rel="stylesheet" href="css/style.css?v=20261223203205">
 <style>
 /* SNSで一枚歩きする「予想カード」。2026-10-19 作り直し：
    スマホで1スクショ＝そのままXに貼れる、を唯一の目的にする。
@@ -96,6 +96,10 @@ body { padding-bottom: 24px; }
 .pk-shot { max-width:440px; margin:0 auto; padding:10px 10px 0; }
 .pk-shot img { display:block; width:100%; aspect-ratio:4/5; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.6); background:#111116; }
 body.has-shot .pk-wrap { display:none; }
+/* 画像に他のYouTuberの予想も載せるか（12/23 Gaku「他のインフルエンサーとかを含めた予想結果に」） */
+.pk-mode { max-width:440px; margin:10px auto 0; display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; font-weight:700; color:#a4a4b0; }
+.pk-mode button { min-width:64px; padding:7px 14px; border-radius:999px; border:1px solid #3a3a44; background:#15151b; color:#c9c9d2; font:inherit; font-weight:900; cursor:pointer; }
+.pk-mode button.on { background:#f4f4f6; border-color:#f4f4f6; color:#111; }
 .pk-making { max-width:440px; margin:10px auto 0; text-align:center; font-size:11px; color:#7a7a86; }
 .pk-actions .pk-go { background:var(--red); border-color:var(--red); color:#fff; font-weight:900; font-size:14px; padding:12px 20px; border-radius:999px;
   display:inline-flex; align-items:center; gap:8px; }
@@ -107,18 +111,19 @@ body.has-shot .pk-wrap { display:none; }
 </head>
 <body>
 <div class="pk-shot" id="shot" hidden><img id="shot-img" alt=""></div>
+<div class="pk-mode" id="shot-mode" hidden><span>YouTuberの予想</span><button type="button" data-m="1" class="on">あり</button><button type="button" data-m="0">なし</button></div>
 <div class="pk-wrap"><div class="pk-card" id="card"><div class="pk-empty">読み込み中…</div></div></div>
 <div class="pk-actions" id="acts"></div>
 <p class="pk-hint" id="hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223202504"></script>
-<script src="js/techniques.js?v=20261223202504"></script>
-<script src="js/demo-data.js?v=20261223202504"></script>
-<script src="js/api.js?v=20261223202504"></script>
-<script src="js/app.js?v=20261223202504"></script>
-<script src="js/share_card.js?v=20261223202504"></script>
-<script src="js/glyph_fit.js?v=20261223202504"></script>
+<script src="js/config.js?v=20261223203205"></script>
+<script src="js/techniques.js?v=20261223203205"></script>
+<script src="js/demo-data.js?v=20261223203205"></script>
+<script src="js/api.js?v=20261223203205"></script>
+<script src="js/app.js?v=20261223203205"></script>
+<script src="js/share_card.js?v=20261223203205"></script>
+<script src="js/glyph_fit.js?v=20261223203205"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
 const RES_LABEL = { KO: "KO", SUB: "一本", DEC: "判定", DRAW: "ドロー", NC: "無効" };
@@ -156,6 +161,13 @@ async function load() {
   const preds = await DB.listPredictions({ fightIds, memberId: memId });
   const predBy = Object.fromEntries(preds.map(p => [p.fight_id, p]));
   const allPreds = await DB.listPredictions({ fightIds, includeHidden: true });   // 「同じ予想の割合」は美食会も数える（Gaku 12/23）
+  // 画像に一緒に載せる他の予想者＝YouTuber・インフルエンサー（m_yt_*・本人は除く）。この大会で予想が多い順
+  const MB = Object.fromEntries(members.map(m => [m.id, m]));
+  const ext = allPreds.filter(x => /^m_yt_/.test(x.member_id) && x.member_id !== memId && x.winner_id && MB[x.member_id]);
+  const extN = {}; ext.forEach(x => { extN[x.member_id] = (extN[x.member_id] || 0) + 1; });
+  const others = Object.keys(extN).sort((a, b) => extN[b] - extN[a])
+    .map(id => ({ id, name: MB[id].name, color: MB[id].color || "#4a4a55", avatar: window.AVATARS[id] || null }));
+  const oIdx = Object.fromEntries(others.map((o, k) => [o.id, k]));
 
   let decided = 0, hits = 0, pitari = 0;
   const rows = [], none = [], shot = [];   // shot＝画像の予想カード（js/share_card.js）に渡す段
@@ -194,7 +206,8 @@ async function load() {
       odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length],
       win: won, res: won ? (f.result_method === "DEC" ? "判定" : `${f.result_round ? f.result_round + "R " : ""}${RES_LABEL[f.result_method] || ""}`) : "",
       off: f.cancelled ? "中止" : offRes && (f.winner_id || f.result_method || f.no_score) ? "対象外" : null,
-      mark: f.cancelled ? null : (s2 && s2.counted) ? (s2.pitari ? "pit" : s2.winnerHit ? "hit" : "miss") : null });
+      mark: f.cancelled ? null : (s2 && s2.counted) ? (s2.pitari ? "pit" : s2.winnerHit ? "hit" : "miss") : null,
+      crowd: ext.filter(x => x.fight_id === f.id).map(x => ({ k: oIdx[x.member_id], side: x.winner_id === f.fighter1_id ? "l" : "r" })) });
     rows.push(`<div class="pk-row${f.cancelled ? " cxl" : ""}">
       <span class="pk-no">${no}</span>
       ${face(w, side, f.image_url)}
@@ -244,7 +257,7 @@ async function load() {
     ` <a href="predictor.html?id=${esc(memId)}">${esc(me.name)}の戦績</a>`;
   document.getElementById("acts").innerHTML = window.shareButton(share, location.href, "この予想カードをポスト") + links;
   if (!shot.length) return;
-  makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links,
+  makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links, others,
     source: src.length ? `出典：${chans.join("／")}（YouTube${src.length > 1 ? `・${src.length}本` : ""}）` : null });
 }
 
@@ -256,28 +269,50 @@ async function makeShot(o) {
   const making = document.createElement("p");
   making.className = "pk-making"; making.textContent = "Xに貼れる画像を作っています…";
   document.getElementById("acts").before(making);
-  let blob;
-  try {
+  const sd = (window.DEMO_SEED?.members || []).find(x => x.id === o.me.id) || {};
+  const member = { id: o.me.id, name: o.me.name, color: o.me.color, avatar: window.AVATARS[o.me.id] || window.ownAvatarURL(o.me), shape: sd.shape, trim: sd.trim };
+  // withOthers＝YouTuberの予想も載せる（既定はあり＝Gaku「他のインフルエンサーとかを含めた予想結果に」）
+  const build = async (withOthers) => {
+    const others = withOthers ? o.others : [];
     const cv = await ShareCard.render({
-      event: { name: o.ev.name, date: fmtDate(o.ev.event_date) },
-      member: { id: o.me.id, name: o.me.name, color: o.me.color, avatar: window.AVATARS[o.me.id] || window.ownAvatarURL(o.me),
-                ...(() => { const sd = (window.DEMO_SEED?.members || []).find(x => x.id === o.me.id) || {}; return { shape: sd.shape, trim: sd.trim }; })() },
-      count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source, rows: o.rows,
+      event: { name: o.ev.name, date: fmtDate(o.ev.event_date) }, member,
+      count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source,
+      others, legend: others.length ? `小さい丸＝YouTuber ${others.length}人の予想（動画の発言から・出典はサイトに）` : "",
+      rows: o.rows.map(r => ({ ...r, crowd: withOthers ? r.crowd : [] })),
     });
-    blob = await ShareCard.toBlob(cv);
-  } catch (e) { console.warn("予想カードの画像を作れませんでした", e); }
+    return ShareCard.toBlob(cv);
+  };
+  let blob;
+  try { blob = await build(o.others.length > 0); } catch (e) { console.warn("予想カードの画像を作れませんでした", e); }
   making.remove();
   if (!blob) return;   // 作れなければHTMLのカードとスクショの案内のまま
-  const url = URL.createObjectURL(blob);
   const im = document.getElementById("shot-img");
-  im.src = url;
   im.alt = `${o.me.name}の${o.ev.name} 勝敗予想（${o.count}試合）`;
-  try { await im.decode(); } catch (e) { /* 出せるところまで出す */ }   // 空の枠が一瞬見えないように、絵ができてから差し替える
+  let url = "", file = null;
+  const show = async (b) => {
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(b);
+    im.src = url;
+    try { await im.decode(); } catch (e) { /* 出せるところまで出す */ }   // 空の枠が一瞬見えないように、絵ができてから差し替える
+    const ext = b.type === "image/jpeg" ? "jpg" : "png";
+    file = new File([b], `yosoubanzuke_${o.evId}_${o.memId}.${ext}`, { type: b.type });
+  };
+  await show(blob);
   document.getElementById("shot").hidden = false;
   document.body.classList.add("has-shot");
+  // あり／なしの切り替え（他のYouTuberの予想が1つも無い大会では出さない）
+  const mode = document.getElementById("shot-mode");
+  if (o.others.length) {
+    mode.hidden = false;
+    mode.querySelectorAll("button").forEach(btn => btn.onclick = async () => {
+      if (btn.classList.contains("on")) return;
+      mode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === btn));
+      im.style.opacity = ".5";
+      try { await show(await build(btn.dataset.m === "1")); } catch (e) { console.warn(e); }
+      im.style.opacity = "";
+    });
+  }
 
-  const ext = blob.type === "image/jpeg" ? "jpg" : "png";
-  const file = new File([blob], `yosoubanzuke_${o.evId}_${o.memId}.${ext}`, { type: blob.type });
   const mine = window.getMemberId && window.getMemberId() === o.memId;
   const head = String(o.ev.name || "").split(" ")[0];
   const tag = "#" + head.replace(/[\s.・]/g, "");

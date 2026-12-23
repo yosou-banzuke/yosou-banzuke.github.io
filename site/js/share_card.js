@@ -171,17 +171,23 @@
        member: { id, name, color, avatar, shape, trim },  // avatar は画像のURL（無ければ頭文字）。shape＝square|triangle（美食会）
        count, decided, hits, pitari,               // count＝予想した試合数。decided＞0 なら答え合わせの形
        source,                                     // 出典の一行（YouTuber の予想だけ）。無ければ null
+       others: [{ id, name, color, avatar }],      // 一緒に載せる他の予想者（YouTuber・インフルエンサー）。無し＝[]（12/23 Gaku「他のインフルエンサーとかを含めた予想結果に」）
+       legend,                                     // others を載せる時の凡例の一行
        rows: [{ banner, names:[左,右], pick:"l"|"r", how, howShort, odds:[左の人数,右の人数],
-                win:"l"|"r"|null, res:"KO 1R", off:"中止"|"対象外"|null, mark:null|"hit"|"miss"|"pit" }],
+                win:"l"|"r"|null, res:"KO 1R", off:"中止"|"対象外"|null, mark:null|"hit"|"miss"|"pit",
+                crowd:[{ k: others の番号, side:"l"|"r" }] }],
      }  ※rows は試合の並び（メインから）。左＝fighter1（公式バナーの左・バーの赤） */
   async function render(data, opt = {}) {
     const S = opt.scale || 2;   // 見本（TOPの小さい絵）は1倍で軽く
     const rows = data.rows || [];
     const all = [data.event.name, data.event.date, data.member.name, TAG, SITE, "あなたも予想しよう勝敗予想試合中的中ピタリ出典…✕%0123456789ファン予想WIN中止対象外判定一本KOvs",
       data.source || "", ...rows.flatMap(r => [...(r.names || []), r.how || "", r.howShort || "", r.res || ""])].join("");
-    const [logo, ava, , ...banners] = await Promise.all([
-      img("assets/logo/yosou_banzuke_hi.png"), img(data.member.avatar), fonts(all), ...rows.map(r => img(r.banner)),
+    const others = data.others || [];
+    const [logo, ava, , ...rest] = await Promise.all([
+      img("assets/logo/yosou_banzuke_hi.png"), img(data.member.avatar), fonts(all + others.map(o => o.name).join("")),
+      ...rows.map(r => img(r.banner)), ...others.map(o => img(o.avatar)),
     ]);
+    const banners = rest.slice(0, rows.length), oImgs = rest.slice(rows.length);
 
     const cv = document.createElement("canvas");
     cv.width = W * S; cv.height = H * S;
@@ -210,10 +216,12 @@
     // ---- 予想した試合だけ（公式VSバナー＋予想した側に丸＋ファン予想のバー） ----
     const foot = 1196, top = 268;
     let bottom = foot - 18;
-    if (data.source) {   // YouTuber の予想は出典を画像の中にも（出典を示せない予想は載せない＝運営の決まり）
-      const s = fit(ctx, data.source, 400, JP, 34, 26, W - PAD * 2);
-      font(ctx, 400, s.px, JP); ctx.fillStyle = "#a4a4b0"; ctx.fillText(s.text, PAD, bottom - 4);
-      bottom -= 48;
+    // 下から：出典（YouTuber 本人のカード）・凡例（他の予想者を載せた時）。出典を示せない予想は載せない＝運営の決まり
+    for (const [t, col] of [[data.source, "#a4a4b0"], [others.length ? data.legend : "", "#c9c9d2"]]) {
+      if (!t) continue;
+      const s = fit(ctx, t, 500, JP, 32, 24, W - PAD * 2);
+      font(ctx, 500, s.px, JP); ctx.fillStyle = col; ctx.fillText(s.text, PAD, bottom - 4);
+      bottom -= 46;
     }
     const GP = 32, aw = W - GP * 2, ah = bottom - top;
     const G = grid(rows.length, aw, ah), cell = cellOf(G.cw);
@@ -223,7 +231,7 @@
       const ri = Math.floor(i / G.cols), inRow = Math.min(G.cols, rows.length - ri * G.cols), ci = i % G.cols;
       const rowW = inRow * G.cw + (inRow - 1) * G.gx;
       const x = GP + (aw - rowW) / 2 + ci * (G.cw + G.gx), y = y0 + ri * (cell.h + G.gy);
-      drawFight(ctx, r, banners[i], x, y, cell, data.member, ava);
+      drawFight(ctx, r, banners[i], x, y, cell, data.member, ava, others, oImgs);
     });
 
     // ---- 一番下のバナー（Gaku「一番下にはもちろんバナー」） ----
@@ -244,7 +252,7 @@
     return cv;
   }
 
-  function drawFight(ctx, r, ban, x, y, c, m, ava) {
+  function drawFight(ctx, r, ban, x, y, c, m, ava, others = [], oImgs = []) {
     const { cw, bh, d, bar } = c, rad = Math.max(6, cw * 0.03);
     // バナー（無ければ2人の名前の札＝美食会まとめの .banner.nb と同じ）
     ctx.save(); rrect(ctx, x, y, cw, bh, rad); ctx.clip();
@@ -289,24 +297,58 @@
     // 予想した側に丸（バナーの下端にまたがる）＋決着
     const inset = Math.max(8, cw * 0.04), L = r.pick === "l";
     const cx = L ? x + inset + d / 2 : x + cw - inset - d / 2, cy = y + bh;
+    const crowd = (r.crowd || []).filter(q => others[q.k]);
+    // 他の予想者の小さい丸：その選手の側に、外の角から内へ重ねて並べる（自分の側は自分の丸の内隣から）。入りきらない分は「+N」
+    if (crowd.length) {
+      const di = clamp(d * 0.74, 20, 90), step = di * 0.6;
+      for (const sd of ["l", "r"]) {
+        const list = crowd.filter(q => q.side === sd);
+        if (!list.length) continue;
+        const dir = sd === "l" ? 1 : -1, mine = sd === r.pick;
+        const edge = sd === "l" ? x + inset : x + cw - inset, seam = x + cw / 2 - dir * 4;
+        const first = mine ? cx + dir * (d / 2 + di * 0.28) : edge + dir * di / 2;   // 自分の側は自分の丸の後ろに少し潜らせて詰める
+        let k = 0; while (dir * (seam - (first + dir * step * k)) >= di / 2) k++;
+        const show = list.length > k ? Math.max(0, k - 1) : list.length;
+        const items = list.slice(0, show).map((q, j) => ({ q, j }));
+        if (list.length > show && k > 0) items.push({ more: list.length - show, j: show });
+        // 自分の丸に近いもの（先頭）が上に来るよう、奥から描く。「+N」は数字が隠れないよう一番上（最後）に
+        for (const it of [...items.filter(t => !t.more).reverse(), ...items.filter(t => t.more)]) {
+          const ox = first + dir * step * it.j;
+          ctx.save(); if (r.off) ctx.globalAlpha = 0.45; else if (r.win && r.win !== sd) ctx.globalAlpha = 0.6;
+          if (it.more) {
+            ctx.beginPath(); ctx.arc(ox, cy, di / 2 + Math.max(2, di * 0.06), 0, Math.PI * 2); ctx.fillStyle = "#08080a"; ctx.fill();
+            ctx.beginPath(); ctx.arc(ox, cy, di / 2, 0, Math.PI * 2); ctx.fillStyle = "#2a2a32"; ctx.fill();
+            font(ctx, 800, di * (it.more >= 10 ? 0.4 : 0.46), NUM); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText("+" + it.more, ox, cy + 1);
+          } else icon(ctx, oImgs[it.q.k], others[it.q.k], ox, cy, di);
+          ctx.restore();
+        }
+      }
+    }
     ctx.save(); if (r.off) ctx.globalAlpha = 0.45;
     icon(ctx, ava, m, cx, cy, d, { hit: r.mark === "hit" || r.mark === "pit", miss: r.mark === "miss" });
     ctx.restore();
-    const lx = L ? cx + d / 2 + d * 0.16 : cx - d / 2 - d * 0.16, ly = cy + d * 0.27, room = cw / 2 + (cw / 2 - inset - d - d * 0.16) - d * 0.1;
+    // 決着の字：他の予想者がいない時は丸の内隣（バナーの下）、いる時は自分の丸の真上（バナーの中・影の帯の上）
+    const up = crowd.length > 0;
     const lpx = Math.round(clamp(d * 0.4, 13, 50));
-    ctx.textBaseline = "middle"; ctx.textAlign = L ? "left" : "right";
+    const lx = up ? cx : L ? cx + d / 2 + d * 0.16 : cx - d / 2 - d * 0.16, ly = up ? cy - d / 2 - lpx * 0.72 : cy + d * 0.27;
+    const room = up ? cw * 0.62 : cw / 2 + (cw / 2 - inset - d - d * 0.16) - d * 0.1;
+    ctx.textBaseline = "middle"; ctx.textAlign = up ? (L ? "left" : "right") : L ? "left" : "right";
+    const ax = up ? (L ? x + inset : x + cw - inset) : lx;   // 上に置く時は丸の外側の端に揃える
+    if (up) { ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = lpx * 0.35; }
     if (r.mark === "pit") {   // ピタリ＝金の札（勝敗に加えて決まり手とラウンドまで）
       font(ctx, 900, lpx, JP); const tw = ctx.measureText("ピタリ").width + lpx * 0.9, th = lpx * 1.35;
-      rrect(ctx, L ? lx : lx - tw, ly - th / 2, tw, th, th / 2); ctx.fillStyle = "#ffd34d"; ctx.fill();
-      ctx.fillStyle = "#1a1408"; ctx.textAlign = "center"; ctx.fillText("ピタリ", L ? lx + tw / 2 : lx - tw / 2, ly + 1);
+      rrect(ctx, L ? ax : ax - tw, ly - th / 2, tw, th, th / 2); ctx.fillStyle = "#ffd34d"; ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = "#1a1408"; ctx.textAlign = "center"; ctx.fillText("ピタリ", L ? ax + tw / 2 : ax - tw / 2, ly + 1);
     } else if (r.how) {
       let t = r.how;
       font(ctx, 900, lpx, JP);
       if (ctx.measureText(t).width > room && r.howShort) t = r.howShort;   // 技の名前が入らなければ「一本 2R」に（略さず、決着の言い方を変える）
       const f2 = fit(ctx, t, 900, JP, lpx, Math.max(12, lpx - 8), room);
       font(ctx, 900, f2.px, JP); ctx.fillStyle = r.mark === "miss" || r.off ? "#9a9aa2" : C.goldHot;
-      ctx.fillText(f2.text, lx, ly + 1);
+      ctx.fillText(f2.text, ax, ly + 1);
     }
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     // ファン予想のバー
     const o = r.odds || [0, 0];
