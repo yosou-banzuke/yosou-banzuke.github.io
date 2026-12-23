@@ -1773,7 +1773,7 @@ body.wiz-open .toast { bottom: 84px; }   /* 予想の画面では「戻る/次�
 .jc-card[hidden] { display:none; }
 .jc-img { position:relative; flex:0 0 44%; transform:rotate(-3deg); }
 .jc-img img { display:block; width:100%; aspect-ratio:4/5; border-radius:8px; box-shadow:0 10px 26px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
-.jc-tag { position:absolute; top:-8px; left:-6px; padding:4px 8px; border-radius:4px; background:var(--gold); color:#141009; font:900 11px/1 "Noto Sans JP", sans-serif; letter-spacing:.1em; }
+.jc-tag { position:absolute; top:-8px; right:-6px;   /* 左上はロゴに重なるので右上（日付の上）に */ padding:4px 8px; border-radius:4px; background:var(--gold); color:#141009; font:900 11px/1 "Noto Sans JP", sans-serif; letter-spacing:.1em; }
 .jc-txt { flex:1; min-width:0; word-break:keep-all; overflow-wrap:anywhere; }   /* 「すぐでき／る。」で折れないように、<wbr>の所でだけ折る */
 .jc-txt b { display:block; font:900 min(18px, 4.8vw)/1.4 "Noto Sans JP", sans-serif; color:#fff; }
 .jc-txt p { margin:8px 0 0; font-size:12.5px; line-height:1.6; color:#c4c4ce; }
