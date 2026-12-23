@@ -27,7 +27,10 @@ function tapeWay(x, key, cls) {
   const n = x[key] ?? 0, p = n / waysBase(x);
   // バーは薄い溝（s）の中を伸びる。割合は溝の外の決まった位置＝3段の割合が縦に揃う（Gaku 11/17「勝率あたりがギュッと詰まってて読みにくい」：
   // 前は割合がバーの先に付いて、段ごとに横の位置がばらばらだった）。0勝は溝だけ（数は沈める・割合は出さない）
-  return `<b class="tp-c${n ? "" : " zero"}">${n}</b><span class="tp-bar ${cls}"><s>${n ? `<i style="--p:${p.toFixed(3)}"></i>` : ""}</s><em>${n ? Math.round(p * 100) + "%" : ""}</em></span>`;
+  // 12/23 Gaku「数字はすごくいいんだけど見にくい」：割合をバーの外の端から「何勝」の隣へ移した。
+  // 前は「9」が真ん中・「56%」が外の端で、バーを挟んで離れていた＝どの数の割合か目で結べなかった。
+  // いまは真ん中から外へ「9 56%」と1塊で読み、バーはその外へ伸びる（割合の幅はそろえてあるので、3段の数字は縦にそろう＝11/17の「ギュッと詰まって読みにくい」は起きない）
+  return `<b class="tp-c${n ? "" : " zero"}">${n}</b><em class="tp-p">${n ? Math.round(p * 100) + "%" : ""}</em><span class="tp-bar ${cls}"><s>${n ? `<i style="--p:${p.toFixed(3)}"></i>` : ""}</s></span>`;
 }
 function tapeRec(x) {
   if (x?.rec_w == null) return `<span class="tp-none">戦績なし</span>`;
@@ -46,6 +49,8 @@ const cmv = (v) => v != null ? `<b>${v}</b>` : `<b class="na">—</b>`;
 const cmText = (v) => `<span class="tp-hr">${cmv(v)}${v != null ? "<small>cm</small>" : ""}</span>`;
 const ageNum = (x) => ageText(x?.birth_date).match(/^(\d+)歳/)?.[1];   // 数字だけ（生年月日は名鑑で）
 const ageSpan = (x) => { const a = ageNum(x); return a ? `<span class="tp-age"><b>${a}</b>歳</span>` : ""; };
+// 12/23 年齢を1段に分けて名札を付ける形を試したが、ほぼ全試合が15pxずつ伸びて1画面の予算（552px）を超えた（最大568px）。
+// 11/17 の「段を増やさない」に戻し、年齢は身長の段の外側のまま（「歳」で読める）
 function tapeBodyRows(f1, f2, row) {
   const has = (k) => [f1, f2].some(x => x?.[k] != null);
   const keys = [["身長", "height_cm"], ["リーチ", "reach_cm"]].filter(([, k]) => has(k));

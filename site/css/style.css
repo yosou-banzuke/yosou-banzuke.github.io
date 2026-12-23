@@ -1134,7 +1134,7 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
    帯は左右の列をまたいで1本（真ん中の縦線もそこで切る）。前戦は左右の列の同じ段（subgrid）に高さだけの空き（.st-gap）を置き、その上に帯を重ねる。
    前戦の帯は「直近5試合」の札を載せるので高さを残し、表の上の帯は線だけなので細く（24→14：1画面に収める余白を足す） */
 .st-gap { height: 24px; }
-.st-tape > .st-sep { height: 9px; }
+.st-tape > .st-sep { height: 8px; }   /* 12/23 9→8：超RIZIN.6 の第11試合が予算552pxを1px超えていた */
 .st-sep { grid-column: 1 / -1; position: relative; z-index: 1; display: flex; align-items: center; padding: 0 10px; background: var(--sheet); }
 .st-sep::before { content: ""; flex: 1; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16) 25%, rgba(255, 255, 255, .16) 75%, transparent); }
@@ -1160,6 +1160,13 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 /* 身長とリーチの2段は行の高さ＝数字の高さに詰めて1つの塊に（11/17・段を分けても表の高さをほぼ変えない） */
 .tp-row.body + .tp-row.body { margin-top: 2px; }
 .tp-row.body .tp-k, .tp-row.body .tp-v { line-height: 1; }
+/* まとまり（戦績・FINISH／勝ち方／年齢・身長・リーチ）の境目に、うっすらの横線（12/23 見やすさ）。
+   線は段の上の余白（3px）の中に引く＝高さは増えない */
+.tp-row.fin + .tp-row.way::before, .tp-row.way + .tp-row.body::before, :is(.tp-row.rec, .tp-row.fin) + .tp-row.body::before {
+  content: ""; position: absolute; left: 10px; right: 10px; top: -2px; height: 1px; background: rgba(255, 255, 255, .07); }
+/* 「—」だけの段も、数字の段と同じ高さに（前は字の行送りで19pxに膨らみ、試合によって表の高さが12px違った） */
+.tp-row .tp-none { line-height: 15px; }
+.tp-row.body .tp-none { line-height: 13px; font-size: 11px; }
 /* 項目名は「小さな灰色の文字」で済ませない（設計哲学の問い9）：太字の白で、真ん中の帯の上に置く */
 .tp-k { text-align: center; font: 900 11.5px/1 "Noto Sans JP", sans-serif; letter-spacing: .06em; color: #e4e4ea; }
 .tp-v { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 10px; }
@@ -1197,6 +1204,10 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
    バーの長さは「残りの幅－割合の字の分」を100%とする＝100%でも割合の字がはみ出さず、左右・上下で長さが比べられる */
 .tp-c { flex: none; width: 20px; font: 600 15px/1 var(--num); color: #fff; }
 .tp-v.c1 > .tp-c { text-align: right; }
+/* 割合は「何勝」のすぐ隣（12/23）。幅をそろえて縦に並ばせ、数より一段小さく灰に＝主役は数、割合は添え */
+.tp-p { flex: none; width: 29px; margin: 0 -2px; font: 500 11.5px/1 var(--num); font-style: normal; color: #a4a4b0; }
+.tp-v.c1 > .tp-p { text-align: right; }
+.tp-v.c2 > .tp-p { text-align: left; }
 .tp-c.zero { color: #4c4c56; }   /* 0勝はバーも割合も出さず、数だけ沈める */
 /* 11/17：バーは薄い溝（s）の中を伸び、割合は溝の外の決まった幅に置く＝3段の割合が縦に揃う。前は割合がバーの先に付き、段ごとに位置がばらばらで詰まって見えた */
 .tp-bar { flex: 1; min-width: 0; max-width: 230px; display: flex; align-items: center; gap: 5px; }
@@ -1204,9 +1215,6 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 .tp-bar s { flex: 1; min-width: 0; height: 7px; display: flex; background: rgba(255, 255, 255, .06); text-decoration: none; }
 .tp-v.c1 > .tp-bar s { justify-content: flex-end; }   /* 左は真ん中（右端）から外へ伸びる */
 .tp-bar i { flex: none; height: 100%; width: calc(var(--p) * 100%); min-width: 4px; }
-.tp-bar em { flex: none; width: 27px; font: 600 11.5px/1 var(--num); color: #c4c4ce; }
-.tp-v.c1 > .tp-bar em { text-align: left; }
-.tp-v.c2 > .tp-bar em { text-align: right; }
 /* KO と一本はフィニッシュ＝コーナー色（KO が明るく、一本は一段深い）、判定だけ灰＝色の付いた段がフィニッシュ（Gaku指示11/7・色は11/8）。
    得票率のバーと同じく外側を暗く・真ん中を明るく、外の端は斜めに切る（ファイトカードの鋭角トーン） */
 .tp-v.c1 > .tp-bar i { clip-path: polygon(4px 0, 100% 0, 100% 100%, 0 100%); }
@@ -1239,6 +1247,9 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 .st-body { min-width: 0; flex: 1; }
 .st-opp { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-how { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.2; }
+/* 大会ページの前戦は2行まで（12/23：BreakingDownの長い決着「延長判定4-1 ※第3代…決勝」が4行に折れ、その試合だけ表が25px高かった）。
+   全文は「直近5試合」と名鑑で読める */
+.stats .st-main .st-how { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 /* 直近5試合の札は「前戦」の帯の右端（下に1段置くと1画面に収まらない・Gaku 11/8）。開くと前戦の下に残り4試合が続く */
 .st-tg { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 4px 7px 4px 8px; border: 1px solid #3e3f4c; border-radius: 3px;
   background: var(--sheet); font: 900 10.5px/1 "Noto Sans JP", sans-serif; letter-spacing: .04em; color: #d4d4dc; cursor: pointer; }
@@ -1584,7 +1595,7 @@ body.wiz-open .toast { bottom: 84px; }   /* 予想の画面では「戻る/次�
 .tp-v.solo .st-n.w b { color: #fff; }
 .tp-v.solo .st-n.l b { color: #9a9aa6; }
 .tp-v.solo > .tp-bar { max-width: none; }
-.tp-v.solo > .tp-bar em { text-align: right; }
+.tp-v.solo > .tp-p { text-align: left; }
 .tp-v.solo > .tp-bar i { clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
 .tp-v.solo > .tp-bar.k i { background: linear-gradient(90deg, #3a3a44, #fff); }
 .tp-v.solo > .tp-bar.s i { background: linear-gradient(90deg, #2c2c35, #c8c8d0); }
