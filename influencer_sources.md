@@ -636,3 +636,44 @@ LM16に**出場する選手本人**が全8試合を予想した回（09-29）。
 | 2026-12-01 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=XDCw_kHVVCA | m_yt_mmavoyagegi |
 | 2026-11-04 | ジョビンのMMA塾 | ev_ny26 | 2件 | https://www.youtube.com/watch?v=xCyzM3MWN7w | m_yt_922c02ef |
 | 2026-11-04 | ジョビン切り抜きチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=FW6-CzD1YFU | m_yt_922c02ef |
+
+> ※2026-12-23 ev_ny26 開催前の取り込み（retro/live.py＝Opus 2回判定・話者と勝者が一致し、引用が字幕原文にあるもの＋人が字幕で確かめた --keep 分。本番に既にあった行は触っていない）
+
+| 2026-11-03 | Valentine Hosokawa / Positive  Classroom | ev_ny26 | 1件 | https://www.youtube.com/watch?v=Aw4iDD2tZSA | m_yt_valentinehosokawapos |
+| 2026-11-03 | ストラッサー起一 [ストチャンネル] | ev_ny26 | 4件 | https://www.youtube.com/watch?v=GgHZkNnvdxI | m_yt_b91a384d |
+| 2026-11-04 | ジョビンチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=Q-hwbMJjgfo | m_yt_922c02ef |
+| 2026-11-08 | ストラッサー起一 [ストチャンネル] | ev_ny26 | 1件 | https://www.youtube.com/watch?v=YCByesUQV00 | m_yt_b91a384d |
+| 2026-11-12 | Valentine Hosokawa / Positive  Classroom | ev_ny26 | 1件 | https://www.youtube.com/watch?v=4daZiGi9wX4 | m_yt_valentinehosokawapos |
+| 2026-11-15 | ジョビンチャンネル | ev_ny26 | 3件 | https://www.youtube.com/watch?v=j8ZVhDocY5U | m_yt_b91a384d |
+| 2026-11-17 | ジョビンチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=Ys08q5xfINk | m_yt_valentinehosokawapos |
+| 2026-11-18 | ジョビン切り抜きチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=TN8uskSbcqM | m_yt_valentinehosokawapos |
+| 2026-11-23 | ジョビンチャンネル | ev_ny26 | 3件 | https://www.youtube.com/watch?v=s9ucsaN1rUU | m_yt_922c02ef |
+| 2026-11-24 | ジョビン切り抜きチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=3LYdn_5LZHk | m_yt_922c02ef |
+| 2026-12-06 | 武田光司チャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=VS5fTpOuwfw | m_yt_takeda_koji |
+| 2026-12-09 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 1件 | https://www.youtube.com/watch?v=mGFRLzqAOac | m_yt_shintaroishiwatari |
+| 2026-12-15 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 2件 | https://www.youtube.com/watch?v=zBkHeqdmYYI | m_yt_shintaroishiwatari |
+| 2026-12-15 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=zhmMpbCMtHE | m_yt_mmavoyagegi |
+| 2026-12-16 | 石渡伸太郎 Shintaro Ishiwatari | ev_ny26 | 1件 | https://www.youtube.com/watch?v=KAv8F8JY-n0 | m_yt_shintaroishiwatari |
+| 2026-12-16 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=XhMZ8sF-MHw | m_yt_ogichannel |
+| 2026-12-16 | ジョビン切り抜きチャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=bU0trqnHQxg | m_yt_922c02ef |
+| 2026-12-16 | ジョビンチャンネル | ev_ny26 | 6件 | https://www.youtube.com/watch?v=pLdnDzqTayc | m_yt_922c02ef |
+| 2026-12-16 | ジョビンチャンネル | ev_ny26 | 2件 | https://www.youtube.com/watch?v=pLdnDzqTayc | m_yt_shintaroishiwatari |
+| 2026-12-17 | ストラッサー起一 [ストチャンネル] | ev_ny26 | 3件 | https://www.youtube.com/watch?v=Cj3Sh-fY3mw | m_yt_b91a384d |
+| 2026-12-17 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=RAYrlg733Rw | m_yt_ogichannel |
+| 2026-12-18 | 青木真也  [ SHINYA AOKI ] チャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=9VIZAXZzkMI | m_yt_shinyaaoki |
+| 2026-12-18 | 元谷友貴 | ev_ny26 | 2件 | https://www.youtube.com/watch?v=WlWmOOrzB1Y | m_yt_7487b80a |
+| 2026-12-18 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=rqv-gPRNYjA | m_yt_ogichannel |
+| 2026-12-19 | 秋元強真　Kyoma Akimoto | ev_ny26 | 9件 | https://www.youtube.com/watch?v=WhufU6DfV1I | m_yt_kyomaakimoto |
+| 2026-12-20 | 青木真也  [ SHINYA AOKI ] チャンネル | ev_ny26 | 1件 | https://www.youtube.com/watch?v=7jiN46HCVBI | m_yt_shinyaaoki |
+| 2026-12-20 | 川尻達也のじりラジオ | ev_ny26 | 2件 | https://www.youtube.com/watch?v=AokW15gIdBE | m_yt_kawajiri |
+| 2026-12-20 | 扇久保博正 おぎちゃんねる。Ogichannel | ev_ny26 | 1件 | https://www.youtube.com/watch?v=xtc06uJTaUM | m_yt_ogichannel |
+| 2026-12-21 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=XkY9Yw7Eiq8 | m_yt_mmavoyagegi |
+| 2026-12-21 | 青木真也  [ SHINYA AOKI ] チャンネル | ev_ny26 | 4件 | https://www.youtube.com/watch?v=dlBNdQ0yolc | m_yt_shinyaaoki |
+| 2026-12-21 | RIZIN FIGHTING FEDERATION Official | ev_ny26 | 15件 | https://www.youtube.com/watch?v=zUHv0RqgXPg | m_yt_inoue_yusaku |
+| 2026-12-21 | RIZIN FIGHTING FEDERATION Official | ev_ny26 | 15件 | https://www.youtube.com/watch?v=zUHv0RqgXPg | m_yt_ito_hiroki |
+| 2026-12-22 | 青木真也  [ SHINYA AOKI ] チャンネル | ev_ny26 | 3件 | https://www.youtube.com/watch?v=Pqh50spAJlc | m_yt_shinyaaoki |
+| 2026-12-22 | MMA言語化挑戦中 Voyage GI | ev_ny26 | 1件 | https://www.youtube.com/watch?v=vWbySn6Z58E | m_yt_mmavoyagegi |
+> - 人の目で足した分（2回判定が割れたが、字幕の前後で本人の言い切りと確かめた）：事前番組 zUHv0RqgXPg の伊藤裕樹＝火の鳥（3Rフィニッシュ）・エドポロKO・桜庭KO、井上雄策＝冨澤KO（司会の呼びかけの順番と、ニュース要約 Inqp7ZQ0LRk の「伊藤は桜庭のKO勝ち」で照合）／川尻 AokW15gIdBE エドポロ「これはもう圧倒的にエドポロ」／青木 7jiN46HCVBI「青木真也予想は朝倉未来の2ラウンドKO」・dlBNdQ0yolc「鈴木千裕さんのノックアウト勝ちを僕は予想します」／MMA言語化 XkY9Yw7Eiq8「僕の予想は弘也選手が先に勝つ」・vWbySn6Z58E「勝敗予想としては…グスタボ選手が打ち勝つんじゃないかなっていう予想」／石渡 mGFRLzqAOac「鈴木千尋ぶっ倒しKO勝ち。これでいきます」
+> - 勝者を入れ替えた2件：青木 朝倉×グスタボ＝グスタボ（11/03 ugS5TiWLP8Y）→ 朝倉2R KO（12/20 7jiN46HCVBI）／石渡 青木×桜庭＝青木（12/15取り込み・11/20 FNR6WJH6znQ）→ 桜庭KO（12/16 pLdnDzqTayc「シンタロウは桜場」「すっごい分かんないけど、桜場選手かな。KO」）。FNR6 は「51対49」で勝者を言い切っておらず、12/15 の青木は根拠が弱かった
+> - 採らなかった分：石渡 LgNCu_wsQpk（「シェイ有利」＝分析）・金原 SLYYYWzxw_c（「クレベルが若干有利だと思うけども」）・佐伯 Q-hwbMJjgfo（「安心と有利だね」の相づち）・ジョビン KAv8F8JY-n0（朝倉×グスタボで「でもやっぱグスタボかなと思っちゃう、現状」と迷い続けている＝11/04 の朝倉・判定を残す）・MMA言語化 N9GuKrZGWAg（「金原戦のようなパフォーマンスが出せるんだったら千尋が完勝」＝条件付き）・DsNOz8HQLxA（「ケラモフ有利だけど必勝とは言えない」）・伊藤裕樹のありのまま 2本（「せーの」で同時に答える形式＝話者を分けられない。事前番組の方が新しいので影響なし）・秋元強真 WhufU6DfV1I の自分の試合
+> - 掲載していない人の予想（入れていない・Gakuの判断待ち）：樹季ちゃんねる -pYRYmm2fUI（樹季×須田萌里・9試合ずつ）・北方大地 xn0BC5EQUuU（2件）
