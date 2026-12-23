@@ -19,20 +19,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223143434">
+<link rel="stylesheet" href="css/style.css?v=20261223145557">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223143434"></script>
-<script src="js/techniques.js?v=20261223143434"></script>
-<script src="js/demo-data.js?v=20261223143434"></script>
-<script src="js/api.js?v=20261223144448"></script>
-<script src="js/app.js?v=20261223144448"></script>
-<script src="js/glyph_fit.js?v=20261223143434"></script>
-<script src="js/stats.js?v=20261223143434"></script>
+<script src="js/config.js?v=20261223145557"></script>
+<script src="js/techniques.js?v=20261223145557"></script>
+<script src="js/demo-data.js?v=20261223145557"></script>
+<script src="js/api.js?v=20261223145557"></script>
+<script src="js/app.js?v=20261223145557"></script>
+<script src="js/glyph_fit.js?v=20261223145557"></script>
+<script src="js/stats.js?v=20261223145557"></script>
 <script>
 // 選手名鑑（11/8 作り直し・設計＝リポジトリ外の Projects/RIZIN/名鑑_設計.md）。
 // 大会ページはドライ（この試合どっちが勝つ？の判断材料）、名鑑はウェット（この人は誰で、何のために戦うのか）
@@ -164,6 +164,9 @@ function fitText(el, min) {
 let ROWS = [], LENS = "wc", SEL = null;
 const rowOf = (id) => ROWS.find(r => r.f.id === id);
 
+// 選手ページは作っている途中（Gaku 2026-12-23「構築中ってのがわかるようにしておこう」）。出来上がったらこの1行を消す
+const WIP_NOTE = `<p class="wip-note"><b>構築中</b>選手ページは作っている途中です。写真・戦績・異名などを順次追加しています。</p>`;
+
 function renderList(fighters) {
   // 顔は公式ポートレートだけ（キャラ選びは顔の大きさが揃っていないと成立しない）。無い人はサイトの意匠の札
   ROWS = fighters.filter(f => !HIDDEN_FIGHTERS.has(f.id) && !HIDDEN_WEIGHTS.has(f._wc) && !f._opOnly)
@@ -173,6 +176,7 @@ function renderList(fighters) {
   SEL = rowOf(want) ? want : (groupsFor(LENS, ROWS)[0]?.rows[0]?.f.id || null);
   document.getElementById("main").innerHTML = `
     <div class="title-row"><h1 class="page-title">選手名鑑</h1><span class="en-label">FIGHTERS</span></div>
+    ${WIP_NOTE}
     <div class="cs-stage" id="cs-stage"></div>
     <div class="cs-lens" role="tablist">${LENSES.map(([k, l]) =>
       `<button type="button" role="tab" data-k="${k}" aria-selected="${k === LENS}" onclick="setLens('${k}')">${l}</button>`).join("")}</div>
@@ -404,6 +408,7 @@ function renderDetail(f, fighters, fights, EMAP) {
   const hasStats = f.rec_w != null || f.birth_date || f.height_cm != null || f.reach_cm != null;
   // 上半分がウェット（人）、間を大きく空けて、下半分がドライ（数字）
   document.getElementById("main").innerHTML = `
+    ${WIP_NOTE}
     ${heroHtml(f)}
     ${wordHtml(f)}
     ${personHtml(f)}
