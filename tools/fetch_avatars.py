@@ -3,6 +3,7 @@
 
   python3 tools/fetch_avatars.py            # 未取得の人だけ
   python3 tools/fetch_avatars.py --force    # 全員取り直す（ロゴを変えた人がいる時）
+  python3 tools/fetch_avatars.py --only m_yt_xxx   # その人だけ（--force と併用で取り直し）
 
 出典台帳（site/data/sources.json）の動画 → oEmbed でチャンネルURL → チャンネルページの og:image（＝ロゴ）。
 YouTube API もキーも使わない。結果は site/assets/predictors/<member_id>.jpg と site/data/avatars.json。
@@ -27,7 +28,14 @@ GUESTS = {"m_yt_hiramotoren", "m_yt_osawa_kenji"}
 # 1人が複数チャンネルを持つときは本チャンネルを使う（切り抜き・サブは避ける）
 SUB_CHANNEL = re.compile(r"切り抜き|日常")
 # 番組出演で取り込んだ人の本人チャンネル（台帳の動画は番組側のチャンネルなので使えない）
-OWN_CHANNEL = {}
+OWN_CHANNEL = {
+    # 12/23 Gaku「伊藤裕樹はちゃんとロゴある」。取り込みはRIZIN公式の事前番組（＝RIZINのロゴになる）なので本人のチャンネルを指定
+    # （チャンネルは retro/members.json の channels と同じ＝「伊藤裕樹のありのまま」）
+    "m_yt_ito_hiroki": "https://www.youtube.com/channel/UCIE5TCJsk2MYCYS9YB6v2Sg",
+}
+# 番組のチャンネル＝出演者本人のロゴではない。OWN_CHANNEL に無い人の動画がここなら取らない（頭文字のまま）。
+# 12/23：sources.json を作り直したら伊藤裕樹の出典がRIZIN公式になり、このまま回すとRIZINのロゴが本人の顔になるところだった
+PROGRAM_CHANNEL = re.compile(r"RIZIN FIGHTING FEDERATION|RIZIN公式")
 # 手で用意したアイコン（出典）。ロゴより本人の顔を、と言われた人
 MANUAL = {
     # 一度マッスルグリル（本人チャンネル）のロゴにしたが、Gaku 2026-11-08「本人の顔がいいな」で差し替え
@@ -61,7 +69,10 @@ def main():
         if os.path.exists(path):
             os.remove(path)
 
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     for mid in sorted(set(src) | set(OWN_CHANNEL)):
+        if only and mid != only:
+            continue
         if mid not in live or mid in GUESTS or mid in MANUAL or (mid in manifest and not force):
             continue
         try:
@@ -69,6 +80,10 @@ def main():
                 ch_url = OWN_CHANNEL[mid]; ch_name = "（指定チャンネル）"
             else:
                 vids = [v for lst in src[mid].values() for v in lst]
+                vids = [v for v in vids if not PROGRAM_CHANNEL.search(v["channel"])]
+                if not vids:
+                    print(f"-- {mid}: 出典が番組のチャンネルだけ＝本人のロゴではないので取らない（本人のチャンネルは OWN_CHANNEL へ）")
+                    continue
                 main_ch = [v for v in vids if not SUB_CHANNEL.search(v["channel"])] or vids
                 video = max(main_ch, key=lambda v: v["date"])["url"]
                 o = json.loads(get("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(video)))
