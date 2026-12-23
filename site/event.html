@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223195842">
+<link rel="stylesheet" href="css/style.css?v=20261223201045">
 </head>
 <body>
 <div id="app-header"></div>
@@ -30,14 +30,14 @@
 <div class="pg-spot" id="pg-spot" hidden></div><div class="pick-guide" id="pick-guide" aria-hidden="true"><span class="pg-t"></span><span class="pg-a"></span><span class="pg-x">予想を入れる<i class="pg-arw"></i></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223195842"></script>
-<script src="js/techniques.js?v=20261223195842"></script>
-<script src="js/demo-data.js?v=20261223195842"></script>
-<script src="js/api.js?v=20261223195842"></script>
-<script src="js/app.js?v=20261223195842"></script>
-<script src="js/glyph_fit.js?v=20261223195842"></script>
-<script src="js/stats.js?v=20261223195842"></script>
-<script src="js/bishoku_summary.js?v=20261223195842"></script>
+<script src="js/config.js?v=20261223201045"></script>
+<script src="js/techniques.js?v=20261223201045"></script>
+<script src="js/demo-data.js?v=20261223201045"></script>
+<script src="js/api.js?v=20261223201045"></script>
+<script src="js/app.js?v=20261223201045"></script>
+<script src="js/glyph_fit.js?v=20261223201045"></script>
+<script src="js/stats.js?v=20261223201045"></script>
+<script src="js/bishoku_summary.js?v=20261223201045"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
 // 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
@@ -509,10 +509,17 @@ async function drawBishokuSummary() {
 // 上の帯の目盛り（大会タブの予想済みと同じ型）と、浮く「予想を入れる」。予想のたびに描き直す
 const WIZ_FIGHTS = () => [...document.querySelectorAll(".fight-card")].map(el => FIGHTS.find(f => "fc_" + f.id === el.id))
   .filter(f => f && !f.cancelled && !f.event_only);
+// 1つでも予想したら、目盛りの右に「カードにする」＝自分の予想だけの画像（picks.html・Xにそのまま貼れる縦4:5）へ。
+// 12/23 Gaku「自分が予想したカードだけがまとまって…シェアによって広まる」。前は戦績ページの奥にしか入口が無く、予想を保存しても次の一手が見えなかった。
+// 0→1 になった瞬間だけ小さく弾ませて、出てきたことに気づかせる
+let PROG_N = null;
 function drawProg() {
   const fs = FIGHTS.filter(f => !f.cancelled && !f.event_only), n = fs.filter(f => myPreds[f.id]?.winner_id).length;
-  const el = document.getElementById("sticky-prog");
-  if (el) el.innerHTML = progBlock(n, fs.length);
+  const el = document.getElementById("sticky-prog"), me = window.getMemberId && getMemberId();
+  const pop = PROG_N === 0 && n > 0;
+  PROG_N = n;
+  if (el) el.innerHTML = progBlock(n, fs.length) + (n && me
+    ? `<a class="sp-card${n >= fs.length ? " full" : ""}${pop ? " pop" : ""}" href="picks.html?event=${encodeURIComponent(EV.id)}&member=${encodeURIComponent(me)}">カードにする</a>` : "");
   refreshGuide();
 }
 // 浮いて追いかけてくる「予想を入れる ↓」（Gaku 11/8「予想ページに来たはずなのにどこで予想を登録すればいいんだ？ってなっちゃうから、

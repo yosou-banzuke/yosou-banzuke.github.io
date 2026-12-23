@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223195842">
+<link rel="stylesheet" href="css/style.css?v=20261223201045">
 <style>
 /* SNSで一枚歩きする「予想カード」。2026-10-19 作り直し：
    スマホで1スクショ＝そのままXに貼れる、を唯一の目的にする。
@@ -92,21 +92,33 @@ body { padding-bottom: 24px; }
 .pk-actions button, .pk-actions a { background:#1a1a20; color:#eee; border:1px solid #33333a; border-radius:8px;
   padding:9px 14px; font-size:12.5px; cursor:pointer; }
 .pk-hint { max-width:440px; margin:8px auto 0; text-align:center; font-size:10.5px; color:#6a6a72; }
+/* 12/23 画像の予想カード（js/share_card.js）。できたら上の画像を出し、HTMLのカードは引っ込める（作れなかった時はHTMLのカードのまま） */
+.pk-shot { max-width:440px; margin:0 auto; padding:10px 10px 0; }
+.pk-shot img { display:block; width:100%; aspect-ratio:4/5; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.6); background:#111116; }
+body.has-shot .pk-wrap { display:none; }
+.pk-making { max-width:440px; margin:10px auto 0; text-align:center; font-size:11px; color:#7a7a86; }
+.pk-actions .pk-go { background:var(--red); border-color:var(--red); color:#fff; font-weight:900; font-size:14px; padding:12px 20px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:8px; }
+.pk-actions .pk-go .x-logo { font-size:16px; }
+.pk-actions .pk-sv { border-radius:999px; padding:12px 18px; font-weight:700; }
+.pk-actions .pk-row2 { flex-basis:100%; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
 .pk-wrap:has(.pk-empty) ~ .pk-hint { display:none; }   /* 読み込み中は出さない（12/23） */
 </style>
 </head>
 <body>
+<div class="pk-shot" id="shot" hidden><img id="shot-img" alt=""></div>
 <div class="pk-wrap"><div class="pk-card" id="card"><div class="pk-empty">読み込み中…</div></div></div>
 <div class="pk-actions" id="acts"></div>
-<p class="pk-hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
+<p class="pk-hint" id="hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223195842"></script>
-<script src="js/techniques.js?v=20261223195842"></script>
-<script src="js/demo-data.js?v=20261223195842"></script>
-<script src="js/api.js?v=20261223195842"></script>
-<script src="js/app.js?v=20261223195842"></script>
-<script src="js/glyph_fit.js?v=20261223195842"></script>
+<script src="js/config.js?v=20261223201045"></script>
+<script src="js/techniques.js?v=20261223201045"></script>
+<script src="js/demo-data.js?v=20261223201045"></script>
+<script src="js/api.js?v=20261223201045"></script>
+<script src="js/app.js?v=20261223201045"></script>
+<script src="js/share_card.js?v=20261223201045"></script>
+<script src="js/glyph_fit.js?v=20261223201045"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
 const RES_LABEL = { KO: "KO", SUB: "一本", DEC: "判定", DRAW: "ドロー", NC: "無効" };
@@ -125,7 +137,9 @@ function ring(rate) {
     <defs><linearGradient id="pkg" x1="0" x2="1"><stop offset="0" stop-color="#ff2436"/><stop offset="1" stop-color="#f0cd5a"/></linearGradient></defs></svg>`;
 }
 async function loadSources() {
-  try { const r = await fetch("data/sources.json?v=20261019"); return r.ok ? await r.json() : {}; }
+  // 出典は取り込みのたびに作り直す（tools/build_sources.py）。古い版の印（?v=20261019）を付けたままだと作り直してもブラウザに古いものが残るので、
+  // 予想者のロゴ（avatars.json）と同じく毎回確かめてから読む（12/23）
+  try { const r = await fetch("data/sources.json", { cache: "no-cache" }); return r.ok ? await r.json() : {}; }
   catch (e) { return {}; }
 }
 async function load() {
@@ -144,7 +158,7 @@ async function load() {
   const allPreds = await DB.listPredictions({ fightIds, includeHidden: true });   // 「同じ予想の割合」は美食会も数える（Gaku 12/23）
 
   let decided = 0, hits = 0, pitari = 0;
-  const rows = [], none = [];
+  const rows = [], none = [], shot = [];   // shot＝画像の予想カード（js/share_card.js）に渡す段
   for (const f of fights) {
     const p = predBy[f.id];
     if (!p) { none.push(f); continue; }
@@ -171,6 +185,8 @@ async function load() {
       mk = cpct != null ? `<span class="pk-mk pend">${cpct}%</span>` : `<span class="pk-mk pend">—</span>`;
       if (cpct != null) real = "同意見";
     }
+    shot.push({ side, how: kim ? how : "", winner: { name: w?.name, photo: w?.highlight_url }, opp: { name: opp?.name, photo: opp?.highlight_url },
+      mark: f.cancelled ? "cxl" : (s2 && s2.counted) ? (s2.pitari ? "pit" : s2.winnerHit ? "hit" : "miss") : null });
     rows.push(`<div class="pk-row${f.cancelled ? " cxl" : ""}">
       <span class="pk-no">${no}</span>
       ${face(w, side, f.image_url)}
@@ -216,10 +232,66 @@ async function load() {
     <div class="pk-foot"><span class="site">${esc(window.SITE_URL)}</span><span>#予想番付</span></div>`;
 
   const share = `${me.name}の${ev.name}予想${decided ? `（的中率${Math.round(rate * 100)}%）` : ""} #予想番付`;
-  document.getElementById("acts").innerHTML =
-    window.shareButton(share, location.href, "この予想カードをポスト") +
-    ` <a href="event.html?id=${esc(evId)}">大会ページへ</a>` +
+  const links = ` <a href="event.html?id=${esc(evId)}">大会ページへ</a>` +
     ` <a href="predictor.html?id=${esc(memId)}">${esc(me.name)}の戦績</a>`;
+  document.getElementById("acts").innerHTML = window.shareButton(share, location.href, "この予想カードをポスト") + links;
+  if (!shot.length) return;
+  makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links,
+    source: src.length ? `出典：${chans.join("／")}（YouTube${src.length > 1 ? `・${src.length}本` : ""}）` : null });
+}
+
+// ---- 画像の予想カード（12/23 Gaku「自分の予想をペライチで…Xにそのまま投稿できる…サイズもバッチリ…一番下にバナー」） ----
+// スマホ＝共有の画面に画像を渡す（Xを選べば画像つきで投稿画面が開く・保存もそこから）。
+// PC＝画像を保存して、Xの投稿画面を開く（XのURLからは画像を付けられないので、保存した画像を貼ってもらう）。
+async function makeShot(o) {
+  if (!window.ShareCard || !document.createElement("canvas").getContext) return;
+  const making = document.createElement("p");
+  making.className = "pk-making"; making.textContent = "Xに貼れる画像を作っています…";
+  document.getElementById("acts").before(making);
+  let blob;
+  try {
+    const cv = await ShareCard.render({
+      event: { name: o.ev.name, date: fmtDate(o.ev.event_date) },
+      member: { id: o.me.id, name: o.me.name, color: o.me.color, avatar: window.AVATARS[o.me.id] || window.ownAvatarURL(o.me) },
+      count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source, rows: o.rows,
+    });
+    blob = await ShareCard.toBlob(cv);
+  } catch (e) { console.warn("予想カードの画像を作れませんでした", e); }
+  making.remove();
+  if (!blob) return;   // 作れなければHTMLのカードとスクショの案内のまま
+  const url = URL.createObjectURL(blob);
+  const im = document.getElementById("shot-img");
+  im.src = url;
+  im.alt = `${o.me.name}の${o.ev.name} 勝敗予想（${o.count}試合）`;
+  try { await im.decode(); } catch (e) { /* 出せるところまで出す */ }   // 空の枠が一瞬見えないように、絵ができてから差し替える
+  document.getElementById("shot").hidden = false;
+  document.body.classList.add("has-shot");
+
+  const ext = blob.type === "image/jpeg" ? "jpg" : "png";
+  const file = new File([blob], `yosoubanzuke_${o.evId}_${o.memId}.${ext}`, { type: blob.type });
+  const mine = window.getMemberId && window.getMemberId() === o.memId;
+  const head = String(o.ev.name || "").split(" ")[0];
+  const tag = "#" + head.replace(/[\s.・]/g, "");
+  const what = o.decided ? `勝敗予想、${o.decided}試合中${o.hits}試合的中。` : "勝敗予想、こうなりました。";
+  const text = `${mine ? "" : `${o.me.name}さんの`}${head}の${what}\n#予想番付 ${tag}`;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  const canFile = coarse && navigator.canShare && navigator.canShare({ files: [file] });
+  const save = () => { const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };
+  const acts = document.getElementById("acts"), hint = document.getElementById("hint");
+  if (canFile) {
+    acts.innerHTML = `<button class="pk-go" id="go"><span class="x-logo">𝕏</span> 画像つきでポスト</button><div class="pk-row2">${o.links}</div>`;
+    hint.textContent = "共有の画面でXを選ぶと、この画像つきで投稿画面が開きます。画像の保存もそこから。";
+    document.getElementById("go").onclick = async () => {
+      try { await navigator.share({ files: [file], text: `${text}\n${window.SITE_URL_FULL || "https://yosoubanzuke.com/"}` }); }
+      catch (e) { if (e && e.name !== "AbortError") save(); }
+    };
+  } else {
+    acts.innerHTML = `<button class="pk-go" id="go"><span class="x-logo">𝕏</span> 画像を保存してポスト</button>
+      <button class="pk-sv" id="sv">画像を保存</button><div class="pk-row2">${o.links}</div>`;
+    hint.textContent = "Xの投稿画面が開いたら、保存した画像を貼ってください（縦4:5＝Xで切れない大きさ）。";
+    document.getElementById("sv").onclick = save;
+    document.getElementById("go").onclick = () => { save(); window.shareOnX(text, window.SITE_URL_FULL); };
+  }
 }
 load();
 </script>
