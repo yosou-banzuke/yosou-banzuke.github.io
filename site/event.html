@@ -40,6 +40,9 @@
 <script src="js/bishoku_summary.js?v=20261223145557"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
+// 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
+// 名前の一覧（allPreds）からは今まで通り外す＝一般の人に美食会は見せない（11/24）。割合だけ includeHidden で全員分を数える
+let TALLY = [];
 
 // 美食会の3人（ハメ・抜き・丸山）は一覧では左・各カードでは最上部に固定する（Gaku方針）
 const FRIEND_IDS = ["m_hame", "m_nuki", "m_maruyama"];
@@ -72,6 +75,7 @@ async function load() {
   allPreds = PHASE === "before_open"
     ? []
     : await DB.listPredictions({ fightIds });
+  TALLY = PHASE === "before_open" ? [] : await DB.listPredictions({ fightIds, includeHidden: true });
   myPreds = {};
   for (const p of allPreds.filter(p => p.member_id === getMemberId())) myPreds[p.fight_id] = p;
   // 応援（supportsテーブル未作成でもページを落とさない）
@@ -265,6 +269,7 @@ async function clearPred(fightId) {
 async function refreshMatrix() {
   if (PHASE === "before_open") return;
   allPreds = await DB.listPredictions({ fightIds: FIGHTS.map(f => f.id) });
+  TALLY = await DB.listPredictions({ fightIds: FIGHTS.map(f => f.id), includeHidden: true });
   drawBishokuSummary();
   // 各カード下の「みんなの予想」も貼り直す（自分のピックが増減し、一致/割れも変わるため）
   // 中止試合のブロックは専用カード側で描画済みなので触らない。
@@ -376,7 +381,7 @@ function consensus(f) {
 
 // 得票率の横グラフ（オッズ可視化）。赤=RED側・青=BLUE側の勝者予想の割合。色は .vb（style.css）
 function voteBar(f) {
-  const picks = allPreds.filter(p => p.fight_id === f.id);
+  const picks = TALLY.filter(p => p.fight_id === f.id);   // 美食会も数える（名前は出さない）
   const n = picks.length;
   if (!n) return "";
   // バーの下に「神龍誠 60%｜40% トニー・ララミー」と名前と割合を並べていたが、バーの中の数字と左右（赤＝写真の左・青＝右）で読めるので外した

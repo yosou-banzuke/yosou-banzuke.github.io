@@ -140,7 +140,7 @@ async function load() {
   const fightIds = fights.map(f => f.id);
   const preds = await DB.listPredictions({ fightIds, memberId: memId });
   const predBy = Object.fromEntries(preds.map(p => [p.fight_id, p]));
-  const allPreds = await DB.listPredictions({ fightIds });
+  const allPreds = await DB.listPredictions({ fightIds, includeHidden: true });   // 「同じ予想の割合」は美食会も数える（Gaku 12/23）
 
   let decided = 0, hits = 0, pitari = 0;
   const rows = [], none = [];

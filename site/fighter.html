@@ -384,7 +384,7 @@ async function fillSupport(f, fights) {
   const xs = mineOf(f.id, fights).filter(decided);
   if (!xs.length) return;
   let preds = [];
-  try { preds = await DB.listPredictions({ fightIds: xs.map(x => x.id) }); } catch (e) { return; }
+  try { preds = await DB.listPredictions({ fightIds: xs.map(x => x.id), includeHidden: true }); } catch (e) { return; }   // 予想の支持は美食会も数える（Gaku 12/23）
   for (const x of xs) {
     const ps = preds.filter(p => p.fight_id === x.id && p.winner_id), n = ps.filter(p => p.winner_id === f.id).length;
     const el = document.querySelector(`.fd-site [data-fight="${x.id}"] .fd-sup`);
