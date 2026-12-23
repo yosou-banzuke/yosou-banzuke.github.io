@@ -12,6 +12,7 @@ window.DEMO_SEED = {
     {
       id: "f_cafaro",
       name: "ライアン・カファロ",
+      highlight_url: "assets/fighters/f_cafaro.jpg",
       birth_date: "1989-10-24",
       team: "Nick Catone MMA",
       origin: "アメリカ合衆国 ニュージャージー州",
@@ -35,6 +36,7 @@ window.DEMO_SEED = {
     {
       id: "f_yasui",
       name: "安井飛馬",
+      highlight_url: "assets/fighters/f_yasui.jpg",
       birth_date: "2000-12-29",
       backbone: "柔道",
       team: "JAPAN TOP TEAM",
@@ -160,6 +162,7 @@ window.DEMO_SEED = {
     {
       id: "f_ueda_masatoshi",
       name: "上田将年",
+      highlight_url: "assets/fighters/f_ueda_masatoshi.jpg",
       birth_date: "1987-09-19",
       team: "G-face TEAM緒方道場",
       origin: "日本 福岡県",
@@ -203,6 +206,7 @@ window.DEMO_SEED = {
     {
       id: "f_oda",
       name: "小田魁斗",
+      highlight_url: "assets/fighters/f_oda.jpg",
       birth_date: "1997-02-13",
       team: "Carpe Diem Fukuoka",
       origin: "日本 長崎県",
@@ -223,6 +227,7 @@ window.DEMO_SEED = {
     {
       id: "f_arato",
       name: "荒東“怪獣キラー”英貴",
+      highlight_url: "assets/fighters/f_arato.jpg",
       birth_date: "1988-05-05",
       team: "パラエストラ大阪",
       origin: "日本 兵庫県",
@@ -233,6 +238,7 @@ window.DEMO_SEED = {
     {
       id: "f_hasegawa",
       name: "長谷川賢",
+      highlight_url: "assets/fighters/f_hasegawa.jpg",
       birth_date: "1987-02-26",
       backbone: "柔道",
       team: "KINGDOM EHRGEIZ",
@@ -257,6 +263,7 @@ window.DEMO_SEED = {
     {
       id: "f_yamaniha",
       name: "アラン“ヒロ”ヤマニハ",
+      highlight_url: "assets/fighters/f_yamaniha.jpg",
       birth_date: "1986-04-04",
       team: "ボンサイ柔術",
       origin: "ブラジル サンパウロ",
@@ -280,6 +287,7 @@ window.DEMO_SEED = {
     {
       id: "f_yamamoto_yuto",
       name: "山本有人",
+      highlight_url: "assets/fighters/f_yamamoto_yuto.jpg",
       birth_date: "1993-09-04",
       team: "リバーサルジム東京スタンドアウト",
       origin: "日本 岐阜県",
@@ -302,6 +310,7 @@ window.DEMO_SEED = {
     {
       id: "f_hamaguchi_kanaru",
       name: "濱口奏琉",
+      highlight_url: "assets/fighters/f_hamaguchi_kanaru.jpg",
       birth_date: "2003-03-03",
       backbone: "空手",
       team: "フリー",
@@ -328,6 +337,7 @@ window.DEMO_SEED = {
     {
       id: "f_kobayashi_daisuke",
       name: "小林大介",
+      highlight_url: "assets/fighters/f_kobayashi_daisuke.jpg",
       birth_date: "1994-04-19",
       team: "総合格闘技道場ALIVE",
       origin: "日本 愛知県",
@@ -353,6 +363,7 @@ window.DEMO_SEED = {
     {
       id: "f_inada_sho",
       name: "稲田将",
+      highlight_url: "assets/fighters/f_inada_sho.jpg",
       birth_date: "1989-06-22",
       team: "BOND GYM",
       origin: "日本 愛知県",
@@ -378,6 +389,7 @@ window.DEMO_SEED = {
     {
       id: "f_kindaichi_kosuke",
       name: "金田一孝介",
+      highlight_url: "assets/fighters/f_kindaichi_kosuke.jpg",
       birth_date: "1989-08-29",
       team: "フリー",
       origin: "日本 愛知県",
@@ -400,6 +412,7 @@ window.DEMO_SEED = {
     {
       id: "f_yamamoto_seigo",
       name: "山本聖悟",
+      highlight_url: "assets/fighters/f_yamamoto_seigo.jpg",
       birth_date: "1995-10-11",
       backbone: "空手",
       team: "フリー",
@@ -561,6 +574,7 @@ window.DEMO_SEED = {
     {
       id: "f_ohki",
       name: "大木良太",
+      highlight_url: "assets/fighters/f_ohki.jpg",
       birth_date: "1989-06-27",
       team: "KRAZYBEE/TEAM SALT",
       origin: "日本 鹿児島県",
@@ -584,6 +598,7 @@ window.DEMO_SEED = {
     {
       id: "f_hunt",
       name: "ハント・レンジャーズ",
+      highlight_url: "assets/fighters/f_hunt.jpg",
       birth_date: "1981-11-02",
       team: "MMA Rangers Gym",
       origin: "日本 福岡県",
@@ -594,6 +609,7 @@ window.DEMO_SEED = {
     {
       id: "f_imamura",
       name: "今村流星",
+      highlight_url: "assets/fighters/f_imamura.jpg",
       birth_date: "2003-05-30",
       team: "フリー",
       origin: "日本 福岡県",
@@ -604,6 +620,7 @@ window.DEMO_SEED = {
     {
       id: "f_uemura",
       name: "上村玲音",
+      highlight_url: "assets/fighters/f_uemura.jpg",
       birth_date: "2005-02-08",
       team: "Matahari Gym",
       origin: "日本 長崎県",
@@ -614,6 +631,7 @@ window.DEMO_SEED = {
     {
       id: "f_mori",
       name: "森孝太郎",
+      highlight_url: "assets/fighters/f_mori.jpg",
       birth_date: "1987-07-04",
       team: "NEXT STEP GYM",
       origin: "日本 長崎県",
@@ -624,6 +642,7 @@ window.DEMO_SEED = {
     {
       id: "f_yuuki",
       name: "勇気",
+      highlight_url: "assets/fighters/f_yuuki.jpg",
       birth_date: "1984-01-23",
       team: "VLOS",
       origin: "日本 熊本県",
@@ -634,6 +653,7 @@ window.DEMO_SEED = {
     {
       id: "f_kakeru",
       name: "KAKERU",
+      highlight_url: "assets/fighters/f_kakeru.jpg",
       birth_date: "1993-12-09",
       team: "フリー",
       origin: "日本 長崎県",
@@ -644,6 +664,7 @@ window.DEMO_SEED = {
     {
       id: "f_ayato",
       name: "歩叶",
+      highlight_url: "assets/fighters/f_ayato.jpg",
       birth_date: "2002-12-22",
       team: "VLOS",
       origin: "日本 熊本県",
@@ -654,6 +675,7 @@ window.DEMO_SEED = {
     {
       id: "f_horie",
       name: "堀江圭功",
+      highlight_url: "assets/fighters/f_horie.jpg",
       nickname: "裸の銃をもつ漢",
       birth_date: "1995-05-10",
       backbone: "剛柔流空手・極真空手・ブラジリアン柔術",
@@ -683,6 +705,7 @@ window.DEMO_SEED = {
     {
       id: "f_usami_patrick",
       name: "宇佐美正パトリック",
+      highlight_url: "assets/fighters/f_usami_patrick.jpg",
       nickname: "聖なる破壊者",
       birth_date: "2000-05-08",
       backbone: "ボクシング・空手",
@@ -712,6 +735,7 @@ window.DEMO_SEED = {
     {
       id: "f_kolesnik",
       name: "ビクター・コレスニック",
+      highlight_url: "assets/fighters/f_kolesnik.jpg",
       nickname: "クラスノダールの死神",
       birth_date: "1996-03-07",
       backbone: "サンボ・ムエタイ",
@@ -741,6 +765,7 @@ window.DEMO_SEED = {
     {
       id: "f_matsushima",
       name: "松嶋こよみ",
+      highlight_url: "assets/fighters/f_matsushima.jpg",
       nickname: "現代MMAの申し子",
       birth_date: "1992-10-08",
       backbone: "極真空手・柔道・レスリング・キックボクシング",
@@ -770,6 +795,7 @@ window.DEMO_SEED = {
     {
       id: "f_ashizawa",
       name: "芦澤竜誠",
+      highlight_url: "assets/fighters/f_ashizawa.jpg",
       nickname: "BAD NAMAZU",
       birth_date: "1995-05-01",
       backbone: "キックボクシング",
@@ -798,6 +824,7 @@ window.DEMO_SEED = {
     {
       id: "f_inoue_seiya",
       name: "井上聖矢",
+      highlight_url: "assets/fighters/f_inoue_seiya.jpg",
       nickname: "火の国のKOボーイ",
       birth_date: "2004-04-04",
       backbone: "極真空手・キックボクシング",
@@ -822,6 +849,7 @@ window.DEMO_SEED = {
     {
       id: "f_baynoa",
       name: "ベイノア",
+      highlight_url: "assets/fighters/f_baynoa.jpg",
       nickname: "ブラックパンサー",
       birth_date: "1995-08-20",
       backbone: "極真空手・柔道・キックボクシング",
@@ -844,6 +872,7 @@ window.DEMO_SEED = {
     {
       id: "f_usami_mason",
       name: "宇佐美秀メイソン",
+      highlight_url: "assets/fighters/f_usami_mason.jpg",
       nickname: "THE GANGSTA KID",
       birth_date: "2001-05-20",
       backbone: "ボクシング・空手",
@@ -2400,6 +2429,7 @@ window.DEMO_SEED = {
     {
       id: "f_mizuno",
       name: "水野新太",
+      highlight_url: "assets/fighters/f_mizuno.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/e3dc0ee94abcc6117bb041ebaa5a178ff59ccbd7_xlarge.jpg",
       rec_w: 9,
       rec_l: 2,
@@ -2562,6 +2592,7 @@ window.DEMO_SEED = {
     {
       id: "f_ueda",
       name: "上田幹雄",
+      highlight_url: "assets/fighters/f_ueda.jpg",
       nickname: "極真世界王者",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/58a99566c74a6c8a8d3d092d2ba588b9e134da7b_xlarge.jpg",
       birth_date: "1995-05-01", team: "BRAVE", origin: "日本 東京都",
@@ -2572,6 +2603,7 @@ window.DEMO_SEED = {
     {
       id: "f_edpolo",
       name: "エドポロキング",
+      highlight_url: "assets/fighters/f_edpolo.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/ff09f5ef5defda63494470e1efd5cad5b37a425f_xlarge.jpg",
       backbone: "野球",
       birth_date: "2001-02-08", team: "ROOTS GYM", origin: "日本 大阪府",
@@ -2582,6 +2614,10 @@ window.DEMO_SEED = {
     {
       id: "f_sudario",
       name: "スダリオ剛",
+      highlight_url: "assets/fighters/f_sudario.jpg",   // 公式に単独ポートレートが無い（_tags に無し・2026-12-23）→ 超RIZIN.6 のVSバナー（左＝本人）から切り出し
+      birth_date: "1997-05-13",   // data-mma と ja.wikipedia が一致
+      team: "HI ROLLERS ENTERTAINMENT",   // ja.wikipedia（出典：ゴング格闘技）
+      origin: "日本 栃木県",   // ja.wikipedia（小山市）
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/170b9d28bac77b249b345512b1dfc630df68b0de_xlarge.jpg",
       rec_w: 10, rec_ko: 9, rec_sub: 0, rec_dec: 1, rec_l: 4, rec_d: 0,
       history: [
@@ -2599,6 +2635,7 @@ window.DEMO_SEED = {
     {
       id: "f_sakairyo",
       name: "酒井リョウ",
+      highlight_url: "assets/fighters/f_sakairyo.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/08/11/3e09b09d743177e9c64a667d44b5c1ec8fa6092d_xlarge.jpg",
       birth_date: "1987-03-24", team: "レンジャージム", origin: "日本 栃木県",
       rec_w: 15, rec_ko: 10, rec_sub: 0, rec_dec: 5, rec_l: 16, rec_d: 0,
@@ -2607,6 +2644,7 @@ window.DEMO_SEED = {
     {
       id: "f_horiguchi",
       name: "堀口恭司",
+      highlight_url: "assets/fighters/f_horiguchi.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2024/12/31/5691aedabf5210d911394b60e75640b6ecb40972_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN DECADE「Yogibo presents RIZIN.49」第13試合／堀口恭司 vs. エ",
       backbone: "伝統派空手（松濤館流）",
@@ -2625,6 +2663,7 @@ window.DEMO_SEED = {
     {
       id: "f_asakurakai",
       name: "朝倉海",
+      highlight_url: "assets/fighters/f_asakurakai.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2023/12/31/55f1310fd13dd3acfeeaecf4726eef792cf2000a_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】にゃんこ大戦争 presents RIZIN.45 第16試合／フアン・アーチュレッタ vs. 朝倉海",
       backbone: "極真空手（黒帯）・禅道会（黒帯）・相撲",
@@ -2653,6 +2692,7 @@ window.DEMO_SEED = {
     {
       id: "f_cape",
       name: "マネル・ケイプ",
+      highlight_url: "assets/fighters/f_cape.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2019/12/31/b09000361d47865adfa254e2a6cfaf55cb891102_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN.20 第15試合 朝倉海 vs. マネル・ケイプ",
       backbone: "ボクシング・ムエタイ・ブラジリアン柔術",
@@ -2671,6 +2711,7 @@ window.DEMO_SEED = {
     {
       id: "f_prochazka",
       name: "イリー・プロハースカ",
+      highlight_url: "assets/fighters/f_prochazka.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2019/10/12/17116fdda79d02ebf97aef4cfbdb1f498d83126f_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN.19 第13試合 イリー・プロハースカ vs. ファビオ・マルドナド",
       backbone: "ムエタイ・極真空手",
@@ -2689,6 +2730,7 @@ window.DEMO_SEED = {
     {
       id: "f_archuleta",
       name: "フアン・アーチュレッタ",
+      highlight_url: "assets/fighters/f_archuleta.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2024/09/29/3f191cb0ed4dfc307a81eb95bb09519994a6fdec_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／RIZIN.48 vs シェイドゥラエフ（敗）",
       backbone: "ボクシング・レスリング",
@@ -2707,6 +2749,7 @@ window.DEMO_SEED = {
     {
       id: "f_inoue_naoki",
       name: "井上直樹",
+      highlight_url: "assets/fighters/f_inoue_naoki.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2025/07/27/4bd7c3019dc4d38e310bb973771ccf913391d7e3_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】超RIZIN.4 真夏の喧嘩祭り 第11試合／バンタム級タイトルマッチ 井上直樹 vs. 福田龍彌",
       nickname: "地獄のエンジェル",
@@ -2771,6 +2814,7 @@ window.DEMO_SEED = {
     {
       id: "f_suzukichihiro",
       name: "鈴木千裕",
+      highlight_url: "assets/fighters/f_suzukichihiro.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2025/05/04/aa01b4939b649317b8369aa55a2221c3795098ff_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／RIZIN男祭り vs 朝倉未来（敗）",
       backbone: "伝統派空手・キックボクシング・ブラジリアン柔術（茶帯）",
@@ -2800,6 +2844,7 @@ window.DEMO_SEED = {
     {
       id: "f_nozimov",
       name: "イルホム・ノジモフ",
+      highlight_url: "assets/fighters/f_nozimov.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2025/12/31/b657e4ad2ac3de70e8df31337aa9e19efcabd0ee_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN師走の超強者祭り 第14試合 ライト級タイトルマッチ／ホベルト・サトシ・ソウザ vs. イルホム・",
       nickname: "タシケントの闘犬",
@@ -2818,6 +2863,7 @@ window.DEMO_SEED = {
     {
       id: "f_ogikubo",
       name: "扇久保博正",
+      highlight_url: "assets/fighters/f_ogikubo.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2025/12/31/d36f4f4cc3f18f12895d3cb05121325fcb8db4e1_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN師走の超強者祭り 第13試合 フライ級タイトルマッチ／扇久保博正 vs. 元谷友貴",
       backbone: "極真空手・柔道",
@@ -2836,6 +2882,7 @@ window.DEMO_SEED = {
     {
       id: "f_hamasaki",
       name: "浜崎朱加",
+      highlight_url: "assets/fighters/f_hamasaki.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2024/11/17/60ee26eb0fdcb29077ed9a629d56bb3fac8907b8_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN LANDMARK 10 in NAGOYA 第11試合／浜崎朱加 vs. シン・ユリ",
       backbone: "柔道（黒帯二段）",
@@ -2854,6 +2901,7 @@ window.DEMO_SEED = {
     {
       id: "f_hamsohee",
       name: "ハム・ソヒ",
+      highlight_url: "assets/fighters/f_hamsohee.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2019/12/31/a922d6feaa822856fd31fe853ae45f692e050431_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN.20 第13試合 浜崎朱加 vs. ハム・ソヒ",
       backbone: "キックボクシング・散打",
@@ -2871,6 +2919,7 @@ window.DEMO_SEED = {
     {
       id: "f_izawa",
       name: "伊澤星花",
+      highlight_url: "assets/fighters/f_izawa.jpg",
       action_photo: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2025/12/31/9576fbbf6b5967643d43daaa1f0aa1e9171425e9_xlarge.jpg",
       action_photo_credit: "RIZIN FF公式／【試合結果】RIZIN師走の超強者祭り 第11試合 女子スーパーアトム級タイトルマッチ／伊澤星花 vs. RENA",
       nickname: "天然技巧派 IQファイター",
