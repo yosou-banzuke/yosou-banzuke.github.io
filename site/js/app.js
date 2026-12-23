@@ -223,7 +223,7 @@
       };
     },
     save(d) { try { localStorage.setItem(RL_KEY, JSON.stringify(d)); return true; } catch (e) { return false; } },
-    cleanName(s) { return String(s || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20) || "マイランキング"; },
+    cleanName(s) { return String(s || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20) || "マイグループ"; },
     isFollowing(id) { return this.load().follow.includes(id); },
     toggleFollow(id) {
       const d = this.load(), i = d.follow.indexOf(id);

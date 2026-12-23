@@ -10,9 +10,11 @@
 // 使い方：await ShareCard.render(data) → canvas。data の形は render の頭のコメント。
 (function () {
   const W = 1080, H = 1350, PAD = 56;   // 倍率は render の opt.scale（既定2倍）
+  // 12/23 夜 Gaku「デザインがどんどんダサくなってる。Xの投稿でトーンが固まりつつあるから寄せて」＝tools/x_cards/mount.html と同じ：
+  //   黒地に斜めの薄い帯／見出しは赤い「//」＋太い斜体／数字は Anton の斜体／差し色は赤だけ（金は使わない）／下は固定の帯の画像
   const C = {
-    bg: "#08080b", red: "#e60012", redHot: "#ff2436", blue: "#1e6fd9", blueHot: "#3d8bff",
-    gold: "#d4af37", goldHot: "#f0cd5a", text: "#f4f4f6", muted: "#92929e", line: "rgba(255,255,255,.08)", ok: "#2ba84a",
+    bg: "#0a0a0c", red: "#e60012", redHot: "#ff1a2b", blue: "#1e6fd9",
+    ink: "#f4f4f6", mute: "#a6a6b0", line: "#2a2a33", text: "#f4f4f6", muted: "#a6a6b0",
   };
   const JP = '"Noto Sans JP", sans-serif', NUM = '"Oswald", "Noto Sans JP", sans-serif', DISP = '"Anton", "Noto Sans JP", sans-serif';
   const TAG = "熱狂は、予想から。";   // タグラインは一字も変えない
@@ -32,11 +34,15 @@
   }
   // Google Fonts は文字ごとの小分けで届く＝描く文字を渡して先に読み込ませる（渡さないと四角や代わりの字体で描かれる）
   async function fonts(text) {
-    const specs = [`900 64px ${JP}`, `800 44px ${JP}`, `700 44px ${JP}`, `400 44px ${JP}`, `700 44px ${NUM}`, `600 44px ${NUM}`, `400 84px ${DISP}`];
+    const specs = [`900 64px ${JP}`, `italic 900 64px ${JP}`, `800 44px ${JP}`, `700 44px ${JP}`, `500 44px ${JP}`, `700 44px ${NUM}`, `600 44px ${NUM}`, `400 84px ${DISP}`, `italic 400 84px ${DISP}`];
     try { await Promise.all(specs.map(s => document.fonts.load(s, text))); await document.fonts.ready; } catch (e) { /* 読めなくても描く */ }
   }
 
   const font = (ctx, w, px, fam) => { ctx.font = `${w} ${px}px ${fam}`; };
+  const ifont = (ctx, w, px, fam) => { ctx.font = `italic ${w} ${px}px ${fam}`; };   // 斜体（Xの画像の見出し・数字）
+  const SKEW = Math.tan(-6 * Math.PI / 180);   // mount.html の transform:skewX(-6deg)
+  // 斜めに倒した字（左下を起点に倒す）
+  function skewText(ctx, t, x, y) { ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, SKEW, 1, 0, 0); ctx.fillText(t, 0, 0); ctx.restore(); }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // 幅に収まる字の大きさ（max→min）。min でも入らなければ末尾を「…」で切る
   function fit(ctx, text, w, fam, max, min, maxW) {
@@ -67,9 +73,9 @@
   function icon(ctx, im, m, cx, cy, d, o = {}) {
     const bw = Math.max(3, d * 0.07), sw = Math.max(3, d * 0.055), sh = m.shape;
     ctx.save();
-    if (o.hit) {   // 当たり＝黒いシールの外に金の輪（美食会まとめと同じ）
-      ctx.shadowColor = "rgba(255,211,77,.6)"; ctx.shadowBlur = d * 0.3;
-      shapePath(ctx, sh, cx, cy, d + 2 * (bw + sw) + d * 0.16); ctx.fillStyle = "#ffd34d"; ctx.fill();
+    if (o.hit) {   // 当たり＝黒いシールの外に赤い輪（Xの画像のトーン＝差し色は赤だけ・12/23 夜）
+      ctx.shadowColor = "rgba(255,26,43,.65)"; ctx.shadowBlur = d * 0.3;
+      shapePath(ctx, sh, cx, cy, d + 2 * (bw + sw) + d * 0.16); ctx.fillStyle = C.redHot; ctx.fill();
       ctx.shadowBlur = 0;
     } else { ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = d * 0.18; ctx.shadowOffsetY = d * 0.04; }
     shapePath(ctx, sh, cx, cy, d + 2 * (bw + sw)); ctx.fillStyle = "#08080a"; ctx.fill();
@@ -113,39 +119,54 @@
     const p1 = Math.round(a / n * 100), p2 = 100 - p1, cut = h * 0.62, gap = Math.max(3, h * 0.2);
     const span = p1 && p2 ? w - gap + cut : w;
     const wr = span * p1 / 100, wb = span - wr, bx = x + wr + gap - cut;
-    font(ctx, 600, Math.round(h * 0.66), NUM); ctx.textBaseline = "middle";
+    ifont(ctx, 400, Math.round(h * 0.72), DISP); ctx.textBaseline = "middle";
     if (p1) {
-      const g = ctx.createLinearGradient(x, 0, x + wr, 0);
-      g.addColorStop(0, "#2b0609"); g.addColorStop(.55, "#7d0d16"); g.addColorStop(1, "#c4111f");
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + wr, y); ctx.lineTo(x + wr - (p2 ? cut : 0), y + h); ctx.lineTo(x, y + h); ctx.closePath();
-      ctx.fillStyle = g; ctx.fill();
+      ctx.fillStyle = "#b50d1a"; ctx.fill();
       if (p1 >= 15) { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left"; ctx.fillText(p1 + "%", x + h * 0.4, y + h / 2 + 1); }
     }
     if (p2) {
-      const sx = p1 ? bx : x, g = ctx.createLinearGradient(sx + wb, 0, sx, 0);
-      g.addColorStop(0, "#061328"); g.addColorStop(.55, "#123a74"); g.addColorStop(1, "#1f5fbf");
+      const sx = p1 ? bx : x;
       ctx.beginPath(); ctx.moveTo(sx + (p1 ? cut : 0), y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h); ctx.lineTo(sx, y + h); ctx.closePath();
-      ctx.fillStyle = g; ctx.fill();
+      ctx.fillStyle = "#1a4fa6"; ctx.fill();
       if (p2 >= 15) { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "right"; ctx.fillText(p2 + "%", x + w - h * 0.4, y + h / 2 + 1); }
     }
     // 真ん中に薄く「ファン予想」（12/23 Gaku「ODDS ファン予想にしよう」）。字が入る太さの時だけ
-    if (h >= 18) { font(ctx, 700, Math.round(h * 0.5), JP); ctx.fillStyle = "rgba(255,255,255,.34)"; ctx.textAlign = "center"; ctx.fillText("ファン予想", x + w / 2, y + h / 2 + 1); }
+    if (h >= 18) { font(ctx, 700, Math.round(h * 0.5), JP); ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.textAlign = "center"; ctx.fillText("ファン予想", x + w / 2, y + h / 2 + 1); }
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   }
 
+  // CSS の linear-gradient(角度, …) を canvas に（帯の位置は％のまま）
+  function cssBands(ctx, deg, bands, x0, y0, w, h) {
+    const a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), len = Math.abs(w * dx) + Math.abs(h * dy);
+    const cx = x0 + w / 2, cy = y0 + h / 2;
+    const g = ctx.createLinearGradient(cx - dx * len / 2, cy - dy * len / 2, cx + dx * len / 2, cy + dy * len / 2);
+    g.addColorStop(0, "rgba(255,255,255,0)");
+    for (const [p0, p1, al] of bands) {
+      g.addColorStop(p0 / 100, "rgba(255,255,255,0)"); g.addColorStop(p0 / 100, `rgba(255,255,255,${al})`);
+      g.addColorStop(p1 / 100, `rgba(255,255,255,${al})`); g.addColorStop(p1 / 100, "rgba(255,255,255,0)");
+    }
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h);
+  }
   function background(ctx) {
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    let g = ctx.createRadialGradient(W, 0, 0, W, 0, W * 1.1);
-    g.addColorStop(0, "rgba(230,0,18,.24)"); g.addColorStop(.55, "rgba(230,0,18,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.022)"; ctx.lineWidth = 2;   // サイトのカードと同じ斜めの細線
-    for (let x = -H; x < W + H; x += 46) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H * 0.47, H); ctx.stroke(); }
-    ctx.restore();
+    cssBands(ctx, 100, [[70, 74, .035], [77, 79, .035]], 0, 0, W, H);
+    cssBands(ctx, 100, [[6, 9, .025]], 0, 0, W, H);
   }
-  function gradBar(ctx, y, h) {
-    const g = ctx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, C.red); g.addColorStop(.4, C.redHot); g.addColorStop(1, C.gold);
-    ctx.fillStyle = g; ctx.fillRect(0, y, W, h);
+  // 見出し＝赤い「//」＋太い斜体（mount.html の .hd h1）。parts＝[{t, c}]。幅に収まる大きさで描き、「//」の後ろの左端を返す
+  function slashTitle(ctx, parts, x, y, max, min, maxW) {
+    const all = parts.map(p => p.t).join("");
+    let px = max;
+    for (; px > min; px -= 2) { ifont(ctx, 900, px, JP); if (ctx.measureText("//").width * 0.88 + px * 0.2 + ctx.measureText(all).width + px * 0.3 <= maxW) break; }
+    ifont(ctx, 900, px, JP);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const sw = ctx.measureText("/").width;
+    ctx.fillStyle = C.red; skewText(ctx, "/", x, y); skewText(ctx, "/", x + sw * 0.76, y);   // letter-spacing:-.12em
+    let cx = x + sw * 1.76 + px * 0.2;
+    const after = cx;
+    for (const p of parts) { ctx.fillStyle = p.c; skewText(ctx, p.t, cx, y); cx += ctx.measureText(p.t).width + (p.gap || 0) * px; }
+    return { after, px };
   }
 
   // 1試合の高さ（バナー16:9＋丸のはみ出し＋ファン予想のバー）。丸・字・バーはバナーの幅に合わせて大きさが決まる
@@ -187,8 +208,8 @@
     const all = [data.event.name, data.event.date, data.member.name, TAG, SITE, "あなたも予想しよう勝敗予想試合中的中ピタリ出典…✕%0123456789ファン予想WIN中止対象外判定一本KOvs",
       data.source || "", ...rows.flatMap(r => [...(r.names || []), r.how || "", r.howShort || "", r.res || ""])].join("");
     const others = data.others || [];
-    const [logo, ava, , ...rest] = await Promise.all([
-      img("assets/logo/yosou_banzuke_hi.png"), img(data.member.avatar), fonts(all + others.map(o => o.name).join("")),
+    const [band, ava, , ...rest] = await Promise.all([
+      img("assets/x/footer_banner.png"), img(data.member.avatar), fonts(all + others.map(o => o.name).join("") + "の勝敗予想結果を予想答え合わせ全体ランキンググループ「」位人中規定数に届かず※/"),
       ...rows.map(r => img(r.banner)), ...others.map(o => img(o.avatar)),
     ]);
     const banners = rest.slice(0, rows.length), oImgs = rest.slice(rows.length);
@@ -202,39 +223,34 @@
     ctx.textBaseline = "alphabetic";
     background(ctx);
 
-    // ---- 頭：ロゴ・日付／予想した人・「超RIZIN.6 勝敗予想 N試合」 ----
-    if (logo) ctx.drawImage(logo, PAD, 34, 54 * logo.width / logo.height, 54);
-    font(ctx, 700, 44, NUM); ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.fillText(data.event.date || "", W - PAD, 80);
-    ctx.textAlign = "left";
-    const meM = { ...data.member, trim: data.member.trim || (others.length ? C.redHot : "") };   // 縁の色＝バナーの上の自分の丸と同じ
+    // ---- 頭：「//ジョビン の勝敗予想」（名前は赤）＋小さく大会・日付・試合数（Xの画像の見出しと同じ・ロゴは下の帯にある） ----
+    // 自分の丸の縁：試合前は赤（他のYouTuberの小さい丸と見分ける）。答え合わせでは赤は「当たり」の輪に使うので白に戻す
+    const meM = { ...data.member, trim: data.member.trim || (others.length && !RES ? C.redHot : "") };
     // 大会名は番号まで（RIZIN.55／超RIZIN.6／RIZIN LANDMARK 16）。空白で切ると LANDMARK が「RIZIN」だけになる
     const evName = String(data.event.name || ""), evM = evName.match(/^.*?\d+/);
     const evHead = evM ? evM[0] : evName.split(" ")[0];
-    let top;
-    if (!RES) {
-      const AD = 104, ay = 112;
-      icon(ctx, ava, meM, PAD + AD / 2, ay + AD / 2, AD);
-      const nx = PAD + AD + 30;
-      const nm = fit(ctx, String(data.member.name || ""), 900, JP, 62, 46, W - PAD - nx);
-      font(ctx, 900, nm.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(nm.text, nx, ay + 50);
-      const sb = fit(ctx, `${evHead} 勝敗予想 ${data.count}試合`, 700, JP, 46, 40, W - PAD - nx);
-      font(ctx, 700, sb.px, JP); ctx.fillStyle = C.goldHot; ctx.fillText(sb.text, nx, ay + 102);
-      gradBar(ctx, 240, 6);
-      top = 268;
-    } else top = scoreHead(ctx, data, ava, meM, evHead, ranks) + 22;
+    const T = slashTitle(ctx, [{ t: String(data.member.name || ""), c: C.redHot, gap: .14 }, { t: RES ? "の予想結果" : "の勝敗予想", c: C.ink }],
+      PAD - 6, 112, 96, 56, W - PAD * 2);
+    const sub = `${evHead}　${data.event.date || ""}　${data.count}試合を予想`;
+    const sb = fit(ctx, sub, 700, JP, 32, 24, W - PAD - T.after);
+    font(ctx, 700, sb.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "left"; ctx.fillText(sb.text, T.after, 162);
+    let top = RES ? scoreHead(ctx, data, ava, meM, ranks, 190) + 26 : 196;
 
     // ---- 予想した試合だけ（公式VSバナー＋予想した側に丸＋ファン予想のバー） ----
-    const foot = 1196;
-    let bottom = foot - 18;
+    // 下の帯＝Xの画像と同じ固定の帯（tools/x_cards/footer_banner_fix.png をそのまま・12/23 Gaku「今後マジで変えないで」＝加工しない）
+    const bandH = band ? W * band.height / band.width : 62, foot = H - bandH;
+    let bottom = foot - 14;
     // 下から：出典（YouTuber 本人のカード）・凡例（他の予想者を載せた時）。出典を示せない予想は載せない＝運営の決まり
-    for (const [t0, col] of [[data.source, "#a4a4b0"], [others.length ? data.legend : "", "#c9c9d2"]]) {
+    // Xの画像の「※」の注記と同じ：右寄せ・薄い灰
+    for (const t0 of [data.source, others.length ? data.legend : ""]) {
       if (!t0) continue;
       // 出典のチャンネルが多くて入らない時は「〇〇ほかN」の言い方に（チャンネル名そのものは縮めない）
       font(ctx, 500, 26, JP);
-      const t = t0 === data.source && data.sourceShort && ctx.measureText(t0).width > W - PAD * 2 ? data.sourceShort : t0;
-      const s = fit(ctx, t, 500, JP, 32, 24, W - PAD * 2);
-      font(ctx, 500, s.px, JP); ctx.fillStyle = col; ctx.fillText(s.text, PAD, bottom - 4);
-      bottom -= 46;
+      const t = "※" + (t0 === data.source && data.sourceShort && ctx.measureText("※" + t0).width > W - PAD * 2 ? data.sourceShort : t0);
+      const s = fit(ctx, t, 500, JP, 28, 22, W - PAD * 2);
+      font(ctx, 500, s.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "right"; ctx.fillText(s.text, W - PAD, bottom - 2);
+      ctx.textAlign = "left";
+      bottom -= 40;
     }
     const GP = 32, aw = W - GP * 2, ah = bottom - top;
     const G = grid(rows.length, aw, ah, RES), cell = cellOf(G.cw, RES);
@@ -246,89 +262,71 @@
       const ri = Math.floor(i / G.cols), inRow = Math.min(G.cols, rows.length - ri * G.cols), ci = i % G.cols;
       const rowW = inRow * G.cw + (inRow - 1) * G.gx;
       const x = GP + (aw - rowW) / 2 + ci * (G.cw + G.gx), y = y0 + ri * (cell.h + gy);
-      drawFight(ctx, r, banners[i], x, y, cell, { ...data.member, trim: data.member.trim || (others.length ? C.redHot : "") }, ava, others, oImgs);
+      drawFight(ctx, r, banners[i], x, y, cell, meM, ava, others, oImgs);
     });
 
-    // ---- 一番下のバナー（Gaku「一番下にはもちろんバナー」） ----
-    const by = foot;
-    ctx.fillStyle = "#0f0f14"; ctx.fillRect(0, by, W, H - by);
-    const g = ctx.createRadialGradient(W * 0.85, H, 0, W * 0.85, H, 520);
-    g.addColorStop(0, "rgba(230,0,18,.28)"); g.addColorStop(1, "rgba(230,0,18,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, by, W, H - by);
-    gradBar(ctx, by, 6);
-    if (logo) ctx.drawImage(logo, PAD, by + 28, 58 * logo.width / logo.height, 58);
-    font(ctx, 900, 44, JP); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.fillText(TAG, PAD, by + 130);
-    font(ctx, 900, 44, JP);
-    const cta = "あなたも予想しよう", cw = ctx.measureText(cta).width + 56, cx0 = W - PAD - cw;
-    rrect(ctx, cx0, by + 24, cw, 72, 36); ctx.fillStyle = C.red; ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(cta, cx0 + cw / 2, by + 76);
-    font(ctx, 700, 46, NUM); ctx.fillStyle = C.goldHot; ctx.textAlign = "right"; ctx.fillText(SITE, W - PAD, by + 130);
-    ctx.textAlign = "left";
+    // ---- 一番下の帯（Gaku「一番下にはもちろんバナー」）＝Xの画像と同じ固定の帯 ----
+    if (band) ctx.drawImage(band, 0, foot, W, bandH);
+    else {   // 帯の画像が読めない時だけ字で
+      ctx.fillStyle = "#0a0a0c"; ctx.fillRect(0, foot, W, bandH);
+      font(ctx, 900, 30, JP); ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.fillText(`予想番付　${TAG}`, PAD, foot + bandH * 0.66);
+      ifont(ctx, 900, 30, JP); ctx.textAlign = "right"; ctx.fillText(SITE, W - PAD, foot + bandH * 0.66); ctx.textAlign = "left";
+    }
     return cv;
   }
 
-  // ---- 答え合わせの頭：成績の札（美食会の答え合わせの .score と同じ作り）＋順位の札。返り値＝頭の下端 ----
+  // ---- 答え合わせの頭：成績の札（Xの画像の .me の箱＝左に赤い縦線・暗い面）。返り値＝札の下端 ----
   // 12/23 Gaku「勝敗予想結果は美食会で作った感じのものがいい。何%だったのか」→「%は自分の的中率」
   // 順位は「YouTuberと並べなくていい。グループ内と、全体ランキングで何位か」（12/23）
-  function scoreHead(ctx, data, ava, meM, evHead, ranks) {
-    const x = PAD, w = W - PAD * 2, y = 104, h = 214;
-    // 札：金の縁・金から暗くなる地（美食会の .sc.top）
-    const g = ctx.createLinearGradient(x, y, x + w * 0.7, y + h);
-    g.addColorStop(0, "#2a2210"); g.addColorStop(.7, "#15151b");
-    rrect(ctx, x, y, w, h, 22); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#8a6d22"; ctx.stroke();
-    const AD = 124, acx = x + 30 + AD / 2, acy = y + h / 2;
+  function scoreHead(ctx, data, ava, meM, ranks, y) {
+    const x = PAD, w = W - PAD * 2, h = 200;
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, "#17171c"); g.addColorStop(1, "#0f0f13");
+    rrect(ctx, x, y, w, h, 6); ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = C.red; ctx.fillRect(x, y, 10, h);
+    // 左：自分の丸＋的中率（Anton の斜体・赤）＋何試合中何試合
+    const AD = 118, acx = x + 34 + AD / 2, acy = y + h / 2;
     icon(ctx, ava, meM, acx, acy, AD);
-    // 右：的中率を大きく
-    const rate = data.decided ? Math.round(data.hits / data.decided * 100) : 0;
-    font(ctx, 700, 168, NUM); const rw = ctx.measureText(String(rate)).width;
-    font(ctx, 700, 84, NUM); const pw = ctx.measureText("%").width;
-    const rx = x + w - 30;
-    ctx.textAlign = "right"; ctx.fillStyle = C.goldHot;
-    ctx.fillText("%", rx, y + 168);
-    font(ctx, 700, 168, NUM); ctx.fillText(String(rate), rx - pw - 4, y + 168);
-    font(ctx, 700, 36, JP); ctx.fillStyle = "#c9c9d2"; ctx.textAlign = "center"; ctx.fillText("的中率", rx - (rw + pw + 4) / 2, y + 204);
-    // 左：名前・大会・何試合中何試合
-    const nx = acx + AD / 2 + 26, nw = rx - rw - pw - 34 - nx;
-    ctx.textAlign = "left";
-    const nm = fit(ctx, String(data.member.name || ""), 900, JP, 58, 36, nw);
-    font(ctx, 900, nm.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(nm.text, nx, y + 72);
-    const l2 = fit(ctx, `${evHead} 勝敗予想`, 700, JP, 40, 28, nw);
-    font(ctx, 700, l2.px, JP); ctx.fillStyle = "#a4a4b0"; ctx.fillText(l2.text, nx, y + 124);
-    const l3 = fit(ctx, `${data.decided}試合中${data.hits}試合的中${data.pitari ? `・ピタリ${data.pitari}` : ""}`, 900, JP, 44, 28, nw);
-    font(ctx, 900, l3.px, JP); ctx.fillStyle = "#fff"; ctx.fillText(l3.text, nx, y + 180);
-    let by = y + h;
+    const rate = data.decided ? (data.hits / data.decided * 100).toFixed(1) : "0.0";   // サイトと同じ小数1桁
+    const rx = acx + AD / 2 + 30;
+    ifont(ctx, 400, 124, DISP); ctx.fillStyle = C.redHot; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(rate, rx, y + 128);
+    const rw = ctx.measureText(rate).width;
+    font(ctx, 900, 52, JP); ctx.fillText("%", rx + rw + 6, y + 128);
+    const blockR = rx + rw + 6 + ctx.measureText("%").width;
+    const l3 = `${data.decided}試合中${data.hits}試合的中${data.pitari ? `・ピタリ${data.pitari}` : ""}`;
+    const right = ranks.length ? x + w - 24 - 230 * ranks.length - 20 : x + w - 30;
+    const f3 = fit(ctx, l3, 900, JP, 34, 22, Math.max(blockR, right) - rx);
+    font(ctx, 900, f3.px, JP); ctx.fillStyle = C.ink; ctx.fillText(f3.text, rx, y + 176);
+    // 右：順位（全体ランキング＋入っていればグループ）。1段目＝何の順位か／2段目＝Anton の数字＋位／3段目＝何人中
     if (ranks.length) {
-      // 順位の札：全体ランキング（＋入っていればグループ）。1段目＝何のランキングか／2段目＝「12位 / 48人中」
-      // 数え方はサイトのランキングと同じ（picks.html が computeLeaderboard で数えて渡す）
-      const ty = by + 14, th = 112, gap = 14, tw = (w - gap * (ranks.length - 1)) / ranks.length;
+      const cw = 230, x0 = x + w - 24 - cw * ranks.length;
       ranks.forEach((r, i) => {
-        const tx = x + i * (tw + gap), first = r.pos === 1;
-        rrect(ctx, tx, ty, tw, th, 18);
-        ctx.fillStyle = first ? "#231d0e" : "#15151b"; ctx.fill();
-        ctx.lineWidth = 2; ctx.strokeStyle = first ? "#8a6d22" : "#2e2e38"; ctx.stroke();
-        const lx = tx + 26, lw = tw - 52;
-        const lb = fit(ctx, (first ? "👑 " : "") + String(r.name || ""), 700, JP, 30, 22, lw);
-        font(ctx, 700, lb.px, JP); ctx.fillStyle = "#c9c9d2"; ctx.textAlign = "left"; ctx.fillText(lb.text, lx, ty + 42);
+        const cx = x0 + i * cw, mid = cx + cw / 2;
+        ctx.fillStyle = C.line; ctx.fillRect(cx, y + 26, 2, h - 52);   // 区切りの縦線
+        const lb = fit(ctx, r.name || "", 700, JP, 26, 18, cw - 28);
+        font(ctx, 700, lb.px, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText(lb.text, mid, y + 58);
         if (r.pos) {
-          font(ctx, 700, 60, NUM); ctx.fillStyle = C.goldHot; ctx.fillText(String(r.pos), lx, ty + 98);
-          let cx = lx + ctx.measureText(String(r.pos)).width + 6;
-          font(ctx, 900, 38, JP); ctx.fillText("位", cx, ty + 96); cx += ctx.measureText("位").width + 14;
-          font(ctx, 700, 30, JP); ctx.fillStyle = "#a4a4b0"; ctx.fillText(`/ ${r.total}人中`, cx, ty + 96);
+          ifont(ctx, 400, 92, DISP); const nw = ctx.measureText(String(r.pos)).width;
+          font(ctx, 900, 36, JP); const iw = ctx.measureText("位").width;
+          const sx = mid - (nw + 6 + iw) / 2;
+          ctx.textAlign = "left"; ctx.fillStyle = r.pos === 1 ? C.redHot : C.ink;
+          ifont(ctx, 400, 92, DISP); ctx.fillText(String(r.pos), sx, y + 146);
+          font(ctx, 900, 36, JP); ctx.fillText("位", sx + nw + 6, y + 144);
+          font(ctx, 700, 24, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText(`${r.total}人中`, mid, y + 180);
         } else {
-          font(ctx, 900, 40, JP); ctx.fillStyle = "#c9c9d2"; ctx.fillText("ランク外", lx, ty + 96);
-          const rw2 = ctx.measureText("ランク外").width + 12;
-          const nt = fit(ctx, "（予想が規定数に届かず）", 700, JP, 24, 16, lw - rw2);
-          font(ctx, 700, nt.px, JP); ctx.fillStyle = "#8a8a96"; ctx.fillText(nt.text, lx + rw2, ty + 94);
+          font(ctx, 900, 40, JP); ctx.fillStyle = C.mute; ctx.textAlign = "center"; ctx.fillText("ランク外", mid, y + 136);
+          const nt = fit(ctx, "予想が規定数に届かず", 700, JP, 22, 16, cw - 24);
+          font(ctx, 700, nt.px, JP); ctx.fillText(nt.text, mid, y + 176);
         }
       });
-      by = ty + th;
+      ctx.textAlign = "left";
     }
-    gradBar(ctx, by + 16, 6);
-    return by + 22;
+    return y + h;
   }
 
   function drawFight(ctx, r, ban, x, y, c, m, ava, others = [], oImgs = []) {
-    const { cw, bh, d, bar } = c, rad = Math.max(6, cw * 0.03);
+    const { cw, bh, d, bar } = c, rad = Math.max(4, cw * 0.018);
     // バナー（無ければ2人の名前の札＝美食会まとめの .banner.nb と同じ）
     ctx.save(); rrect(ctx, x, y, cw, bh, rad); ctx.clip();
     if (ban) ctx.drawImage(ban, x, y, cw, bh);
@@ -351,21 +349,20 @@
       ctx.fillStyle = "rgba(6,6,8,.6)"; ctx.fillRect(x, y, cw, bh);
       font(ctx, 900, Math.round(clamp(cw * 0.075, 14, 52)), JP);
       const tw = ctx.measureText(r.off).width + cw * 0.08, th = clamp(cw * 0.11, 22, 72);
-      rrect(ctx, x + (cw - tw) / 2, y + (bh - th) / 2, tw, th, th / 2); ctx.fillStyle = "#2a2a32"; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#55555f"; ctx.stroke();
+      rrect(ctx, x + (cw - tw) / 2, y + (bh - th) / 2, tw, th, 4); ctx.fillStyle = "#1b1b22"; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#3a3a44"; ctx.stroke();
       ctx.fillStyle = "#e8e8ee"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(r.off, x + cw / 2, y + bh / 2 + 1);
     }
     ctx.restore();
     // 勝った側の札（WIN＋決着）＝上の隅
     if (r.win && !r.off) {
       const px = Math.round(clamp(cw * 0.07, 13, 44)), pad = px * 0.5, sx = r.win === "l" ? x + rad : x + cw - rad;
-      font(ctx, 400, px * 1.1, DISP); const w1 = ctx.measureText("WIN").width;
+      ifont(ctx, 400, px * 1.1, DISP); const w1 = ctx.measureText("WIN").width;
       font(ctx, 900, px * 0.82, JP); const w2 = r.res ? ctx.measureText(r.res).width : 0;
       const tw = w1 + (w2 ? w2 + px * 0.4 : 0) + pad * 2, th = px * 1.6, tx = r.win === "l" ? sx : sx - tw, ty = y + rad;
-      rrect(ctx, tx, ty, tw, th, px * 0.3); ctx.fillStyle = C.red; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#08080a"; ctx.stroke();
+      rrect(ctx, tx, ty, tw, th, 3); ctx.fillStyle = C.red; ctx.fill();
       ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-      font(ctx, 400, px * 1.1, DISP); ctx.fillText("WIN", tx + pad, ty + th / 2 + 1);
+      ifont(ctx, 400, px * 1.1, DISP); ctx.fillText("WIN", tx + pad, ty + th / 2 + 1);
       if (w2) { font(ctx, 900, px * 0.82, JP); ctx.fillText(r.res, tx + pad + w1 + px * 0.4, ty + th / 2 + 1); }
       ctx.textBaseline = "alphabetic";
     }
@@ -411,16 +408,16 @@
     ctx.textBaseline = "middle"; ctx.textAlign = up ? (L ? "left" : "right") : L ? "left" : "right";
     const ax = up ? (L ? x + inset : x + cw - inset) : lx;   // 上に置く時は丸の外側の端に揃える
     if (up) { ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = lpx * 0.35; }
-    if (r.mark === "pit") {   // ピタリ＝金の札（勝敗に加えて決まり手とラウンドまで）
+    if (r.mark === "pit") {   // ピタリ＝赤い札（勝敗に加えて決まり手とラウンドまで）
       font(ctx, 900, lpx, JP); const tw = ctx.measureText("ピタリ").width + lpx * 0.9, th = lpx * 1.35;
-      rrect(ctx, L ? ax : ax - tw, ly - th / 2, tw, th, th / 2); ctx.fillStyle = "#ffd34d"; ctx.fill();
-      ctx.shadowBlur = 0; ctx.fillStyle = "#1a1408"; ctx.textAlign = "center"; ctx.fillText("ピタリ", L ? ax + tw / 2 : ax - tw / 2, ly + 1);
+      rrect(ctx, L ? ax : ax - tw, ly - th / 2, tw, th, 3); ctx.fillStyle = C.redHot; ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText("ピタリ", L ? ax + tw / 2 : ax - tw / 2, ly + 1);
     } else if (r.how) {
       let t = r.how;
       font(ctx, 900, lpx, JP);
       if (ctx.measureText(t).width > room && r.howShort) t = r.howShort;   // 技の名前が入らなければ「一本 2R」に（略さず、決着の言い方を変える）
       const f2 = fit(ctx, t, 900, JP, lpx, Math.max(12, lpx - 8), room);
-      font(ctx, 900, f2.px, JP); ctx.fillStyle = r.mark === "miss" || r.off ? "#9a9aa2" : C.goldHot;
+      font(ctx, 900, f2.px, JP); ctx.fillStyle = r.mark === "miss" || r.off ? "#9a9aa2" : C.ink;
       ctx.fillText(f2.text, ax, ly + 1);
     }
     ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
