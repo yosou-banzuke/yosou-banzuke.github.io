@@ -1225,6 +1225,19 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 .tp-v.c2 > .tp-bar.s i { background: linear-gradient(270deg, #07193a, #1f5fbf); }
 .tp-v.c1 > .tp-bar.d i { background: linear-gradient(90deg, #2a2a32, #74747f); }
 .tp-v.c2 > .tp-bar.d i { background: linear-gradient(270deg, #2a2a32, #74747f); }
+/* 12/23 Gaku「Bのまま工夫でなんとかしたい」＝1画面の予算（552px）は変えずに、表の中の高さの配り方を変える。
+   戦績（32→28px）と FINISH（22→20px）の大きい数字を少し締め、「直近5試合」の帯（24→20px）を細くして、
+   浮いた分を一番詰まっていた勝ち方の3段（行15→17px・段の間1.5→2px）と身長・リーチの段の間へ回す。何勝の数字も一回り大きく（15→16px） */
+.stats .st-n b { font-size: 28px; }
+.stats .tp-row.rec .tp-k { line-height: 28px; }
+.stats .tp-fin b { font-size: 20px; }
+.stats .st-gap { height: 20px; }
+.stats .st-tg { padding-top: 3px; padding-bottom: 3px; }
+.stats .tp-row.way { min-height: 17px; }
+.stats .tp-row.way + .tp-row.way { margin-top: 2px; }
+.stats .tp-row.way + .tp-row.body { margin-top: 5px; }   /* 勝ち方と身長の間を少し空ける（境目の線が詰まって見えないように） */
+.stats .tp-row.body + .tp-row.body { margin-top: 3px; }
+.stats .tp-c { font-size: 16px; }
 @container (min-width: 640px) {   /* PC：真ん中の帯を広げて左右に余裕を持たせる */
   .tp-rows::before { width: 64px; margin-left: -32px; }
   .tp-row { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); }
