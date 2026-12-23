@@ -19,20 +19,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223201329">
+<link rel="stylesheet" href="css/style.css?v=20261223202504">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223201329"></script>
-<script src="js/techniques.js?v=20261223201329"></script>
-<script src="js/demo-data.js?v=20261223201329"></script>
-<script src="js/api.js?v=20261223201329"></script>
-<script src="js/app.js?v=20261223201329"></script>
-<script src="js/share_card.js?v=20261223201329"></script>
-<script src="js/glyph_fit.js?v=20261223201329"></script>
+<script src="js/config.js?v=20261223202504"></script>
+<script src="js/techniques.js?v=20261223202504"></script>
+<script src="js/demo-data.js?v=20261223202504"></script>
+<script src="js/api.js?v=20261223202504"></script>
+<script src="js/app.js?v=20261223202504"></script>
+<script src="js/share_card.js?v=20261223202504"></script>
+<script src="js/glyph_fit.js?v=20261223202504"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -203,9 +203,13 @@ async function joinSample() {
         .sort((a, b) => b.order_no - a.order_no).slice(0, 5);
       if (!fs.length) return;
       const how = ["KO 1R", "判定", "一本 2R", "KO 2R", "判定"];
+      // ファン予想のバーは本物の割合（大会ページと同じく美食会も数える）。勝ち方は見本の並び
+      let all = [];
+      try { all = await DB.listPredictions({ fightIds: fs.map(f => f.id), includeHidden: true }); } catch (e) {}
       const rows = fs.map((f, i) => {
-        const red = i % 2 === 0, w = FM[red ? f.fighter1_id : f.fighter2_id], o = FM[red ? f.fighter2_id : f.fighter1_id];
-        return { side: red ? "red" : "blue", how: how[i], winner: { name: w.name, photo: w.highlight_url }, opp: { name: o.name, photo: o.highlight_url }, mark: null };
+        const cp = all.filter(x => x.fight_id === f.id);
+        return { banner: f.image_url || null, names: [FM[f.fighter1_id].name, FM[f.fighter2_id].name], pick: i % 2 ? "r" : "l", how: how[i], howShort: how[i],
+          odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length], win: null, res: "", off: null, mark: null };
       });
       const cv = await ShareCard.render({ event: { name: up.name, date: fmtDate(up.event_date) }, member: { id: "you", name: "あなた", color: "#e60012" },
         count: rows.length, decided: 0, rows }, { scale: 1 });

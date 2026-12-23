@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#08080b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223201329">
+<link rel="stylesheet" href="css/style.css?v=20261223202504">
 <style>
 /* SNSで一枚歩きする「予想カード」。2026-10-19 作り直し：
    スマホで1スクショ＝そのままXに貼れる、を唯一の目的にする。
@@ -112,13 +112,13 @@ body.has-shot .pk-wrap { display:none; }
 <p class="pk-hint" id="hint">この画面をそのままスクショすると、Xで1枚に収まります。</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261223201329"></script>
-<script src="js/techniques.js?v=20261223201329"></script>
-<script src="js/demo-data.js?v=20261223201329"></script>
-<script src="js/api.js?v=20261223201329"></script>
-<script src="js/app.js?v=20261223201329"></script>
-<script src="js/share_card.js?v=20261223201329"></script>
-<script src="js/glyph_fit.js?v=20261223201329"></script>
+<script src="js/config.js?v=20261223202504"></script>
+<script src="js/techniques.js?v=20261223202504"></script>
+<script src="js/demo-data.js?v=20261223202504"></script>
+<script src="js/api.js?v=20261223202504"></script>
+<script src="js/app.js?v=20261223202504"></script>
+<script src="js/share_card.js?v=20261223202504"></script>
+<script src="js/glyph_fit.js?v=20261223202504"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
 const RES_LABEL = { KO: "KO", SUB: "一本", DEC: "判定", DRAW: "ドロー", NC: "無効" };
@@ -185,8 +185,16 @@ async function load() {
       mk = cpct != null ? `<span class="pk-mk pend">${cpct}%</span>` : `<span class="pk-mk pend">—</span>`;
       if (cpct != null) real = "同意見";
     }
-    shot.push({ side, how: kim ? how : "", winner: { name: w?.name, photo: w?.highlight_url }, opp: { name: opp?.name, photo: opp?.highlight_url },
-      mark: f.cancelled ? "cxl" : (s2 && s2.counted) ? (s2.pitari ? "pit" : s2.winnerHit ? "hit" : "miss") : null });
+    // 画像の段＝公式VSバナー＋予想した側（左＝fighter1）＋ファン予想の人数（大会ページのバーと同じく美食会も数える）
+    const offRes = f.no_score || f.result_method === "NC" || f.result_method === "DRAW";
+    const won = !f.cancelled && !offRes && f.winner_id && f.result_method ? (f.winner_id === f.fighter1_id ? "l" : "r") : null;
+    const methodOnly = p.method === "DEC" ? "判定" : [p.method === "SUB" ? "一本" : p.method === "KO" ? "KO" : "", p.round ? `${p.round}R` : ""].filter(Boolean).join(" ");
+    shot.push({ banner: f.image_url || null, names: [f1?.name || "", f2?.name || ""], pick: side === "red" ? "l" : "r",
+      how: kim ? how : "", howShort: methodOnly,
+      odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length],
+      win: won, res: won ? (f.result_method === "DEC" ? "判定" : `${f.result_round ? f.result_round + "R " : ""}${RES_LABEL[f.result_method] || ""}`) : "",
+      off: f.cancelled ? "中止" : offRes && (f.winner_id || f.result_method || f.no_score) ? "対象外" : null,
+      mark: f.cancelled ? null : (s2 && s2.counted) ? (s2.pitari ? "pit" : s2.winnerHit ? "hit" : "miss") : null });
     rows.push(`<div class="pk-row${f.cancelled ? " cxl" : ""}">
       <span class="pk-no">${no}</span>
       ${face(w, side, f.image_url)}
@@ -252,7 +260,8 @@ async function makeShot(o) {
   try {
     const cv = await ShareCard.render({
       event: { name: o.ev.name, date: fmtDate(o.ev.event_date) },
-      member: { id: o.me.id, name: o.me.name, color: o.me.color, avatar: window.AVATARS[o.me.id] || window.ownAvatarURL(o.me) },
+      member: { id: o.me.id, name: o.me.name, color: o.me.color, avatar: window.AVATARS[o.me.id] || window.ownAvatarURL(o.me),
+                ...(() => { const sd = (window.DEMO_SEED?.members || []).find(x => x.id === o.me.id) || {}; return { shape: sd.shape, trim: sd.trim }; })() },
       count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source, rows: o.rows,
     });
     blob = await ShareCard.toBlob(cv);
