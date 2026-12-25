@@ -255,7 +255,8 @@
     let bottom = foot - 14;
     // 下から：出典（YouTuber 本人のカード）・凡例（他の予想者を載せた時）。出典を示せない予想は載せない＝運営の決まり
     // Xの画像の「※」の注記と同じ：右寄せ・薄い灰
-    for (const t0 of [data.source, others.length ? data.legend : ""]) {
+    // 12/26 Gaku「下の米はいらない」＝画像には※の注記を書かない（出典は大会ページ・戦績ページに残る）
+    for (const t0 of []) {
       if (!t0) continue;
       // 出典のチャンネルが多くて入らない時は「〇〇ほかN」の言い方に（チャンネル名そのものは縮めない）
       font(ctx, 500, 26, JP);
@@ -393,13 +394,14 @@
     const crowd = (r.crowd || []).filter(q => others[q.k]);
     // 他の予想者の小さい丸：その選手の側に、外の角から内へ重ねて並べる（自分の側は自分の丸の内隣から）。入りきらない分は「+N」
     if (crowd.length) {
-      const di = clamp(d * 0.74, 20, 90), step = di * 0.6;
+      // 12/26 Gaku「インフルエンサーのロゴの重なりが大きくて誰が誰だかわからない」＝重ねずに並べる（すき間は少しだけ）。入りきらない分は「+N」
+      const di = clamp(d * 0.46, 14, 60), step = di * 1.08;   // 12/26 Gaku「インフルエンサーは丸を小さくする」＝小さくして重ねずに多く並べる
       for (const sd of ["l", "r"]) {
         const list = crowd.filter(q => q.side === sd);
         if (!list.length) continue;
         const dir = sd === "l" ? 1 : -1, mine = sd === r.pick;
         const edge = sd === "l" ? x + inset : x + cw - inset, seam = x + cw / 2 - dir * 4;
-        const first = mine ? cx + dir * (d / 2 + di * 0.28) : edge + dir * di / 2;   // 自分の側は自分の丸の後ろに少し潜らせて詰める
+        const first = mine ? cx + dir * (d / 2 + di * 0.62) : edge + dir * di / 2;   // 自分の側は自分の丸の隣から（重ねない）
         let k = 0; while (dir * (seam - (first + dir * step * k)) >= di / 2) k++;
         const show = list.length > k ? Math.max(0, k - 1) : list.length;
         const items = list.slice(0, show).map((q, j) => ({ q, j }));
