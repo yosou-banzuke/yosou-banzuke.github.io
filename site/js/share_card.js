@@ -266,10 +266,10 @@
       ctx.textAlign = "left";
       bottom -= 40;
     }
-    const GP = 32, aw = W - GP * 2, ah = bottom - top;
+    const GP = 18, aw = W - GP * 2, ah = bottom - top;   // 12/26 余白を詰めてバナーを一回り大きく
     const G = grid(rows.length, aw, ah, RES), cell = cellOf(G.cw, RES);
     const spare = Math.max(0, ah - (G.nr * cell.h + G.gy * (G.nr - 1)));
-    const gy = G.gy + (G.nr > 1 ? Math.min(30, spare / (G.nr + 1)) : 0);
+    const gy = G.gy + (G.nr > 1 ? Math.min(60, spare / (G.nr + 1)) : 0);   // 上下に空きを溜めず、行の間に配る
     const gridH = G.nr * cell.h + gy * (G.nr - 1);
     const y0 = top + Math.max(0, (ah - gridH) / 2);
     rows.forEach((r, i) => {
