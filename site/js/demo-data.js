@@ -3513,7 +3513,7 @@ window.DEMO_SEED = {
 
   fights: [
     { id: "cho6_01", event_id: "ev_ny26", order_no: 14, segment: "main", title_label: "RIZINフェザー級タイトルマッチ", weight_class: "66.0kg", rounds: 3, fighter1_id: "f_shaydullaev", fighter2_id: "f_akimoto", image_url: "assets/cho6/fight_01.jpg" },
-    { id: "cho6_02", event_id: "ev_ny26", order_no: 15, segment: "main", title_label: "RIZINライト級タイトルマッチ", weight_class: "71.0kg", rounds: 3, fighter1_id: "f_gustavo", fighter2_id: "f_mikuru", image_url: "assets/cho6/fight_02.jpg" },
+    { id: "cho6_02", event_id: "ev_ny26", order_no: 15, segment: "main", title_label: "RIZINライト級タイトルマッチ", weight_class: "71.0kg", rounds: 3, fighter1_id: "f_gustavo", fighter2_id: "f_mikuru", image_url: "assets/cho6/fight_02.jpg", cancelled: true, cancel_note: "ルイス・グスタボが膝蓋前滑液包炎で欠場。RIZIN公式が2026-12-27に中止を発表" },
     { id: "cho6_11", event_id: "ev_ny26", order_no: 11, segment: "main", title_label: "青木真也引退試合", weight_class: "71.0kg", rounds: 3, fighter1_id: "f_aoki", fighter2_id: "f_sakuraba_taisei", image_url: "assets/cho6/fight_11.jpg" },
     { id: "cho6_03", event_id: "ev_ny26", order_no: 12, segment: "main", weight_class: "66.0kg", rounds: 3, fighter1_id: "f_suzukichihiro", fighter2_id: "f_yaman", image_url: "assets/cho6/fight_03.jpg" },
     { id: "cho6_04", event_id: "ev_ny26", order_no: 9, segment: "main", title_label: "RIZIN女子スーパーアトム級タイトルマッチ", weight_class: "49.0kg", rounds: 3, fighter1_id: "f_oshima", fighter2_id: "f_kuziutina", image_url: "assets/cho6/fight_04.jpg" },
