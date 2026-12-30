@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261230170720">
+<link rel="stylesheet" href="css/style.css?v=20261231080234">
 </head>
 <body>
 <div id="app-header"></div>
@@ -356,8 +356,7 @@ function picksRows(f) {
       <div class="pk-n"><b>${esc(m?.name)}</b>${mine ? `<span class="pk-me">自分</span>` : ""}</div>
       <div class="pk-d">${tier}<span>${esc(detail)}</span>${tag}</div></div></div>`;
   };
-  const SHOW = 4;   // たたんだ時に片側に出す人数（自分＋3人）
-  let rest = 0;
+  // たたまずに全員を出す（12/31 Gaku「今は全員見れたい。使ってる人に数をアピールしたい」。前は5人を超える分をたたんでいた）
   const side = (fid, c) => {
     const of = list.filter(x => x.p.winner_id === fid);
     const rows = of.map(({ p, m, s }) => {
@@ -366,15 +365,14 @@ function picksRows(f) {
       return row(m, detail, sups.find(x => x.member_id === p.member_id), fid, s && s.counted && s.pitari ? `<span class="ptier pitari">ピタリ!</span>` : "");
     }).concat(cheerOnly.filter(s => s.fighter_id === fid).sort((a, b) => (b.member_id === me) - (a.member_id === me))
       .map(s => row(MEMBERS.find(m => m.id === s.member_id), "応援だけ", s, fid)));
-    rest += Math.max(0, rows.length - SHOW);
+    if (cheerOnly.some(s => s.member_id === me && s.fighter_id === fid)) rows.unshift(...rows.splice(of.length, 1));   // 応援だけでも自分は一番上
     const hit = decided ? f.winner_id === fid : null;
     return `<div class="pk-side c${c}${hit === false ? " miss" : ""}">
       <div class="pk-h"><b>${hit === null ? "" : `<i>${hit ? "○" : "×"}</i>`}${fnm(FMAP[fid]?.name)}</b><span>${of.length}<small>人</small></span></div>
-      ${rows.slice(0, SHOW).join("")}${rows.length > SHOW ? `<div class="pk-more" hidden>${rows.slice(SHOW).join("")}</div>` : ""}
+      ${rows.join("")}
     </div>`;
   };
-  const cols = side(f.fighter1_id, 1) + side(f.fighter2_id, 2);
-  return `<div class="pk">${cols}</div>` + (rest ? `<button type="button" class="pred-open" onclick="this.previousElementSibling.querySelectorAll('.pk-more').forEach(x => x.hidden = false); this.remove()">ほか${rest}人を見る</button>` : "");
+  return `<div class="pk">${side(f.fighter1_id, 1)}${side(f.fighter2_id, 2)}</div>`;
 }
 
 // その試合で「全員の勝者予想が揃っているか」を判定する。
