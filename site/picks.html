@@ -106,10 +106,30 @@ body.has-shot .pk-wrap { display:none; }
 .pk-actions .pk-go .x-logo { font-size:16px; }
 .pk-actions .pk-sv { border-radius:999px; padding:12px 18px; font-weight:700; }
 .pk-actions .pk-row2 { flex-basis:100%; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+/* 12/31 Gaku「次回もやりたいとなるタイミングは結果を見た時」「結果画像を生成する前におすすめ入れた方がいい」：
+   結果が出たあと、画像を作る手前で、次の大会へ記録を引き継ぐパスワードを1欄だけ聞く。「あとで」ならすぐ画像へ */
+.pk-keep { max-width:440px; margin:10px auto 0; padding:0 10px; }
+.pk-keep[hidden], .pk-mode[hidden], .pk-actions[hidden] { display:none; }   /* display を書いた箱は hidden だけでは消えない */
+.kp-in { padding:18px 16px 14px; border-radius:14px; background:#15151b; border:1px solid #3a3a44; }
+.kp-hit { font:900 24px/1.3 "Noto Sans JP",sans-serif; color:#fff; }
+.kp-hit b { color:var(--gold-hot); font-size:32px; }
+.kp-t { margin-top:12px; font-size:15.5px; font-weight:900; line-height:1.5; color:#fff; }
+.kp-p { margin-top:4px; font-size:13px; line-height:1.7; color:#d6d6de; }
+.kp-row { position:relative; display:flex; gap:8px; margin-top:12px; }
+.kp-row input { flex:1; min-width:0; padding:12px; font-size:16px; border-radius:8px; border:1px solid #4a4a55; background:#0d0d10; color:#fff; }
+.kp-row .kp-user { position:absolute; width:1px; height:1px; padding:0; opacity:0; pointer-events:none; }
+.kp-row button { flex:none; padding:0 12px; border-radius:8px; border:1px solid #4a4a55; background:none; color:#e4e4ea; font-size:13px; font-weight:700; }
+.kp-go { display:block; width:100%; margin-top:10px; padding:14px; border:0; border-radius:999px; background:var(--red); color:#fff; font-size:15px; font-weight:900; cursor:pointer; }
+.kp-go:disabled { opacity:.6; }
+.kp-later { display:block; width:100%; margin-top:4px; padding:12px; border:0; background:none; color:#c9c9d2; font-size:13.5px; text-decoration:underline; cursor:pointer; }
+.kp-msg { margin-top:10px; font-size:13.5px; font-weight:700; line-height:1.6; color:#ff9aa4; }
+.kp-msg:empty { display:none; }
+.kp-done { text-align:center; font-size:13px; font-weight:700; line-height:1.6; color:#fff; }
 .pk-wrap:has(.pk-empty) ~ .pk-hint { display:none; }   /* 読み込み中は出さない（12/23） */
 </style>
 </head>
 <body>
+<div class="pk-keep" id="keep" hidden></div>
 <div class="pk-shot" id="shot" hidden><img id="shot-img" alt=""></div>
 <div class="pk-mode" id="shot-mode" hidden><span>YouTuberの予想</span><button type="button" data-m="1" class="on">あり</button><button type="button" data-m="0">なし</button></div>
 <div class="pk-wrap"><div class="pk-card" id="card"><div class="pk-empty">読み込み中…</div></div></div>
@@ -258,9 +278,64 @@ async function load() {
     (memId === getMemberId() && !me.is_curated && !window.BISHOKU.includes(memId) ? ` <a href="predictor.html?id=${esc(memId)}#me-box">名前・アイコンを変える</a>` : "");
   document.getElementById("acts").innerHTML = window.shareButton(share, location.href, "この予想カードをポスト") + links;
   if (!shot.length) return;
+  if (decided) await askKeep(me, evId, hits, decided);   // 結果が出たあとだけ。決めるか「あとで」を押したら、下で画像を作る
   makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links, others, members, allPreds, fights,
     source: src.length ? `出典：${chans.join("／")}（YouTube${src.length > 1 ? `・${src.length}本` : ""}）` : null,
     sourceShort: chans.length > 1 ? `出典：${chans[0]}ほか${chans.length - 1}チャンネル（YouTube・${src.length}本）` : null });
+}
+
+// ---- 次の大会への引き継ぎ（12/31） ----
+// 出すのは、このブラウザで名前を作った本人で、まだパスワードを決めていない人だけ。「あとで」は大会ごとに覚える。
+// 確かめられない時・通信が失敗した時は何も出さずに画像へ進む（画像を作れなくするのが一番いけない）
+async function askKeep(me, evId, hits, decided) {
+  const key = "yb_keep_later_" + evId, box = document.getElementById("keep");
+  try {
+    if (me.id !== getMemberId() || me.is_curated || window.BISHOKU.includes(me.id)) return;
+    if (!("login_email" in me) || me.login_email || localStorage.getItem(key)) return;
+    const st = await DB.loginState();
+    if (!st.uid || me.owner_uid !== st.uid) return;
+  } catch (e) { console.warn("[keep]", e); return; }
+  const acts = document.getElementById("acts"), hint = document.getElementById("hint");
+  acts.hidden = hint.hidden = true;
+  box.innerHTML = `<form class="kp-in" id="kp-form">
+    <div class="kp-hit">${decided}試合中 <b>${hits}</b>試合的中</div>
+    <p class="kp-t">この記録を、次の大会に引き継ごう</p>
+    <p class="kp-p">パスワードを決めておくと、スマホを替えても「${esc(me.name)}」のまま続きができます。メールアドレスは要りません。</p>
+    <div class="kp-row">
+      <input class="kp-user" type="text" name="username" autocomplete="username" value="${esc(me.name)}" tabindex="-1" aria-hidden="true" readonly>
+      <input id="kp-pw" type="password" name="password" autocomplete="new-password" placeholder="パスワード（8文字以上）" aria-label="パスワード（8文字以上）">
+      <button type="button" id="kp-see">表示</button></div>
+    <p class="kp-msg" id="kp-msg" role="alert"></p>
+    <button class="kp-go" id="kp-go" type="submit">決めて、結果の画像を作る</button>
+    <button class="kp-later" id="kp-later" type="button">あとで決める（画像だけ作る）</button></form>`;
+  box.hidden = false;
+  const pw = document.getElementById("kp-pw"), msg = document.getElementById("kp-msg"), go = document.getElementById("kp-go");
+  document.getElementById("kp-see").onclick = (e) => {
+    const show = pw.type === "password";
+    pw.type = show ? "text" : "password"; e.target.textContent = show ? "隠す" : "表示";
+  };
+  const saved = await new Promise(done => {
+    document.getElementById("kp-later").onclick = () => { try { localStorage.setItem(key, "1"); } catch (e) { /* 覚えられなくても進む */ } done(false); };
+    document.getElementById("kp-form").onsubmit = async (ev) => {
+      ev.preventDefault();
+      msg.textContent = "";
+      if (pw.value.length < 8) { msg.textContent = "8文字以上にしてください。"; pw.focus(); return; }
+      go.disabled = true;
+      try { await DB.setLoginPassword(me.id, pw.value); done(true); }
+      catch (e) {
+        console.error(e);
+        const s = String((e && (e.code + " " + e.message)) || e);
+        msg.textContent = /weak/i.test(s) ? "パスワードが弱すぎます。英字と数字を混ぜて、8文字以上にしてください。"
+          : /rate|too many/i.test(s) ? "いまは混み合っています。「あとで決める」で、先に画像を作れます。"
+          : "決められませんでした。もう一度押すか、「あとで決める」で先に画像を作れます。";
+        go.disabled = false;
+      }
+    };
+  });
+  if (saved) box.innerHTML = `<p class="kp-done">引き継ぎの準備ができました。別のスマホでは「ログイン」から、名前とパスワードで入れます。</p>`;
+  else box.hidden = true;
+  acts.hidden = hint.hidden = false;
+  window.scrollTo(0, 0);
 }
 
 // ---- 画像の予想カード（12/23 Gaku「自分の予想をペライチで…Xにそのまま投稿できる…サイズもバッチリ…一番下にバナー」） ----

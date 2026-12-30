@@ -531,7 +531,7 @@ function drawProg() {
   const pop = PROG_N === 0 && n > 0;
   PROG_N = n;
   if (el) el.innerHTML = progBlock(n, fs.length) + (n && me
-    ? `<a class="sp-card${n >= fs.length ? " full" : ""}${pop ? " pop" : ""}" href="picks.html?event=${encodeURIComponent(EV.id)}&member=${encodeURIComponent(me)}">カードにする</a>` : "");
+    ? `<a class="sp-card${n >= fs.length ? " full" : ""}${pop ? " pop" : ""}" href="picks.html?event=${encodeURIComponent(EV.id)}&member=${encodeURIComponent(me)}">${fs.some(f => f.winner_id && f.result_method && myPreds[f.id]?.winner_id) ? "結果カード" : "カードにする"}</a>` : "");
   refreshGuide();
 }
 // 浮いて追いかけてくる「予想を入れる ↓」（Gaku 11/8「予想ページに来たはずなのにどこで予想を登録すればいいんだ？ってなっちゃうから、
