@@ -225,6 +225,7 @@
     const cv = document.createElement("canvas");
     cv.width = W * S; cv.height = H * S;
     const ctx = cv.getContext("2d");
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";   // 公式の画像（1280px）を縮めて置く時に粗くならないように（12/30 Gaku「画質気になる」）
     ctx.scale(S, S);
     ctx.textBaseline = "alphabetic";
     background(ctx);
@@ -529,7 +530,7 @@
 
   // 書き出し：JPEG（品質0.94）。PNG は写真が多いと3〜4MB・書き出しに1秒以上かかり、Xも結局JPEGに直す。
   // 2倍の大きさで書くので、字の縁はJPEGでも崩れない（12/23 実測：19試合で PNG 3.7MB／JPEG 0.8MB）
-  function toBlob(cv, q = 0.94) {
+  function toBlob(cv, q = 0.97) {
     return new Promise(res => cv.toBlob(j => j ? res(j) : cv.toBlob(res, "image/png"), "image/jpeg", q));
   }
 
