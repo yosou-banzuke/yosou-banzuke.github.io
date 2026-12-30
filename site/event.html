@@ -337,7 +337,7 @@ function resultCard(f) {
 // 自分の行は側の色の帯＋「自分」の札。結果が出ていれば当たった側に○・外れた側に×、行にピタリを付ける。
 // 答え合わせカード（締切後）とオープンブックの各カード下の両方で使う。
 const FRONT_MEMBERS = new Set(["m_g_x57fh1x"]);
-const BACK_NAME = /ちんぽ|ちんこ|まんこ|おっぱい|抜き太郎|ハメ太郎/;
+const BACK_NAME = /ちんぽ|ちんこ|まんこ|おっぱい/;
 function picksRows(f) {
   const decided = f.winner_id && f.result_method && !f.no_score && !["DRAW", "NC"].includes(f.result_method);
   const me = getMemberId();
