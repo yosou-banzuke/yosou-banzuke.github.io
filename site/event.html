@@ -37,7 +37,7 @@
 <script src="js/app.js?v=20261231001805"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script src="js/stats.js?v=20261230170720"></script>
-<script src="js/bishoku_summary.js?v=20261230170720"></script>
+<script src="js/bishoku_summary.js?v=20261231003000"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
 // 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
@@ -466,7 +466,7 @@ function render() {
   drawBishokuSummary();
 }
 
-// 美食会3人の予想まとめ（LINEで送る画像と同じ描き方＝js/bishoku_summary.js）を ALL PICKS の上に出す（Gaku指示11/7）
+// 美食会3人の予想まとめ（LINEで送る画像と同じ描き方＝js/bishoku_summary.js?v=20261231003000）を ALL PICKS の上に出す（Gaku指示11/7）
 // 画像ファイルを貼らずにその場で組む＝予想や応援が入るたびに最新になる。幅1080pxの1枚を画面幅まで縮めて見せる。
 // サイトのCSSと class 名がぶつからないよう Shadow DOM に入れる。丸の縁の強さに使うバナーの測定値は data/zones/<大会>.json（build_data.py が書く）
 let BSUM_ZONES = null;

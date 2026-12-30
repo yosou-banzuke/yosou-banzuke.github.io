@@ -109,7 +109,8 @@ const CSS = `
      字は寮の色にしない＝白（明るい塗りだけ黒）。「色は背景であって、中の文字は視認性優先」（Gaku 11/7） */
   /* 背景がその人の色に近い／明るい場所だけ、黒い後光を足す（build_data.py が大会ごとにバナーを測る） */
   .ic.pop, .ci.pop { box-shadow:0 0 0 calc(3px * var(--u) + 2px) #08080a, 0 0 calc(20px * var(--u) + 6px) calc(8px * var(--u) + 3px) rgba(0,0,0,.8); }
-  .pk .mt { margin-top:calc(3px * var(--u)); font-size:calc(23px * var(--u)); font-weight:900; color:var(--gold); white-space:nowrap; }
+  /* position＋z-index＝丸の黒い後光（.pop）より手前に出す。後光が決まり手の字を塗りつぶしていた（12/31 Gaku） */
+  .pk .mt { position:relative; z-index:1; margin-top:calc(3px * var(--u)); font-size:calc(23px * var(--u)); font-weight:900; color:var(--gold); white-space:nowrap; }
 
   /* 応援＝上の隅の小さい丸。点線の縁＋📣で勝敗の丸と見分ける */
   .cheer { position:absolute; top:calc(12px * var(--u)); display:flex; gap:calc(14px * var(--u)); }
