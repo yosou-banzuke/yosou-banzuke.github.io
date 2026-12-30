@@ -201,7 +201,7 @@ async function load() {
     const offRes = f.no_score || f.result_method === "NC" || f.result_method === "DRAW";
     const won = !f.cancelled && !offRes && f.winner_id && f.result_method ? (f.winner_id === f.fighter1_id ? "l" : "r") : null;
     const methodOnly = p.method === "DEC" ? "判定" : [p.method === "SUB" ? "一本" : p.method === "KO" ? "KO" : "", p.round ? `${p.round}R` : ""].filter(Boolean).join(" ");
-    shot.push({ banner: f.image_url || null, names: [f1?.name || "", f2?.name || ""], pick: side === "red" ? "l" : "r",
+    shot.push({ fid: f.id, banner: f.image_url || null, names: [f1?.name || "", f2?.name || ""], pick: side === "red" ? "l" : "r",
       how: kim ? how : "", howShort: methodOnly,
       odds: [cp.filter(x => x.winner_id === f.fighter1_id).length, cp.filter(x => x.winner_id === f.fighter2_id).length],
       win: won, res: won ? (f.result_method === "DEC" ? "判定" : `${f.result_round ? f.result_round + "R " : ""}${RES_LABEL[f.result_method] || ""}`) : "",
@@ -342,8 +342,14 @@ async function makeShot(o) {
   const mine = window.getMemberId && window.getMemberId() === o.memId;
   const head = String(o.ev.name || "").split(" ")[0];
   const tag = "#" + head.replace(/[\s.・]/g, "");
-  const what = o.decided ? `勝敗予想、${o.decided}試合中${o.hits}試合的中。` : "勝敗予想、こうなりました。";
-  const text = `${mine ? "" : `${o.me.name}さんの`}${head}の${what}\n#予想番付 ${tag}`;
+  // 結果が出る前は、メインの予想を文に入れる（Gaku 12/30「いいね」。前は全員同じ「勝敗予想、こうなりました。」だった）。
+  // メインを予想していない人は、予想した中で一番上の試合。試合数は画像に載っている数と同じ
+  const mainId = (o.fights.find(f => !f.cancelled && f.segment === "main") || {}).id;
+  const tp = o.rows.find(r => !r.off), tn = tp && tp.names[tp.pick === "l" ? 0 : 1];
+  const call = tn && (tp.fid === mainId ? `メインは${tn}の勝ちと予想。` : `${tp.names.join(" vs ")}は${tn}の勝ちと予想。`);
+  const text = !o.decided && mine && call
+    ? `${head}、${call}\n${o.count > 1 ? `全部で${o.count}試合を予想した。\n` : ""}#予想番付 ${tag}`
+    : `${mine ? "" : `${o.me.name}さんの`}${head}の${o.decided ? `勝敗予想、${o.decided}試合中${o.hits}試合的中。` : "勝敗予想、こうなりました。"}\n#予想番付 ${tag}`;
   const coarse = matchMedia("(pointer: coarse)").matches;
   const canFile = coarse && navigator.canShare && navigator.canShare({ files: [file] });
   const save = () => { const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };

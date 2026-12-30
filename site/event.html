@@ -612,10 +612,11 @@ addEventListener("resize", refreshGuide);
 // ---------- 予想の画面（Gaku 11/7「ボタンで押して階層を作る」「脳死で質問に答えれば勝敗が正しく思い通りに入力される」） ----------
 // 大会ページは見る所。予想はカードの札から入る別の画面で、1試合ずつ「どっちが勝つ？」に答えるだけ。
 // 顔の札が画面いっぱい（「MAX時には画面いっぱい」）。押すと金で光って次の試合へ。戻る・飛ばすがあり、全部埋めさせはしない。
-// 押した時点では保存しない。最後に選んだ内容を一覧にして「これでいい？」と聞き、「これで決定」でまとめて保存する（「決定前は…確認を挟む」）
+// 勝者は押した時点で保存する（Gaku 12/30「いいね」。前は「決定」まで保存せず、途中で閉じた人の答えが消えていた）。
+// 決まり手・ラウンドは、最後の「これでいい？」→「決定」で保存する
 // 予想の画面：1試合ずつ質問に答えていく（Gaku 11/7）
 //   どっちが勝つ？ → どう勝つ？（KO/TKO・一本・判定）→ 決まり手は？ → ラウンドは？ → これでいい？ → 決定
-//   判定ならその先は無い。決まり手を入れない人は各段の「入れない」で「これでいい？」へ。決定するまで保存しない
+//   判定ならその先は無い。決まり手を入れない人は各段の「入れない」で「これでいい？」へ。勝者だけは押した時点で保存（wizSaveWin）
 const WIZ = { list: [], i: 0, step: "win", trail: [], pend: null, one: false, grp: null };   // one＝カードから1試合だけ開いた／grp＝決まり手の種類
 const WIZ_KEYS = ["winner_id", "method", "technique", "round"];
 const wizSaved = (f) => myPreds[f.id]?.winner_id || null;
@@ -671,7 +672,7 @@ function drawWiz(pop) {
   } else if (WIZ.step === "how") {
     w.innerHTML = head("どう勝つ？") +
       `<div class="wiz-opts">${METHODS.map(x => opt(p.method === x.id, `wizHow('${x.id}')`, x.label)).join("")}</div>` +
-      `<div class="wiz-foot">ランキングは勝敗だけで決まる。ここからは入れなくてもOK</div>` + nav(skip);
+      `<div class="wiz-foot">${wizFoot(f, p)}</div>` + nav(skip);
   } else if (WIZ.step === "tech") {
     // 1段目＝種類（12/23 Gaku「選ぶときパンパンに詰まってる」→ 13〜15個を2列に詰めるのをやめた）
     const gs = wizGroups(p.method);
@@ -703,15 +704,34 @@ function drawWiz(pop) {
 }
 // 押したら金で囲んで、少し見せてから次の問いへ
 let WIZ_T = 0;
+// 勝者を押した時点で保存する。試合ごとに順番待ちにして、「決定」や「取り消す」と前後しないようにする
+const WIZ_SAVE = {};
+const wizFoot = (f, p) => p.winner_id && wizSaved(f) === p.winner_id ? "勝者は保存済み ✓　この先は入れなくてもOK" : "ランキングは勝敗だけで決まる。ここからは入れなくてもOK";
+function wizSaveWin(f, winnerId) {
+  return WIZ_SAVE[f.id] = (WIZ_SAVE[f.id] || Promise.resolve()).then(async () => {
+    const b = wizBase(f);
+    if (b.winner_id !== winnerId) {
+      if (window.CLAIM_PROMISE) await window.CLAIM_PROMISE;
+      await DB.upsertPrediction({ member_id: getMemberId(), fight_id: f.id, winner_id: winnerId, method: b.method, round: b.round, technique: b.technique });
+      myPreds[f.id] = { ...(myPreds[f.id] || {}), winner_id: winnerId, member_id: getMemberId(), fight_id: f.id };
+      replaceCard(f.id);
+      refreshMatrix().catch(() => {});
+    }
+    const el = document.querySelector("#wiz .wiz-foot");
+    if (el && WIZ.list[WIZ.i] === f && WIZ.step === "how") el.textContent = wizFoot(f, WIZ.pend);
+  }).catch(e => toast(window.saveErrorText ? saveErrorText(e) : (e.message || "保存できなかった")));   // 失敗しても「決定」でもう一度保存する
+}
 function wizPick(side) {
   const f = WIZ.list[WIZ.i];
   WIZ.pend.winner_id = side === 1 ? f.fighter1_id : f.fighter2_id;
+  wizSaveWin(f, WIZ.pend.winner_id);
   drawWiz(true);
   clearTimeout(WIZ_T);
   WIZ_T = setTimeout(() => wizTo("how"), 340);
 }
 async function wizClear() {
   const f = WIZ.list[WIZ.i];
+  await WIZ_SAVE[f.id];
   await clearPred(f.id);
   if (myPreds[f.id]) return;   // 取り消せなかった（clearPred がエラーを出している）
   if (WIZ.one) return closeWiz();
@@ -720,6 +740,7 @@ async function wizClear() {
 function wizSwap() {
   const f = WIZ.list[WIZ.i];
   WIZ.pend.winner_id = WIZ.pend.winner_id === f.fighter1_id ? f.fighter2_id : f.fighter1_id;
+  wizSaveWin(f, WIZ.pend.winner_id);
   drawWiz(true);
 }
 function wizHow(m) {
@@ -748,10 +769,12 @@ function wizSkip() {
 // 「決定」：この1試合を保存する。カードから開いた時はそれで閉じてカードに戻る（Gaku 11/7「追ってくるようなものが出てきた。これいらない」）。
 // 「予想を入れる」から入った時だけ、この先のまだの試合へ進む（前に戻って追いかけない）。最後まで来たら閉じる
 async function wizCommit() {
-  const f = WIZ.list[WIZ.i], p = WIZ.pend, btn = document.getElementById("wiz-ok"), b = wizBase(f);
+  const f = WIZ.list[WIZ.i], p = WIZ.pend, btn = document.getElementById("wiz-ok");
   if (!p?.winner_id) return;
   btn.disabled = true; btn.textContent = "保存中…";
   try {
+    await WIZ_SAVE[f.id];
+    const b = wizBase(f);
     if (WIZ_KEYS.some(k => (p[k] || null) != (b[k] || null))) {   // 何も変えていなければ保存しない
       if (window.CLAIM_PROMISE) await window.CLAIM_PROMISE;   // 名前の紐づけが終わる前に保存するとRLSで弾かれる
       await DB.upsertPrediction({ member_id: getMemberId(), fight_id: f.id, winner_id: p.winner_id,
