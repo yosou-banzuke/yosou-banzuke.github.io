@@ -34,7 +34,7 @@
 <script src="js/techniques.js?v=20261230170720"></script>
 <script src="js/demo-data.js?v=20261230170720"></script>
 <script src="js/api.js?v=20261230170720"></script>
-<script src="js/app.js?v=20261230170720"></script>
+<script src="js/app.js?v=20261230234034"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script src="js/stats.js?v=20261230170720"></script>
 <script src="js/bishoku_summary.js?v=20261230170720"></script>
@@ -413,7 +413,7 @@ function othersBlock(f) {
 
 // ---------- 結果発表（finished時の大会サマリー） ----------
 function eventSummary() {
-  // ランキングの「直近」と同じ表（11/9「ランキングの出し方変わってない」）：的中率の順・2列×5段・ランクインはこの大会で結果の出た試合の半分から。
+  // ランキングの「直近」と同じ表（11/9「ランキングの出し方変わってない」）：的中率の順・2列×5段・ランクインはこの大会で結果の出た本戦の半分から。
   // ランキングにだけ出さない予想者（RANK_HIDDEN）もランキングと揃えて外す（予想は各カードの下に残る）
   const all = computeLeaderboard(MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id)), FIGHTS, allPreds, { scope: "event" }).filter(r => r.answered > 0);
   if (!all.length) return "";
@@ -422,7 +422,7 @@ function eventSummary() {
     <div class="summary-box">
       <div class="summary-title">この大会の成績</div>
       ${rankGrid(rows)}
-      ${unrankedGrid(out, rankMin(FIGHTS, "event"), "この大会で")}
+      ${unrankedGrid(out, rankMin(FIGHTS, "event"), "この大会の本戦で")}
       <p class="summary-rule">勝敗の的中率で順位（同じ率なら当てた数）。名前をタップするとその人の戦績へ</p>
     </div>`;
 }

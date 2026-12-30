@@ -78,8 +78,9 @@
   window.computeLeaderboard = function (members, fights, predictions, opts) {
     const scope = (opts && opts.scope) || "event";
     const fightById = Object.fromEntries(fights.map(f => [f.id, f]));
+    const baseIds = window.rankBase(fights, scope);
     const rows = members.map(m => {
-      const row = { member: m, answered: 0, decided: 0, hits: 0, pitari: 0 };
+      const row = { member: m, answered: 0, decided: 0, base: 0, hits: 0, pitari: 0 };
       for (const p of predictions.filter(p => p.member_id === m.id)) {
         const f = fightById[p.fight_id];
         if (!f || f.cancelled || f.no_score) continue;  // 中止・体重超過（予想対象外）はカウントしない
@@ -88,12 +89,14 @@
         const s = window.scoreFight(p, f, { scope });
         if (!s || !s.counted) continue;
         row.decided += 1;
+        if (baseIds.has(f.id)) row.base += 1;
         if (s.winnerHit) row.hits += 1;
         if (s.pitari) row.pitari += 1;
       }
       // DBの外の成績（サイト開設前の予想動画の遡り採点）を数字だけ足す。ピタリは持たない
       const x = opts && opts.extra && opts.extra[m.id];
       if (x) { row.answered += x.answered; row.decided += x.decided; row.hits += x.hits; }
+      if (scope === "career") row.base = row.decided;   // 通算は数えた試合の全部で規定数をみる
       row.rate = row.decided ? row.hits / row.decided : null;
       return row;
     });
@@ -104,7 +107,7 @@
     // 少ない予想で率が跳ねる人（1試合で1的中＝100%）は、規定数（rankMin）に届いた人の後ろに回す＝ランク外。
     // 美食会の3人は規定数に関わらず載せ、率のとおりの位置に置く（Gaku指示・2026-11-07「丸山先生は必ず入れて」）
     const min = window.rankMin(fights, scope);
-    rows.forEach(r => { r.qualified = r.decided >= min || window.ALWAYS_RANKED.includes(r.member.id); });
+    rows.forEach(r => { r.qualified = r.base >= min || window.ALWAYS_RANKED.includes(r.member.id); });
     const byRate = (a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.hits - a.hits;
     rows.sort((a, b) =>
       (b.qualified - a.qualified) || byRate(a, b) ||
@@ -120,8 +123,16 @@
   window.CAREER_MIN = 20;
   window.rankMin = function (fights, scope) {
     if (scope === "career") return window.CAREER_MIN;
-    const n = fights.filter(f => { const s = window.scoreFight({}, f, { scope }); return s && s.counted; }).length;
-    return Math.max(1, Math.ceil(n / 2));
+    return Math.max(1, Math.ceil(window.rankBase(fights, scope).size / 2));
+  };
+  // 規定数をみる試合＝結果の出た本戦（Gaku 12/30「本戦何戦以上の予想でランキングに載せる？」→「6試合で」＝大晦日は本戦12試合の半分）。
+  // 前座は予想しない人が多いので、載る条件からは外す。的中率には今までどおり前座も入る。
+  // 前座しか結果が出ていない間は前座の数でみる。12/30より前の大会は当時の決まり（前座も数える）のまま
+  const BASE_ALL = ["ev_lm15", "ev_lm16", "ev_lm17", "ev_cho5", "ev_r54"];
+  window.rankBase = function (fights, scope) {
+    const done = fights.filter(f => { const s = window.scoreFight({}, f, { scope }); return s && s.counted; });
+    const main = done.filter(f => f.segment !== "opening" || BASE_ALL.includes(f.event_id));
+    return new Set((main.length ? main : done).map(f => f.id));
   };
   // 的中率を「参考値」として小さく扱う基準。確定した予想がこれ未満なら母数が薄い。
   window.RATE_MIN = 4;
@@ -322,12 +333,12 @@
   window.unrankedGrid = function (rows, min, label) {
     if (!rows.length) return "";
     // ランクインに近い順（あと何試合が少ない順）。率の順だと1試合1的中の人が先頭に来て、あと1試合の人が埋もれる
-    const near = [...rows].sort((a, b) => b.decided - a.decided || (b.rate ?? -1) - (a.rate ?? -1) ||
+    const near = [...rows].sort((a, b) => b.base - a.base || (b.rate ?? -1) - (a.rate ?? -1) ||
       String(a.member.name).localeCompare(String(b.member.name), "ja"));
     return `<div class="rk-unranked">
         <div class="rk-un-ttl">ランク外（${esc(label)}${min}試合からランクイン）</div>
         <div class="rk-un-grid">${near.map(r => `<div class="rk-un-cell"><span class="nm">${esc(r.member.name)}</span>
-          <span class="rk-un-n">${r.hits}/${r.decided}<b>あと${min - r.decided}</b></span></div>`).join("")}</div>
+          <span class="rk-un-n">${r.hits}/${r.decided}<b>あと${min - r.base}</b></span></div>`).join("")}</div>
       </div>`;
   };
   // 長い名前は欄に収まるまで字を小さくする（…で切らない・最小10px）。2列にして名前の幅が約100pxになった
