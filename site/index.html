@@ -251,6 +251,7 @@ const LOGIN_BOX = `
         <button class="lg-go" id="lg-go" type="submit">ログイン</button>
         <p class="lg-msg" id="lg-msg" role="alert" aria-live="polite"></p>
       </form>
+      ${window.PORTAL_CONFIG?.X_LOGIN ? `<button class="lg-go" type="button" style="width:100%;margin-top:12px;background:#fff;color:#000" onclick="loginX(this)">𝕏 で入る（つないだ人だけ）</button>` : ""}
       <p class="lg-note">パスワードは、前の端末で<b>右上の自分の名前</b>を押して決めておきます。</p>
     </div>`;
 const LOGIN_MSG = {
@@ -261,6 +262,11 @@ const LOGIN_MSG = {
   demo: "いまはログインできません。",
   offline: "いまサーバーに接続できないため、ログインできません。",
 };
+async function loginX(btn) {
+  btn.disabled = true;
+  try { await window.goX("login", location.origin + location.pathname); }
+  catch (e) { console.error(e); btn.disabled = false; document.getElementById("lg-msg").textContent = "Xの画面を開けませんでした。時間をおいてもう一度試してください。"; }
+}
 async function doLogin() {
   const name = document.getElementById("lg-name").value.trim();
   const pw = document.getElementById("lg-pw").value;
@@ -456,8 +462,11 @@ function bigCountdown(el, onExpire) {
 }
 
 (async () => {
+  // Xの画面から戻ったところ（12/31）：つながった名前があれば、その人として続きを出す。だめならログイン欄に理由を出す
+  const xb = await window.finishX();
   await renderHeader("home");
-  if (location.hash === "#login") setTimeout(() => goLogin(true), 0);   // 名前があってもログイン欄を出す（別の名前に入り直す人）
+  if (xb && xb.mode === "login" && !xb.ok) { await goLogin(true); document.getElementById("lg-msg").textContent = xb.msg; }
+  else if (location.hash === "#login") setTimeout(() => goLogin(true), 0);   // 名前があってもログイン欄を出す（別の名前に入り直す人）
   else if (getMemberId()) renderHome();
   else { await renderPlayerSelect(); if (location.hash === "#join") setTimeout(() => goJoin(true), 60); }
 })();

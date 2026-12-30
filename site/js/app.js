@@ -643,6 +643,35 @@
     catch (e) { console.warn("[auth] join_bishoku 失敗:", e); return "error"; }
   })();
 
+  // ---------- Xの画面から戻った時（12/31） ----------
+  // 出発前に sessionStorage に「link／login」を置く。URLに付いた結果は js/api.js が X_BACK に写してある
+  window.goX = async function (mode, returnTo) {
+    try { sessionStorage.setItem("yb_x", mode); } catch (e) { /* 覚えられなくても進む */ }
+    try { await (mode === "login" ? DB.loginWithX(returnTo) : DB.linkX(returnTo)); }
+    catch (e) { try { sessionStorage.removeItem("yb_x"); } catch (_) { /* 何もしない */ } throw e; }
+  };
+  // 返り値：null（Xから戻ったのではない）／{ ok, mode, msg }
+  window.finishX = async function () {
+    let mode = null;
+    try { mode = sessionStorage.getItem("yb_x"); sessionStorage.removeItem("yb_x"); } catch (e) { /* 何もしない */ }
+    if (!mode || !window.DB || !DB.refreshLogin) return null;
+    const err = /error_code=([a-z_]+)/.exec(window.X_BACK) || /[#&?]error=([a-z_]+)/.exec(window.X_BACK);
+    if (err) return { ok: false, mode, msg: err[1] === "identity_already_exists"
+      ? "このXは、もう別の名前につながっています。その名前で続けるときは、トップの「Xで入る」を押してください。"
+      : err[1] === "access_denied" ? "Xとつなぐのをやめました。" : "Xとつなげませんでした。時間をおいてもう一度試してください。" };
+    try {
+      if (mode === "link") await DB.refreshLogin();
+      const st = await DB.loginState();
+      if (!st.x) return { ok: false, mode, msg: "Xとつなげませんでした。もう一度試してください。" };
+      if (mode === "login") {
+        const me = (await DB.listMembers({ includeHidden: true })).find(m => m.owner_uid === st.uid && !m.is_curated);
+        if (!me) return { ok: false, mode, msg: "このXにつながった名前は、まだありません。上で名前を決めると始められます。" };
+        setMemberId(me.id);
+      }
+      return { ok: true, mode, msg: "" };
+    } catch (e) { console.error("[x]", e); return { ok: false, mode, msg: "Xとつなげませんでした。時間をおいてもう一度試してください。" }; }
+  };
+
   window.claimMyMember = async function () {
     try {
       const joined = await window.JOIN_PROMISE;

@@ -121,6 +121,8 @@ body.has-shot .pk-wrap { display:none; }
 .kp-row button { flex:none; padding:0 12px; border-radius:8px; border:1px solid #4a4a55; background:none; color:#e4e4ea; font-size:13px; font-weight:700; }
 .kp-go { display:block; width:100%; margin-top:10px; padding:14px; border:0; border-radius:999px; background:var(--red); color:#fff; font-size:15px; font-weight:900; cursor:pointer; }
 .kp-go:disabled { opacity:.6; }
+.kp-x { display:block; width:100%; margin-top:14px; padding:14px; border:0; border-radius:999px; background:#fff; color:#000; font-size:15px; font-weight:900; cursor:pointer; }
+.kp-or { margin-top:8px; font-size:12.5px; line-height:1.6; color:#c4c4ce; }
 .kp-later { display:block; width:100%; margin-top:4px; padding:12px; border:0; background:none; color:#c9c9d2; font-size:13.5px; text-decoration:underline; cursor:pointer; }
 .kp-msg { margin-top:10px; font-size:13.5px; font-weight:700; line-height:1.6; color:#ff9aa4; }
 .kp-msg:empty { display:none; }
@@ -288,19 +290,22 @@ async function load() {
 // 出すのは、このブラウザで名前を作った本人で、まだパスワードを決めていない人だけ。「あとで」は大会ごとに覚える。
 // 確かめられない時・通信が失敗した時は何も出さずに画像へ進む（画像を作れなくするのが一番いけない）
 async function askKeep(me, evId, hits, decided) {
+  const back = await window.finishX();   // Xの画面から戻ったところなら、その結果
   const key = "yb_keep_later_" + evId, box = document.getElementById("keep");
   try {
     if (me.id !== getMemberId() || me.is_curated || window.BISHOKU.includes(me.id)) return;
     if (!("login_email" in me) || me.login_email || localStorage.getItem(key)) return;
     const st = await DB.loginState();
-    if (!st.uid || me.owner_uid !== st.uid) return;
+    if (!st.uid || me.owner_uid !== st.uid || st.x) return;
   } catch (e) { console.warn("[keep]", e); return; }
   const acts = document.getElementById("acts"), hint = document.getElementById("hint");
   acts.hidden = hint.hidden = true;
   box.innerHTML = `<form class="kp-in" id="kp-form">
     <div class="kp-hit">${decided}試合中 <b>${hits}</b>試合的中</div>
     <p class="kp-t">この記録を、次の大会に引き継ごう</p>
-    <p class="kp-p">パスワードを決めておくと、スマホを替えても「${esc(me.name)}」のまま続きができます。メールアドレスは要りません。</p>
+    <p class="kp-p">${window.PORTAL_CONFIG?.X_LOGIN ? "Xとつなぐか、パスワードを決めておくと" : "パスワードを決めておくと"}、スマホを替えても「${esc(me.name)}」のまま続きができます。メールアドレスは要りません。</p>
+    ${window.PORTAL_CONFIG?.X_LOGIN ? `<button class="kp-x" id="kp-x" type="button"><span class="x-logo">𝕏</span> でつなぐ</button>
+    <p class="kp-or">Xには何も投稿しません。Xを使わないなら、下でパスワードを。</p>` : ""}
     <div class="kp-row">
       <input class="kp-user" type="text" name="username" autocomplete="username" value="${esc(me.name)}" tabindex="-1" aria-hidden="true" readonly>
       <input id="kp-pw" type="password" name="password" autocomplete="new-password" placeholder="パスワード（8文字以上）" aria-label="パスワード（8文字以上）">
@@ -313,6 +318,13 @@ async function askKeep(me, evId, hits, decided) {
   document.getElementById("kp-see").onclick = (e) => {
     const show = pw.type === "password";
     pw.type = show ? "text" : "password"; e.target.textContent = show ? "隠す" : "表示";
+  };
+  if (back && !back.ok) msg.textContent = back.msg;
+  const xb = document.getElementById("kp-x");
+  if (xb) xb.onclick = async () => {
+    xb.disabled = true; msg.textContent = "";
+    try { await window.goX("link", location.origin + location.pathname + location.search); }
+    catch (e) { console.error(e); msg.textContent = "Xの画面を開けませんでした。パスワードか「あとで決める」で進めます。"; xb.disabled = false; }
   };
   const saved = await new Promise(done => {
     document.getElementById("kp-later").onclick = () => { try { localStorage.setItem(key, "1"); } catch (e) { /* 覚えられなくても進む */ } done(false); };

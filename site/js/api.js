@@ -2,6 +2,7 @@
 // ページ側は window.DB の非同期メソッドだけを使う——モードの差はここに閉じ込める。
 (function () {
   const cfg = window.PORTAL_CONFIG || {};
+  window.X_BACK = location.hash + "&" + location.search;   // Xの画面から戻った結果。下の createClient がURLから消す前に写す（app.js の finishX が読む）
   const IS_DEMO = !cfg.SUPABASE_URL;
   const LS_KEY = "rizin_portal_demo_v1";
 
@@ -423,7 +424,9 @@
         await window.AUTH_READY;
         const { data } = await client.auth.getSession();
         const u = data && data.session && data.session.user;
-        return { uid: u ? u.id : null, anonymous: u ? !!u.is_anonymous : true, email: (u && u.email) || null };
+        const xi = u && (u.identities || []).find(i => i.provider === "x");
+        return { uid: u ? u.id : null, anonymous: u ? !!u.is_anonymous : true, email: (u && u.email) || null,
+          x: xi ? ((xi.identity_data || {}).user_name || (xi.identity_data || {}).preferred_username || true) : null };
       },
       // 自分のページで「パスワードを決める／変える」。持ち主（owner_uid＝このブラウザ）だけが通る
       async setLoginPassword(memberId, password) {
@@ -432,7 +435,8 @@
         const u = data && data.user;
         if (!u) throw new Error("ログインの準備ができていません。ページを開き直してください");
         let email = u.email;
-        if (!email) {
+        // login_email は誰でも読める列。Xから来た本物のメールアドレスを書かないよう、合成のもの以外は作り直す（12/31）
+        if (!/@login\.yosou-banzuke\.invalid$/.test(email || "")) {
           const abc = "abcdefghijkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(12));
           email = "u" + Array.from(r, x => abc[x % abc.length]).join("") + "@login.yosou-banzuke.invalid";
           const r1 = await client.auth.updateUser({ email });
@@ -445,6 +449,20 @@
         if (!rows.length) throw new Error("この名前の持ち主として確認できませんでした");
         return { ok: true };
       },
+      // ---------- Xでつなぐ（12/31 Gaku「Xアカウントと紐付けられるのが一番良い」） ----------
+      // つなぐ＝いまの匿名ユーザーにXを足す。uid は変わらない＝名前も予想もそのまま。
+      // 入る＝別の端末で同じXから同じ uid に戻る。どちらもXの画面へ移り、戻った時は js/app.js の finishX が受ける
+      async linkX(returnTo) {
+        await window.ensureAuth();
+        const { error } = await client.auth.linkIdentity({ provider: "x", options: { redirectTo: returnTo } });
+        if (error) throw error;
+      },
+      async loginWithX(returnTo) {
+        const { error } = await client.auth.signInWithOAuth({ provider: "x", options: { redirectTo: returnTo } });
+        if (error) throw error;
+      },
+      // つないだ直後は手元の証明書が匿名のままなので取り直す
+      async refreshLogin() { const { error } = await client.auth.refreshSession(); if (error) throw error; },
       // ログイン画面：名前→その人のログイン用メール→パスワードで入る。同じ見た目の名前が複数あれば順に試す
       async loginWithPassword(name, password) {
         const key = (s) => String(s || "").normalize("NFKC").replace(/[\s・]/g, "").toLowerCase();

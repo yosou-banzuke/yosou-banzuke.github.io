@@ -6,6 +6,8 @@ window.PORTAL_CONFIG = {
   // trueにすると全訪問者が role=authenticated になり、既存の
   // 『admin write ... to authenticated』ポリシーを通ってしまう（2026-09-02に発見）。
   ENABLE_ANON_AUTH: true,
+  // Xでつなぐ（12/31 Gaku）。X側のアプリと Supabase の X プロバイダ・手動の紐付けがオンになるまで false＝ボタンを出さない
+  X_LOGIN: false,
   SUPABASE_URL: "https://rdlhhnbwjomlejszmkbv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_cvxikKeodmwyBZI9X5kLNQ_KU87pMHq",
 };

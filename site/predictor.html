@@ -354,6 +354,7 @@ async function groupRanks(id) {
 async function renderMe(me) {
   const box = document.getElementById("me-box");
   if (!me || me.id !== getMemberId() || me.is_curated) return;
+  const back = await window.finishX();
   const st = await DB.loginState();
   const friend = window.BISHOKU.includes(me.id);
   const owner = !!me.owner_uid && me.owner_uid === st.uid;
@@ -374,18 +375,26 @@ async function renderMe(me) {
     body = `<p class="me-p">パスワードは決めてあります。別のスマホやブラウザでは、右上の<b>「ログイン」</b>から名前とパスワードで入れます。</p>
       ${pwForm("新しいパスワード（8文字以上）", "変える")}
       <div class="me-sub"><button class="me-link" onclick="leaveMe('logout')">ログアウト</button></div>`;
+  } else if (st.x) {
+    body = `<div class="me-sub"><button class="me-link" onclick="leaveMe('logout')">ログアウト</button></div>`;
   } else {
     body = `<p class="me-p">いまの記録は<b>このブラウザにだけ</b>入っています。パスワードを決めておくと、別のスマホやブラウザから「名前＋パスワード」でログインして続きができます。メールアドレスは要りません。</p>
       ${ready ? pwForm("パスワード（8文字以上）", "決める") : `<p class="me-p">パスワードを決める機能は、まもなく使えるようになります。</p>`}
       <div class="me-sub"><button class="me-link" onclick="leaveMe('drop')">このブラウザから外れる</button></div>`;
   }
+  // Xでつなぐ（12/31）。設定が済むまで（X_LOGIN=false）は出さない
+  if (window.PORTAL_CONFIG?.X_LOGIN && !friend && owner) body = (st.x
+    ? `<p class="me-p">Xの${st.x === true ? "アカウント" : `<b>@${esc(st.x)}</b>`}とつながっています。別のスマホでは、トップの「Xで入る」から続きができます。あなたのXの名前は、ほかの人には見えません。</p>`
+    : `<p class="me-p">Xとつなぐと、別のスマホでもボタン1つで続きができます。Xには何も投稿しません。</p>
+      <div class="me-row"><button class="me-btn" style="padding:12px 18px;background:#fff;color:#000" type="button" onclick="linkMyX(this)">𝕏 でつなぐ</button></div>`) + body;
   // アイコンは持ち主のブラウザだけ。列がまだ無い（SQL未実行）間は欄ごと出さない
   const icon = !friend && owner && "avatar_url" in me && typeof DB.setMyAvatar === "function" ? iconBlock(me) : "";
   const nameEd = !friend && owner && typeof DB.renameMember === "function" ? nameBlock(me, hasPw) : "";
   box.innerHTML = `<div class="me-in"><div class="me-ttl">自分のページ<span class="me-only">あなたにだけ見えています</span></div>
     ${icon}${nameEd}${body}<p class="me-msg" id="me-msg" role="alert" aria-live="polite"></p></div>`;
   box.hidden = false;
-  if (location.hash === "#me-box") box.scrollIntoView({ block: "start" });   // 予想カードの「名前・アイコンを変える」から
+  if (back) { const m = document.getElementById("me-msg"); m.className = back.ok ? "me-msg ok" : "me-msg"; m.textContent = back.ok ? "Xとつながりました。" : back.msg; box.scrollIntoView({ block: "start" }); }
+  else if (location.hash === "#me-box") box.scrollIntoView({ block: "start" });   // 予想カードの「名前・アイコンを変える」から
 }
 // ---------- 名前の変更（12/31） ----------
 function nameBlock(me, hasPw) {
@@ -500,6 +509,11 @@ async function dropIcon() {
     console.error(e);
     iconMsg("外せませんでした。時間をおいてもう一度試してください。");
   }
+}
+async function linkMyX(btn) {
+  btn.disabled = true;
+  try { await window.goX("link", location.origin + location.pathname + location.search); }
+  catch (e) { console.error(e); btn.disabled = false; document.getElementById("me-msg").textContent = "Xの画面を開けませんでした。時間をおいてもう一度試してください。"; }
 }
 async function savePw() {
   const pw = document.getElementById("me-pw").value;
