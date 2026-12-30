@@ -336,6 +336,8 @@ function resultCard(f) {
 // 並び＝自分 → YouTuber（動画で予想を公開している人）→ ほかの人（12/31 Gaku「自分がどこにいるかわかる」「YouTuberは自分のすぐ下」）。
 // 自分の行は側の色の帯＋「自分」の札。結果が出ていれば当たった側に○・外れた側に×、行にピタリを付ける。
 // 答え合わせカード（締切後）とオープンブックの各カード下の両方で使う。
+const FRONT_MEMBERS = new Set(["m_g_x57fh1x"]);
+const BACK_NAME = /ちんぽ|ちんこ|まんこ|おっぱい|抜き太郎|ハメ太郎/;
 function picksRows(f) {
   const decided = f.winner_id && f.result_method && !f.no_score && !["DRAW", "NC"].includes(f.result_method);
   const me = getMemberId();
@@ -345,9 +347,13 @@ function picksRows(f) {
   const cheerOnly = sups.filter(s => !preds.some(p => p.member_id === s.member_id) && MEMBERS.some(m => m.id === s.member_id));
   if (!preds.length && !cheerOnly.length) return `<div class="pred-row"><span class="pdetail">まだ予想なし</span></div>`;
   const group = (m) => m?.id === me ? 0 : window.isPublicPredictor(m) ? 1 : 2;
+  // 一般の人の並び：先に出す人 → この大会で多く予想している人 → 画面の上に出したくない名前は最後
+  const order = (m) => FRONT_MEMBERS.has(m?.id) ? 0 : BACK_NAME.test(m?.name || "") ? 2 : 1;
+  const nPred = {}; allPreds.forEach(p => { nPred[p.member_id] = (nPred[p.member_id] || 0) + 1; });
   const list = preds.map(p => ({ p, m: MEMBERS.find(m => m.id === p.member_id), s: decided ? scoreFight(p, f) : null }))
     .sort((a, b) => (group(a.m) && group(b.m) ? friendRank(a.p.member_id) - friendRank(b.p.member_id) : 0)
-      || group(a.m) - group(b.m) || predRank(b.s) - predRank(a.s));
+      || group(a.m) - group(b.m) || order(a.m) - order(b.m) || predRank(b.s) - predRank(a.s)
+      || (nPred[b.p.member_id] || 0) - (nPred[a.p.member_id] || 0));
   const row = (m, detail, sup, fid, tier = "") => {
     const mine = m?.id === me;
     // 応援が予想と同じ側なら印だけ、逆の側なら選手名も添える
