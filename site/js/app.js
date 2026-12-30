@@ -45,6 +45,18 @@
     if (method === "DEC") return "DEC";
     return technique || null;  // KO/一本で技を指定していなければ決まり手なし＝的中止まり
   };
+  // 選手が自分の試合を予想した分は数えない（Gaku 2026-12-30）。ほぼ必ず自分の勝ちと言うので、予想の腕を測れない。
+  // 予想の表示は残す。遡り採点（data/career）は retro.py が作る時に外してある。選手の予想者を足したらここにも足す。
+  window.SELF_FIGHTER = {
+    m_yt_kyojihoriguchi: "f_horiguchi", m_yt_ogichannel: "f_ogikubo", m_yt_seikaizawacoro: "f_izawa", m_yt_kyomaakimoto: "f_akimoto",
+    m_yt_shinyaaoki: "f_aoki", m_yt_kleber: "f_kleber", m_yt_satoshi: "f_satoshi", m_yt_hiramotoren: "f_hiramoto", m_yt_cafaro: "f_cafaro",
+    m_yt_yaman: "f_yaman", m_yt_ito_hiroki: "f_itoyuki", m_yt_ota_shinobu: "f_ota", m_yt_yutakasaito: "f_saito", m_yt_inoue_naoki: "f_inoue_naoki",
+    m_yt_takeda_koji: "f_takeda", m_yt_goto_joji: "f_goto", m_yt_tomizawa: "f_tomizawa",
+  };
+  window.isOwnBout = (pred, fight) => {
+    const me = pred && window.SELF_FIGHTER[pred.member_id];
+    return !!me && (fight.fighter1_id === me || fight.fighter2_id === me);
+  };
   // scope: "event"＝その大会の的中率／"career"＝通算。event_only の試合は event でだけ数える。
   window.scoreFight = function (pred, fight, opts) {
     const scope = (opts && opts.scope) || "event";
@@ -52,6 +64,9 @@
       return { counted: false, winnerHit: false, pitari: false };
     }
     if (fight.no_score) {  // 体重超過など＝試合はやるが予想対象外（採点しない）
+      return { counted: false, winnerHit: false, pitari: false };
+    }
+    if (window.isOwnBout(pred, fight)) {  // 選手が自分の試合を予想した分（下の SELF_FIGHTER）
       return { counted: false, winnerHit: false, pitari: false };
     }
     // キックルール等＝MMAではないので通算の的中率は汚さない。大会内の勝敗率にだけ入れる（Gaku確定）。
@@ -82,7 +97,7 @@
       const row = { member: m, answered: 0, decided: 0, hits: 0, pitari: 0 };
       for (const p of predictions.filter(p => p.member_id === m.id)) {
         const f = fightById[p.fight_id];
-        if (!f || f.cancelled || f.no_score) continue;  // 中止・体重超過（予想対象外）はカウントしない
+        if (!f || f.cancelled || f.no_score || window.isOwnBout(p, f)) continue;  // 中止・体重超過（予想対象外）・本人の試合はカウントしない
         if (f.event_only && scope === "career") continue;  // キック等は通算に入れない
         row.answered += 1;
         const s = window.scoreFight(p, f, { scope });

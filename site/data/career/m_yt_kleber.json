@@ -4,7 +4,7 @@
  "color": "#8fbc8f",
  "channel": "Kleber Koikeクレベル コイケ",
  "generated": "2026-12-30",
- "videos": 26,
+ "videos": 23,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -751,19 +751,6 @@
   {
    "event": "RIZIN.45",
    "date": "2023-12-31",
-   "no": 15,
-   "f1": "クレベル・コイケ",
-   "f2": "斎藤裕",
-   "pick": "クレベル・コイケ",
-   "pick_method": "一本",
-   "winner": "クレベル・コイケ",
-   "method": "SUB",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.45",
-   "date": "2023-12-31",
    "no": 16,
    "f1": "フアン・アーチュレッタ",
    "f2": "朝倉海",
@@ -983,19 +970,6 @@
    "how": false
   },
   {
-   "event": "RIZIN.47",
-   "date": "2024-06-09",
-   "no": 8,
-   "f1": "クレベル・コイケ",
-   "f2": "フアン・アーチュレッタ",
-   "pick": "クレベル・コイケ",
-   "pick_method": "不明",
-   "winner": "クレベル・コイケ",
-   "method": "SUB",
-   "hit": true,
-   "how": false
-  },
-  {
    "event": "超RIZIN.3",
    "date": "2024-07-28",
    "no": 1,
@@ -1097,45 +1071,6 @@
    "winner": "安井飛馬",
    "method": "DEC",
    "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.49",
-   "date": "2024-12-31",
-   "no": 14,
-   "f1": "鈴木千裕",
-   "f2": "クレベル・コイケ",
-   "pick": "クレベル・コイケ",
-   "pick_method": "不明",
-   "winner": "クレベル・コイケ",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN男祭り",
-   "date": "2025-05-04",
-   "no": 16,
-   "f1": "クレベル・コイケ",
-   "f2": "ラジャブアリ・シェイドゥラエフ",
-   "pick": "クレベル・コイケ",
-   "pick_method": "一本",
-   "winner": "ラジャブアリ・シェイドゥラエフ",
-   "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "超RIZIN.4 真夏の喧嘩祭り",
-   "date": "2025-07-27",
-   "no": 15,
-   "f1": "クレベル・コイケ",
-   "f2": "朝倉未来",
-   "pick": "クレベル・コイケ",
-   "pick_method": "一本",
-   "winner": "朝倉未来",
-   "method": "DEC",
-   "hit": false,
    "how": false
   },
   {
@@ -1413,20 +1348,11 @@
    "https://www.youtube.com/watch?v=DZRzOe1zWXU",
    "https://www.youtube.com/watch?v=G-GUFgfiB4g"
   ],
-  "RIZIN.47": [
-   "https://www.youtube.com/watch?v=AZwp8Ph5dXo"
-  ],
   "超RIZIN.3": [
    "https://www.youtube.com/watch?v=EkSNOmD5pY8"
   ],
   "RIZIN.49": [
    "https://www.youtube.com/watch?v=hgqxqHaF94M"
-  ],
-  "RIZIN男祭り": [
-   "https://www.youtube.com/watch?v=6D_DcRfeI4k"
-  ],
-  "超RIZIN.4 真夏の喧嘩祭り": [
-   "https://www.youtube.com/watch?v=zEowGHzwwCA"
   ],
   "RIZIN 師走の超強者祭り": [
    "https://www.youtube.com/watch?v=CJP0B0AJ-Ls"

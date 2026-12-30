@@ -1510,21 +1510,6 @@
   {
    "event": "超RIZIN.5 浪速の超復活祭り",
    "date": "2026-09-10",
-   "no": 7,
-   "f1": "朝倉未来",
-   "f2": "青木真也",
-   "pick": "朝倉未来",
-   "pick_method": "不明",
-   "winner": "朝倉未来",
-   "method": "KO",
-   "hit": true,
-   "how": false,
-   "portal_event": "ev_cho5",
-   "portal_fight": "cho5_07"
-  },
-  {
-   "event": "超RIZIN.5 浪速の超復活祭り",
-   "date": "2026-09-10",
    "no": 8,
    "f1": "ラジャブアリ・シェイドゥラエフ",
    "f2": "AJ・マッキー",

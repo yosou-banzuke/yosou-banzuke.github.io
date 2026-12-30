@@ -1230,19 +1230,6 @@
    "how": false
   },
   {
-   "event": "RIZIN LANDMARK 12",
-   "date": "2025-11-03",
-   "no": 13,
-   "f1": "秋元強真",
-   "f2": "萩原京平",
-   "pick": "秋元強真",
-   "pick_method": "KO",
-   "winner": "秋元強真",
-   "method": "KO",
-   "hit": true,
-   "how": true
-  },
-  {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
    "no": 1,
@@ -1487,19 +1474,6 @@
    "winner": "ルイス・グスタボ",
    "method": "KO",
    "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.52",
-   "date": "2026-03-07",
-   "no": 12,
-   "f1": "秋元強真",
-   "f2": "パッチー・ミックス",
-   "pick": "秋元強真",
-   "pick_method": "不明",
-   "winner": "秋元強真",
-   "method": "KO",
-   "hit": true,
    "how": false
   },
   {
@@ -1944,21 +1918,6 @@
    "how": false,
    "portal_event": "ev_r54",
    "portal_fight": "r54_08"
-  },
-  {
-   "event": "RIZIN.54",
-   "date": "2026-08-11",
-   "no": 10,
-   "f1": "クレベル・コイケ",
-   "f2": "秋元強真",
-   "pick": "秋元強真",
-   "pick_method": "不明",
-   "winner": "秋元強真",
-   "method": "DEC",
-   "hit": true,
-   "how": false,
-   "portal_event": "ev_r54",
-   "portal_fight": "r54_09"
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",

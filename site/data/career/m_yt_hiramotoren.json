@@ -4,22 +4,9 @@
  "color": "#9a6324",
  "channel": "RIZIN公式の事前番組・ゲスト出演",
  "generated": "2026-12-23",
- "videos": 7,
+ "videos": 5,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
-  {
-   "event": "RIZIN LANDMARK 5",
-   "date": "2023-04-29",
-   "no": 8,
-   "f1": "斎藤裕",
-   "f2": "平本蓮",
-   "pick": "平本蓮",
-   "pick_method": "不明",
-   "winner": "斎藤裕",
-   "method": "DEC",
-   "hit": false,
-   "how": false
-  },
   {
    "event": "RIZIN.46",
    "date": "2024-04-29",
@@ -110,27 +97,9 @@
    "method": "KO",
    "hit": true,
    "how": false
-  },
-  {
-   "event": "超RIZIN.5 浪速の超復活祭り",
-   "date": "2026-09-10",
-   "no": 6,
-   "f1": "カルシャガ・ダウトベック",
-   "f2": "平本蓮",
-   "pick": "平本蓮",
-   "pick_method": "不明",
-   "winner": "平本蓮",
-   "method": "DEC",
-   "hit": true,
-   "how": false,
-   "portal_event": "ev_cho5",
-   "portal_fight": "cho5_06"
   }
  ],
  "event_videos": {
-  "RIZIN LANDMARK 5": [
-   "https://www.youtube.com/watch?v=A3MQNY5qEFc"
-  ],
   "RIZIN.46": [
    "https://www.youtube.com/watch?v=gfcjhUNsXDo"
   ],
@@ -145,9 +114,6 @@
   ],
   "RIZIN LANDMARK 13": [
    "https://www.youtube.com/watch?v=rK1eDb3qGOs"
-  ],
-  "超RIZIN.5 浪速の超復活祭り": [
-   "https://www.youtube.com/watch?v=Zgo-nVipTEo"
   ]
  },
  "source_note": "本人のチャンネル以外（RIZIN公式の事前番組・他の人の番組への出演回）から、本人の発言を2回の判定で確かめた予想だけを採点。"

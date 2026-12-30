@@ -4,7 +4,7 @@
  "color": "#daa520",
  "channel": "Kyoji Horiguchi",
  "generated": "2026-12-30",
- "videos": 18,
+ "videos": 17,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -304,19 +304,6 @@
    "winner": "金原正徳",
    "method": "DEC",
    "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.47",
-   "date": "2024-06-09",
-   "no": 9,
-   "f1": "堀口恭司",
-   "f2": "セルジオ・ペティス",
-   "pick": "堀口恭司",
-   "pick_method": "KO",
-   "winner": "堀口恭司",
-   "method": "DEC",
-   "hit": true,
    "how": false
   },
   {
@@ -1031,9 +1018,6 @@
   ],
   "RIZIN.44": [
    "https://www.youtube.com/watch?v=dQZH6NY-5FQ"
-  ],
-  "RIZIN.47": [
-   "https://www.youtube.com/watch?v=pvoxn1ES85c"
   ],
   "RIZIN.48": [
    "https://www.youtube.com/watch?v=2RLkDGEFwPw"
