@@ -30,7 +30,7 @@
 <script src="js/techniques.js?v=20261230170720"></script>
 <script src="js/demo-data.js?v=20261230170720"></script>
 <script src="js/api.js?v=20261231001805"></script>
-<script src="js/app.js?v=20261231001805"></script>
+<script src="js/app.js?v=20261231081844"></script>
 <script src="js/share_card.js?v=20261230235811"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script>
@@ -209,7 +209,7 @@ async function joinSample() {
       // 他のYouTuberの予想も本物（予想カードの既定＝あり と同じ見え方）
       const [MBS] = await Promise.all([DB.listMembers(), window.AVATARS_READY]);
       const MB = Object.fromEntries(MBS.map(m => [m.id, m]));
-      const ext = all.filter(x => /^m_yt_/.test(x.member_id) && x.winner_id && MB[x.member_id]);
+      const ext = all.filter(x => /^m_yt_/.test(x.member_id) && !window.EVENT_ONLY_YT?.has(x.member_id) && x.winner_id && MB[x.member_id]);
       const cnt = {}; ext.forEach(x => { cnt[x.member_id] = (cnt[x.member_id] || 0) + 1; });
       const others = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])
         .map(id => ({ id, name: MB[id].name, color: MB[id].color || "#4a4a55", avatar: (window.AVATARS || {})[id] || null }));

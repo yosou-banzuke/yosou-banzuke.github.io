@@ -197,6 +197,9 @@
     "m_yt_922c02ef", "m_yt_mmavoyagegi", "m_yt_b91a384d", "m_yt_ogichannel", "m_yt_yusukeyachi", "m_yt_shintaroishiwatari",
     "m_yt_kyomaakimoto", "m_yt_kawajiri", "m_yt_shinyaaoki", "m_yt_kyojihoriguchi", "m_yt_inoue_yusaku", "m_yt_kaneharamasanorinoki", "m_yt_seikaizawacoro",
   ]);
+  // 予想ページ（大会ページの「みんなの予想」と割合）にだけ出す人。ランキング・予想カードの画像には出さない
+  // （12/31 Gaku「ランキングには加えなくていいけど、インフルエンサーの予想他に取れてるのあったら、予想ページにのみ公開」「数が欲しいのと、比較対象が欲しい」）
+  window.EVENT_ONLY_YT = new Set(["m_yt_ihara_ryotaro", "m_yt_king_reina", "m_yt_murata_shoichi", "m_yt_takagi_ryo", "m_yt_shinryu_makoto", "m_yt_matsushima_koyomi"]);
   // 以前の「ランキングにだけ出さない人」の一覧と同じ使い方（RANK_HIDDEN.includes(id)）で、名簿の外の動画予想者を外す
   window.RANK_HIDDEN = { includes: (id) => /^m_yt_/.test(String(id || "")) && !window.RANKED_YT.has(id) };
   // 美食会は特別グループ。一般の人の画面には出さない（Gaku 11/11「表からは美食会の要素を消して。一般客の動線に美食会がいないか」
