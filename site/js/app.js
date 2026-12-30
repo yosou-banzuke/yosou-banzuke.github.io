@@ -357,6 +357,21 @@
     const c = /^#[0-9a-f]{6}$/i.test(m?.color || "") ? m.color : "#555555";
     return `" style="--c:${c}`;
   };
+  // ---------- 名前の決まり（新規登録と名前の変更で共通・12/31 index.html から移した） ----------
+  // 名前のかぶり・なりすましを弾く（Gaku 11/10「名前のかぶりは使用されてますみたいな感じに」）。
+  // 比べるのは「見た目が同じ名前」：全角半角・大文字小文字・空白・中黒の違いは同じ名前とみなす。
+  // DB側にも同じ決まりがある（supabase/migrations/2026-11-10_member_name_unique.sql）。ここは先回りして知らせるため
+  window.nameKey = (s) => String(s || "").normalize("NFKC").replace(/[\s・]/g, "").toLowerCase();
+  // 字数制限（Gaku 11/10）：全角1・半角0.5で数えて8まで。スマホ幅のランキングの名前欄に切れずに収まる長さ
+  const nameWidth = (s) => { const t = String(s || ""); return t.length - (t.match(/[ -~\uFF61-\uFF9F]/g) || []).length / 2; };
+  window.nameProblem = function (name, taken) {
+    if (!name) return "ニックネームを入れてください";
+    if (nameWidth(name) > 8) return "名前は全角8文字（半角16文字）までです";
+    if (/予想番付|運営|管理人|公式/.test(name.normalize("NFKC"))) return "「予想番付」「運営」「管理人」「公式」を含む名前は使えません";
+    if (taken && taken.has(window.nameKey(name))) return "この名前は使われています。別の名前にしてください";
+    return "";
+  };
+
   window.renderHeader = async function (active) {
     // 名前を選び直したら（index.html はページ遷移せずに再描画する）その名前で確かめ直す
     const claimKey = getMemberId() || "";

@@ -120,8 +120,8 @@ body.has-shot .pk-wrap { display:none; }
 <script src="js/config.js?v=20261230170720"></script>
 <script src="js/techniques.js?v=20261230170720"></script>
 <script src="js/demo-data.js?v=20261230170720"></script>
-<script src="js/api.js?v=20261230170720"></script>
-<script src="js/app.js?v=20261230234034"></script>
+<script src="js/api.js?v=20261231001805"></script>
+<script src="js/app.js?v=20261231001805"></script>
 <script src="js/share_card.js?v=20261230235811"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script>
@@ -254,7 +254,8 @@ async function load() {
 
   const share = `${me.name}の${ev.name}予想${decided ? `（的中率${Math.round(rate * 100)}%）` : ""} #予想番付`;
   const links = ` <a href="event.html?id=${esc(evId)}">大会ページへ</a>` +
-    ` <a href="predictor.html?id=${esc(memId)}">${esc(me.name)}の戦績</a>`;
+    ` <a href="predictor.html?id=${esc(memId)}">${esc(me.name)}の戦績</a>` +
+    (memId === getMemberId() && !me.is_curated && !window.BISHOKU.includes(memId) ? ` <a href="predictor.html?id=${esc(memId)}#me-box">名前・アイコンを変える</a>` : "");
   document.getElementById("acts").innerHTML = window.shareButton(share, location.href, "この予想カードをポスト") + links;
   if (!shot.length) return;
   makeShot({ ev, me, memId, evId, decided, hits, pitari, count: preds.length, rows: shot, links, others, members, allPreds, fights,

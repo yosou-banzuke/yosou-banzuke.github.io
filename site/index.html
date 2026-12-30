@@ -29,8 +29,8 @@
 <script src="js/config.js?v=20261230170720"></script>
 <script src="js/techniques.js?v=20261230170720"></script>
 <script src="js/demo-data.js?v=20261230170720"></script>
-<script src="js/api.js?v=20261230170720"></script>
-<script src="js/app.js?v=20261230234034"></script>
+<script src="js/api.js?v=20261231001805"></script>
+<script src="js/app.js?v=20261231001805"></script>
 <script src="js/share_card.js?v=20261230235811"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script>
@@ -308,23 +308,8 @@ async function goLogin(instant) {
 
 function choose(id) { setMemberId(id); renderHome(); }
 
-// 名前のかぶり・なりすましを弾く（Gaku 11/10「名前のかぶりは使用されてますみたいな感じに」）。
-// 比べるのは「見た目が同じ名前」：全角半角・大文字小文字・空白・中黒の違いは同じ名前とみなす
-// （「青木 真也」「ﾊﾒ太郎」で既存の予想者を名乗れないように）。DB側にも同じ鍵の一意制約がある
-// （supabase/migrations/2026-11-10_member_name_unique.sql）。ここは打っている途中に知らせるための先回り。
-function nameKey(s) { return String(s || "").normalize("NFKC").replace(/[\s・]/g, "").toLowerCase(); }
-const RESERVED_NAME = /予想番付|運営|管理人|公式/;
-// 字数制限（Gaku 11/10「名前字数制限」）：全角1・半角0.5で数えて8まで。
-// 根拠＝スマホ幅のランキングの名前欄（104px・12.5px）に全角8字が切れずに収まる（11/10実測）。DB側も同じ数え方（member_name_width）
-const NAME_MAX = 8;
-function nameWidth(s) { const t = String(s || ""); return t.length - (t.match(/[ -~\uFF61-\uFF9F]/g) || []).length / 2; }
-function guestNameProblem(name) {
-  if (!name) return "ニックネームを入れてください";
-  if (nameWidth(name) > NAME_MAX) return "名前は全角8文字（半角16文字）までです";
-  if (RESERVED_NAME.test(name.normalize("NFKC"))) return "「予想番付」「運営」「管理人」「公式」を含む名前は使えません";
-  if (window._nameKeys && window._nameKeys.has(nameKey(name))) return "この名前は使われています。別の名前にしてください";
-  return "";
-}
+// 名前の決まり（かぶり・字数・使えない言葉）の正本＝js/app.js の nameProblem。名前の変更（predictor.html）と同じもの
+function guestNameProblem(name) { return nameProblem(name, window._nameKeys); }
 function showGuestMsg(msg) {
   const el = document.getElementById("gname-msg");
   if (el) { el.textContent = msg; el.classList.toggle("on", !!msg); }

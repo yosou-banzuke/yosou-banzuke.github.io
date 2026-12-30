@@ -486,6 +486,13 @@
         if (!rows.length) throw new Error("notowner");
         if (uid) await this._dropOldAvatars(uid, null);
       },
+      // 名前の変更（12/31 Gaku「自分の名前で番付に登録したくなることもある」）。IDは変わらない＝予想・的中率はそのまま。
+      // 権限は「update own member」（持ち主だけ・運営枠は不可）。かぶり・字数・使えない言葉はDBの決まりでも弾く
+      async renameMember(memberId, name) {
+        await window.ensureAuth();
+        const rows = await q(client.from("members").update({ name }).eq("id", memberId).select("id"));
+        if (!rows.length) throw new Error("notowner");
+      },
       // 片付けに失敗しても、名前の行はもう新しい画像を指しているので、利用者には何も見せない
       async _dropOldAvatars(uid, keep) {
         try {
@@ -604,7 +611,7 @@
                    "listPredictions", "listSupports"];
     const WRITES = ["upsertPrediction", "deletePrediction", "upsertMember",
                     "upsertSupport", "deleteSupport", "upsertFighter", "upsertFight", "upsertEvent",
-                    "setMyAvatar", "clearMyAvatar"];
+                    "setMyAvatar", "clearMyAvatar", "renameMember"];
     const db = Object.create(supa);
     // 美食会の扱いの経緯：11/11「一般ランキングにハメ太郎はいてもいい」→11/24「インナーで誰からも見られない形」（一般には隠す）
     // →12/23「メインサイトでは別名で出す」（下の PUBLIC_ALIAS）。名前の付け替えは画面ごとにやると漏れるので、読み取りの入口で一括
