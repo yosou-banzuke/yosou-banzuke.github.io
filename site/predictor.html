@@ -152,6 +152,10 @@ body { padding-bottom: 40px; }
 .me-ico-btns .me-btn { padding:10px 14px; }
 .me-ico-note { margin-top:8px; font-size:11.5px; line-height:1.6; color:#8a8a96; }
 .me-link { background:none; border:1px solid #3a3a44; border-radius:8px; padding:10px 14px; color:#e4e4ea; font:700 13px/1 "Noto Sans JP",sans-serif; cursor:pointer; }
+.me-grps { margin: 18px auto 0; max-width: 420px; }
+.me-grps h2 { font-size: 15px; margin: 0 0 8px; }
+.me-grp { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #15151a; border-left: 4px solid #e60012; margin-bottom: 6px; font-size: 16px; }
+.me-grp b { font-size: 20px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -301,6 +305,7 @@ async function load() {
     window.shareButton(share, location.href, "この成績カードをポスト") +
     ` <a href="ranking.html${canFollow && RankLists.isFollowing(id) ? "?who=follow" : ""}" id="to-rank">ランキングへ</a>`;
   if (canFollow) paintFollow();
+  if (id === getMemberId()) groupRanks(id).catch(e => console.warn("[group]", e));
 
   // 明細
   const vids = C.event_videos || {};
@@ -318,6 +323,29 @@ async function load() {
       ${rows}${vs ? `<div class="cr-vids">${e.live ? "" : "出典："}${vs}</div>` : ""}</details>`;
   }).join("") + `<p class="cr-note">※ 同じ試合を複数の動画で予想している場合は、投稿日が新しい方を採用。ドロー・無効試合・キック等のMMA以外は採点外。
     「サイト」印の大会は当サイト掲載の予想（技名ピタリの採点はランキング側の基準）。</p>`;
+}
+// 自分が入っているグループの順位（12/30 Gaku「グループは投稿画像にはいらない。自分のページで見れてればいい」「今大会で十分」）。
+// 自分のブラウザで、グループを作ってある時だけ。結果が入っている一番新しい大会の成績で並べる（数え方はランキングのページの「直近」と同じ）
+async function groupRanks(id) {
+  const gs = window.RankLists.load().lists.filter(l => l.m.includes(id) && l.m.length > 1);
+  if (!gs.length) return;
+  const [MB, F, E] = await Promise.all([DB.listMembers(), DB.listFights(), DB.listEvents()]);
+  const done = new Set(F.filter(f => f.winner_id || f.result_method).map(f => f.event_id));
+  const ev = E.filter(e => done.has(e.id)).sort((a, b) => String(b.event_date).localeCompare(String(a.event_date)))[0];
+  if (!ev) return;
+  const fs = F.filter(f => f.event_id === ev.id);
+  const ps = await DB.listPredictions({ fightIds: fs.map(f => f.id) });
+  const same = (a, b) => a.hits === b.hits && a.decided === b.decided;
+  const out = gs.map(l => {
+    const rows = window.computeLeaderboard(MB.filter(m => l.m.includes(m.id)), fs, ps, { scope: "event" })
+      .filter(r => window.isRanked(r, "event") && r.answered > 0);
+    const i = rows.findIndex(r => r.member.id === id);
+    return `<div class="me-grp"><span>${esc(l.name)}</span><b>${i >= 0 ? `${window.rankOf(rows, i, same)}位` : "ランク外"}</b></div>`;
+  });
+  const box = document.createElement("div");
+  box.className = "me-grps";
+  box.innerHTML = `<h2>グループの順位（${esc(String(ev.name || "").split(" ")[0])}）</h2>${out.join("")}`;
+  document.getElementById("acts").after(box);
 }
 // ---------- 自分のページ（11/18） ----------
 // 自分のブラウザで開いた時だけ。状態は4つ：美食会／持ち主でない／パスワードあり／パスワードなし

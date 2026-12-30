@@ -122,7 +122,7 @@ body.has-shot .pk-wrap { display:none; }
 <script src="js/demo-data.js?v=20261230170720"></script>
 <script src="js/api.js?v=20261230170720"></script>
 <script src="js/app.js?v=20261230234034"></script>
-<script src="js/share_card.js?v=20261230170720"></script>
+<script src="js/share_card.js?v=20261230235132"></script>
 <script src="js/glyph_fit.js?v=20261230170720"></script>
 <script>
 // 決着の表示ラベル（結果側）。fights.result_method は KO / SUB / DEC / DRAW / NC。
@@ -187,7 +187,7 @@ async function load() {
     if (f.cancelled) mk = `<span class="pk-cxl">中止</span>`;
     else if (s2 && s2.counted) {
       decided++; if (s2.winnerHit) hits++; if (s2.pitari) pitari++;
-      mk = s2.pitari ? `<span class="pk-mk pit">ピタリ</span>`
+      mk = s2.pitari ? `<span class="pk-mk pit">ピタリ🎯</span>`
         : s2.winnerHit ? `<span class="pk-mk hit">○</span>` : `<span class="pk-mk miss">✕</span>`;
       const rl = [RES_LABEL[f.result_method] || "", (f.result_method !== "DEC" && f.result_round) ? `${f.result_round}R` : ""].filter(Boolean).join(" ");
       if (rl) real = esc(rl);   // 外れ＝相手の勝ちなので、勝者名は出さず決着だけ
@@ -224,7 +224,7 @@ async function load() {
     ? `<div class="pk-ring">${ring(rate)}<div class="val"><b>${Math.round(rate * 100)}%</b><small>的中率</small></div></div>`
     : `<div class="pk-ring">${ring(0)}<div class="val"><b>${preds.length}</b><small>試合予想</small></div></div>`;
   const tally = decided
-    ? `<div class="pk-tally"><span class="t-hit">○ ${hits}</span><span class="t-miss">✕ ${decided - hits}</span>${pitari ? `<span class="t-pit">ピタリ ${pitari}</span>` : ""}<span class="t-n">${decided}試合決着</span></div>`
+    ? `<div class="pk-tally"><span class="t-hit">○ ${hits}</span><span class="t-miss">✕ ${decided - hits}</span>${pitari ? `<span class="t-pit">ピタリ🎯 ${pitari}</span>` : ""}<span class="t-n">${decided}試合決着</span></div>`
     // 12/23：予想した数は左の丸の中に出ているので、ここでは繰り返さない（前は「0 試合予想」「0試合を予想」が並んだ）
     : (daysToEvent(ev) > 0 ? `<div class="pk-tally"><span class="t-n">決戦まで${daysToEvent(ev)}日</span></div>` : "");
 
@@ -288,22 +288,49 @@ async function makeShot(o) {
       const i = rows.findIndex(r => r.member.id === o.me.id);
       return { name, total: rows.length, pos: i >= 0 ? window.rankOf(rows, i, same) : null };
     };
-    const out = [place("全体ランキング", null)];
-    // グループ：美食会（3人のブラウザで3人のカードを作る時だけ＝一般の人の画面に美食会は出さない・11/11）、
-    // それ以外はこの端末に保存したグループ（ランキングの「＋ グループを作る」）のうち、本人が入っている最初のもの
-    const grp = window.isBishokuViewer() && window.BISHOKU.includes(o.me.id)
-      ? { name: "美食会", m: window.BISHOKU }
-      : (window.RankLists ? window.RankLists.load().lists : []).find(l => l.m.includes(o.me.id) && l.m.length > 1);
-    if (grp) out.push(place(`グループ「${grp.name}」`, grp.m));   // 呼び名はランキングの「＋ グループを作る」と同じ（12/23 Gaku「名前を統一」）
-    return out;
+    // グループの順位は投稿画像に出さない（12/30 Gaku「グループは投稿画像にはいらない。自分のページで見れてればいい」）
+    return [place("全体ランキング", null)];
   };
+  // 12/30 Gaku「インフルエンサーとの比較も入れて」：この大会の的中率だけで比べる（数え方・規定数はランキングのページと同じ）。
+  // 顔を出す3人は人ごとに違う（12/30 Gaku「自分より高い人と低い人も入れたい」）：勝った相手2人（通算ランキングが上の人から＝「あの人に勝った」と自慢できる）と、自分のすぐ上の1人。
+  // 足りない時は 同率→勝った相手→上の近い人 の順に埋めて3人。この大会で規定数に届いた人だけ
+  const nearThree = (rows, mine, by) => {
+    const E = 1e-9, d = r => r.hits / r.decided - mine;
+    const up = rows.filter(r => d(r) > E).sort((a, b) => Math.abs(d(a) - d(b)) < E ? by(a) - by(b) : d(a) - d(b));
+    const low = rows.filter(r => d(r) < -E).sort((a, b) => by(a) - by(b)), tie = rows.filter(r => Math.abs(d(r)) <= E).sort((a, b) => by(a) - by(b));
+    const pick = [...up.slice(0, 1), ...low.slice(0, 2)];
+    for (const r of [...tie, ...low, ...up]) if (pick.length < 3 && !pick.includes(r)) pick.push(r);
+    return pick.sort((a, b) => { const x = d(b) - d(a); return Math.abs(x) < E ? by(a) - by(b) : x; });
+  };
+  const versus = async () => {
+    if (!o.decided || !window.computeLeaderboard) return null;
+    const pool = o.members.filter(m => !window.RANK_HIDDEN.includes(m.id) && m.id !== o.me.id && /^m_yt_/.test(m.id));
+    const rows = window.computeLeaderboard(pool, o.fights, o.allPreds, { scope: "event" });
+    const yt = rows.filter(r => window.isRanked(r, "event") && r.answered > 0);
+    if (!yt.length) return null;
+    const order = {};
+    try {
+      const [F, RETRO] = await Promise.all([DB.listFights(), window.loadRetro()]);
+      const done = new Set(F.filter(f => f.winner_id || f.result_method).map(f => f.event_id));
+      const fAll = F.filter(f => done.has(f.event_id)), ids = new Set(fAll.map(f => f.id));
+      const pAll = (await DB.listPredictions({})).filter(p => ids.has(p.fight_id));
+      window.computeLeaderboard(yt.map(r => r.member), fAll, pAll, { scope: "career", extra: window.retroExtra(RETRO, fAll, pAll) })
+        .forEach((r, i) => { order[r.member.id] = i; });
+    } catch (e) { console.warn("通算の順を読めませんでした（この大会の順で出します）", e); }
+    const by = r => order[r.member.id] ?? 99;
+    const list = nearThree(yt, o.hits / o.decided, by).map(r => ({ id: r.member.id, name: r.member.name,
+      color: r.member.color, avatar: window.AVATARS[r.member.id] || null, rate: (r.hits / r.decided * 100).toFixed(1) }));
+    return { list };
+  };
+  let VS = null;
+  try { VS = await versus(); } catch (e) { console.warn("インフルエンサーとの比較を出せませんでした", e); }
   const build = async (withOthers) => {
     const others = withOthers ? o.others : [];
     const cv = await ShareCard.render({
       event: { name: o.ev.name, date: fmtDate(o.ev.event_date) }, member,
       count: o.count, decided: o.decided, hits: o.hits, pitari: o.pitari, source: o.source, sourceShort: o.sourceShort,
       others, legend: others.length ? `小さい丸＝YouTuber ${others.length}人の予想（動画の発言から・出典はサイトに）` : "",
-      ranks: places(),
+      ranks: places(), compare: VS,
       rows: o.rows.map(r => ({ ...r, crowd: withOthers ? r.crowd : [] })),
     });
     return ShareCard.toBlob(cv);
@@ -349,7 +376,7 @@ async function makeShot(o) {
   const call = tn && (tp.fid === mainId ? `メインは${tn}の勝ちと予想。` : `${tp.names.join(" vs ")}は${tn}の勝ちと予想。`);
   const text = !o.decided && mine && call
     ? `${head}、${call}\n${o.count > 1 ? `全部で${o.count}試合を予想した。\n` : ""}#予想番付 ${tag}`
-    : `${mine ? "" : `${o.me.name}さんの`}${head}の${o.decided ? `勝敗予想、${o.decided}試合中${o.hits}試合的中。` : "勝敗予想、こうなりました。"}\n#予想番付 ${tag}`;
+    : `${mine ? "" : `${o.me.name}さんの`}${head}の${o.decided ? `勝敗予想、${o.decided}試合中${o.hits}試合的中。${o.pitari ? `\nピタリ🎯 ${o.pitari}試合（技もラウンドも的中）` : ""}` : "勝敗予想、こうなりました。"}\n#予想番付 ${tag}`;
   const coarse = matchMedia("(pointer: coarse)").matches;
   const canFile = coarse && navigator.canShare && navigator.canShare({ files: [file] });
   const save = () => { const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };
