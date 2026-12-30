@@ -3,7 +3,7 @@
  "name": "秋元強真",
  "color": "#6c5ce7",
  "channel": "秋元強真 Kyoma Akimoto",
- "generated": "2026-12-23",
+ "generated": "2026-12-30",
  "videos": 25,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
@@ -140,19 +140,6 @@
   {
    "event": "RIZIN LANDMARK 10",
    "date": "2024-11-17",
-   "no": 2,
-   "f1": "アランヤマニハ",
-   "f2": "山本聖悟",
-   "pick": "山本聖悟",
-   "pick_method": "KO",
-   "winner": "アランヤマニハ",
-   "method": "SUB",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK 10",
-   "date": "2024-11-17",
    "no": 6,
    "f1": "伊藤裕樹",
    "f2": "イ・ジョンヒョン",
@@ -250,32 +237,6 @@
    "pick": "エドポロキング",
    "pick_method": "KO",
    "winner": "エドポロキング",
-   "method": "KO",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.49",
-   "date": "2024-12-31",
-   "no": 3,
-   "f1": "武田光司",
-   "f2": "新居すぐる",
-   "pick": "新居すぐる",
-   "pick_method": "一本",
-   "winner": "武田光司",
-   "method": "DEC",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.49",
-   "date": "2024-12-31",
-   "no": 4,
-   "f1": "冨澤大智",
-   "f2": "三浦孝太",
-   "pick": "冨澤大智",
-   "pick_method": "KO",
-   "winner": "冨澤大智",
    "method": "KO",
    "hit": true,
    "how": true

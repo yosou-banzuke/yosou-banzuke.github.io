@@ -3,7 +3,7 @@
  "name": "矢地祐介",
  "color": "#4682b4",
  "channel": "Yusuke Yachi",
- "generated": "2026-12-23",
+ "generated": "2026-12-30",
  "videos": 42,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
@@ -1297,19 +1297,6 @@
   {
    "event": "RIZIN LANDMARK 11",
    "date": "2025-06-14",
-   "no": 14,
-   "f1": "堀江圭功",
-   "f2": "西川大和",
-   "pick": "堀江圭功",
-   "pick_method": "不明",
-   "winner": "堀江圭功",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK 11",
-   "date": "2025-06-14",
    "no": 15,
    "f1": "ヴガール・ケラモフ",
    "f2": "木村柊也",
@@ -1410,19 +1397,6 @@
    "method": "DEC",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN LANDMARK 13",
-   "date": "2026-04-12",
-   "no": 12,
-   "f1": "ラジャブアリ・シェイドゥラエフ",
-   "f2": "久保優太",
-   "pick": "ラジャブアリ・シェイドゥラエフ",
-   "pick_method": "不明",
-   "winner": "ラジャブアリ・シェイドゥラエフ",
-   "method": "KO",
-   "hit": true,
-   "how": false
   },
   {
    "event": "超RIZIN.5 浪速の超復活祭り",

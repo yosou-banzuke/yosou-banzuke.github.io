@@ -3,8 +3,8 @@
  "name": "金原正徳",
  "color": "#911eb4",
  "channel": "Kanehara Masanori no kinchanTV",
- "generated": "2026-12-23",
- "videos": 67,
+ "generated": "2026-12-30",
+ "videos": 62,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -140,45 +140,6 @@
   {
    "event": "RIZIN.26",
    "date": "2020-12-31",
-   "no": 8,
-   "f1": "萩原京平",
-   "f2": "平本蓮",
-   "pick": "平本蓮",
-   "pick_method": "KO",
-   "winner": "萩原京平",
-   "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.26",
-   "date": "2020-12-31",
-   "no": 9,
-   "f1": "カイル・アグォン",
-   "f2": "クレベル・コイケ",
-   "pick": "クレベル・コイケ",
-   "pick_method": "一本",
-   "winner": "クレベル・コイケ",
-   "method": "SUB",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.26",
-   "date": "2020-12-31",
-   "no": 10,
-   "f1": "元谷友貴",
-   "f2": "井上直樹",
-   "pick": "井上直樹",
-   "pick_method": "一本",
-   "winner": "井上直樹",
-   "method": "SUB",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.26",
-   "date": "2020-12-31",
    "no": 11,
    "f1": "浜崎朱加",
    "f2": "山本美憂",
@@ -192,28 +153,15 @@
   {
    "event": "RIZIN.26",
    "date": "2020-12-31",
-   "no": 13,
-   "f1": "朝倉未来",
-   "f2": "弥益ドミネーター聡志",
-   "pick": "朝倉未来",
-   "pick_method": "KO",
-   "winner": "朝倉未来",
-   "method": "KO",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.26",
-   "date": "2020-12-31",
    "no": 15,
    "f1": "朝倉海",
    "f2": "堀口恭司",
    "pick": "堀口恭司",
-   "pick_method": "不明",
+   "pick_method": "KO",
    "winner": "堀口恭司",
    "method": "KO",
    "hit": true,
-   "how": false
+   "how": true
   },
   {
    "event": "RIZIN.28",
@@ -348,19 +296,6 @@
   {
    "event": "RIZIN.30",
    "date": "2021-09-19",
-   "no": 2,
-   "f1": "昇侍",
-   "f2": "鈴木千裕",
-   "pick": "昇侍",
-   "pick_method": "不明",
-   "winner": "昇侍",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
    "no": 3,
    "f1": "太田忍",
    "f2": "久保優太",
@@ -369,19 +304,6 @@
    "winner": "太田忍",
    "method": "DEC",
    "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
-   "no": 4,
-   "f1": "佐々木憂流迦",
-   "f2": "堀江圭功",
-   "pick": "堀江圭功",
-   "pick_method": "不明",
-   "winner": "堀江圭功",
-   "method": "DEC",
-   "hit": true,
    "how": false
   },
   {
@@ -439,19 +361,6 @@
   {
    "event": "RIZIN LANDMARK vol.1",
    "date": "2021-10-02",
-   "no": 2,
-   "f1": "今成正和",
-   "f2": "春日井たけし",
-   "pick": "春日井たけし",
-   "pick_method": "不明",
-   "winner": "今成正和",
-   "method": "SUB",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK vol.1",
-   "date": "2021-10-02",
    "no": 4,
    "f1": "朝倉未来",
    "f2": "萩原京平",
@@ -487,19 +396,6 @@
    "method": "DEC",
    "hit": true,
    "how": false
-  },
-  {
-   "event": "RIZIN TRIGGER 1st",
-   "date": "2021-11-28",
-   "no": 14,
-   "f1": "昇侍",
-   "f2": "萩原京平",
-   "pick": "萩原京平",
-   "pick_method": "KO",
-   "winner": "萩原京平",
-   "method": "KO",
-   "hit": true,
-   "how": true
   },
   {
    "event": "RIZIN.33",
@@ -595,19 +491,6 @@
   {
    "event": "RIZIN.34",
    "date": "2022-03-20",
-   "no": 9,
-   "f1": "アランヤマニハ",
-   "f2": "手塚基伸",
-   "pick": "手塚基伸",
-   "pick_method": "判定",
-   "winner": "アランヤマニハ",
-   "method": "SUB",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.34",
-   "date": "2022-03-20",
    "no": 13,
    "f1": "ストラッサー起一",
    "f2": "阿部大治",
@@ -616,19 +499,6 @@
    "winner": "阿部大治",
    "method": "DEC",
    "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.34",
-   "date": "2022-03-20",
-   "no": 16,
-   "f1": "弥益ドミネーター聡志",
-   "f2": "萩原京平",
-   "pick": "弥益ドミネーター聡志",
-   "pick_method": "判定",
-   "winner": "弥益ドミネーター聡志",
-   "method": "SUB",
-   "hit": true,
    "how": false
   },
   {
@@ -660,19 +530,6 @@
   {
    "event": "RIZIN LANDMARK vol.3",
    "date": "2022-05-05",
-   "no": 4,
-   "f1": "倉本一真",
-   "f2": "魚井フルスイング",
-   "pick": "倉本一真",
-   "pick_method": "不明",
-   "winner": "倉本一真",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK vol.3",
-   "date": "2022-05-05",
    "no": 5,
    "f1": "クレベル・コイケ",
    "f2": "萩原京平",
@@ -699,19 +556,6 @@
   {
    "event": "RIZIN.37",
    "date": "2022-07-31",
-   "no": 10,
-   "f1": "浅倉カンナ",
-   "f2": "パク・シウ",
-   "pick": "浅倉カンナ",
-   "pick_method": "不明",
-   "winner": "パク・シウ",
-   "method": "DEC",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.37",
-   "date": "2022-07-31",
    "no": 12,
    "f1": "所英男",
    "f2": "神龍誠",
@@ -731,19 +575,6 @@
    "pick": "浜崎朱加",
    "pick_method": "不明",
    "winner": "浜崎朱加",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.39",
-   "date": "2022-10-23",
-   "no": 5,
-   "f1": "芦田崇宏",
-   "f2": "中田大貴",
-   "pick": "芦田崇宏",
-   "pick_method": "不明",
-   "winner": "芦田崇宏",
    "method": "DEC",
    "hit": true,
    "how": false
@@ -816,19 +647,6 @@
   {
    "event": "RIZIN LANDMARK 5",
    "date": "2023-04-29",
-   "no": 1,
-   "f1": "雑賀達也",
-   "f2": "アリ・アブドゥルカリコフ",
-   "pick": "アリ・アブドゥルカリコフ",
-   "pick_method": "不明",
-   "winner": "アリ・アブドゥルカリコフ",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK 5",
-   "date": "2023-04-29",
    "no": 2,
    "f1": "金原正徳",
    "f2": "山本空良",
@@ -837,6 +655,19 @@
    "winner": "金原正徳",
    "method": "DEC",
    "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 3,
+   "f1": "スダリオ剛",
+   "f2": "ロッキー・マルティネス",
+   "pick": "ロッキー・マルティネス",
+   "pick_method": "不明",
+   "winner": "スダリオ剛",
+   "method": "DEC",
+   "hit": false,
    "how": false
   },
   {
@@ -1024,19 +855,6 @@
   {
    "event": "RIZIN LANDMARK 6",
    "date": "2023-10-01",
-   "no": 6,
-   "f1": "渡辺彩華",
-   "f2": "万智",
-   "pick": "渡辺彩華",
-   "pick_method": "KO",
-   "winner": "万智",
-   "method": "DEC",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK 6",
-   "date": "2023-10-01",
    "no": 7,
    "f1": "イゴール・タナベ",
    "f2": "ANIMAL☆KOJI",
@@ -1046,19 +864,6 @@
    "method": "SUB",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN LANDMARK 6",
-   "date": "2023-10-01",
-   "no": 12,
-   "f1": "太田忍",
-   "f2": "佐藤将光",
-   "pick": "佐藤将光",
-   "pick_method": "不明",
-   "winner": "佐藤将光",
-   "method": "DEC",
-   "hit": true,
-   "how": false
   },
   {
    "event": "RIZIN LANDMARK 6",
@@ -1095,19 +900,6 @@
    "pick": "新居すぐる",
    "pick_method": "一本",
    "winner": "新居すぐる",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.45",
-   "date": "2023-12-31",
-   "no": 6,
-   "f1": "新井丈",
-   "f2": "ヒロヤ",
-   "pick": "ヒロヤ",
-   "pick_method": "不明",
-   "winner": "ヒロヤ",
    "method": "KO",
    "hit": true,
    "how": false
@@ -1217,19 +1009,6 @@
    "how": false
   },
   {
-   "event": "RIZIN.47",
-   "date": "2024-06-09",
-   "no": 8,
-   "f1": "クレベル・コイケ",
-   "f2": "フアン・アーチュレッタ",
-   "pick": "フアン・アーチュレッタ",
-   "pick_method": "判定",
-   "winner": "クレベル・コイケ",
-   "method": "SUB",
-   "hit": false,
-   "how": false
-  },
-  {
    "event": "超RIZIN.3",
    "date": "2024-07-28",
    "no": 4,
@@ -1318,19 +1097,6 @@
    "winner": "ホセ・トーレス",
    "method": "DEC",
    "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.49",
-   "date": "2024-12-31",
-   "no": 9,
-   "f1": "久保優太",
-   "f2": "ラジャブアリ・シェイドゥラエフ",
-   "pick": "ラジャブアリ・シェイドゥラエフ",
-   "pick_method": "不明",
-   "winner": "ラジャブアリ・シェイドゥラエフ",
-   "method": "KO",
-   "hit": true,
    "how": false
   },
   {
@@ -1461,19 +1227,6 @@
    "winner": "神龍誠",
    "method": "SUB",
    "hit": true,
-   "how": false
-  },
-  {
-   "event": "超RIZIN.4 真夏の喧嘩祭り",
-   "date": "2025-07-27",
-   "no": 13,
-   "f1": "金原正徳",
-   "f2": "YA-MAN",
-   "pick": "金原正徳",
-   "pick_method": "不明",
-   "winner": "YA-MAN",
-   "method": "KO",
-   "hit": false,
    "how": false
   },
   {
@@ -1722,32 +1475,6 @@
    "method": "KO",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN LANDMARK 13",
-   "date": "2026-04-12",
-   "no": 3,
-   "f1": "ヌルハン・ズマガジー",
-   "f2": "天弥",
-   "pick": "ヌルハン・ズマガジー",
-   "pick_method": "KO",
-   "winner": "ヌルハン・ズマガジー",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN LANDMARK 13",
-   "date": "2026-04-12",
-   "no": 4,
-   "f1": "摩嶋一整",
-   "f2": "ジェームズ・ギャラガー",
-   "pick": "摩嶋一整",
-   "pick_method": "不明",
-   "winner": "摩嶋一整",
-   "method": "SUB",
-   "hit": true,
-   "how": false
   },
   {
    "event": "RIZIN LANDMARK 13",
@@ -2030,21 +1757,6 @@
    "how": false,
    "portal_event": "ev_lm17",
    "portal_fight": "r55_11"
-  },
-  {
-   "event": "RIZIN.55",
-   "date": "2026-11-08",
-   "no": 13,
-   "f1": "神龍誠",
-   "f2": "トニー・ララミー",
-   "pick": "神龍誠",
-   "pick_method": "判定",
-   "winner": "トニー・ララミー",
-   "method": "DEC",
-   "hit": false,
-   "how": false,
-   "portal_event": "ev_lm17",
-   "portal_fight": "r55_10"
   }
  ],
  "event_videos": {
@@ -2061,7 +1773,6 @@
    "https://www.youtube.com/watch?v=mXHhxQcLP2A"
   ],
   "RIZIN.26": [
-   "https://www.youtube.com/watch?v=3I42geOLzio",
    "https://www.youtube.com/watch?v=TIXATSz2RNg"
   ],
   "RIZIN.28": [
@@ -2135,14 +1846,10 @@
   ],
   "RIZIN.45": [
    "https://www.youtube.com/watch?v=4EWpyFfdyI4",
-   "https://www.youtube.com/watch?v=PfIp8nCswtg",
    "https://www.youtube.com/watch?v=hoU9Nk4nkqs"
   ],
   "RIZIN LANDMARK 9": [
    "https://www.youtube.com/watch?v=vx4iyBfEYPQ"
-  ],
-  "RIZIN.47": [
-   "https://www.youtube.com/watch?v=V4-AtP3OHpc"
   ],
   "超RIZIN.3": [
    "https://www.youtube.com/watch?v=UkaIo5Gq2uw"
@@ -2151,7 +1858,6 @@
    "https://www.youtube.com/watch?v=O6BleIazFfI"
   ],
   "RIZIN LANDMARK 10": [
-   "https://www.youtube.com/watch?v=oAI_9MDmLn0",
    "https://www.youtube.com/watch?v=z2weLjk4q9A"
   ],
   "RIZIN.49": [
@@ -2187,8 +1893,7 @@
    "https://www.youtube.com/watch?v=lRu5CVJBqFI"
   ],
   "RIZIN LANDMARK 13": [
-   "https://www.youtube.com/watch?v=k38XHpVPVGU",
-   "https://www.youtube.com/watch?v=nn4MZKDA_6A"
+   "https://www.youtube.com/watch?v=k38XHpVPVGU"
   ],
   "RIZIN.53": [
    "https://www.youtube.com/watch?v=zYvCCEo3hRo"

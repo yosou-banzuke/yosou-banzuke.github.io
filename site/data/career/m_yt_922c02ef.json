@@ -3,8 +3,8 @@
  "name": "ジョビン",
  "color": "#00cec9",
  "channel": "ジョビンチャンネル",
- "generated": "2026-12-23",
- "videos": 101,
+ "generated": "2026-12-30",
+ "videos": 100,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -2047,19 +2047,6 @@
    "method": "KO",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "超RIZIN",
-   "date": "2022-09-25",
-   "no": 1,
-   "f1": "三浦孝太",
-   "f2": "ブンチュアイ・ポーンスーンヌーン",
-   "pick": "三浦孝太",
-   "pick_method": "KO",
-   "winner": "三浦孝太",
-   "method": "SUB",
-   "hit": true,
-   "how": false
   },
   {
    "event": "RIZIN.38",
@@ -7545,9 +7532,6 @@
   ],
   "RIZIN.38": [
    "https://www.youtube.com/watch?v=Dh3dJk01qao"
-  ],
-  "超RIZIN": [
-   "https://www.youtube.com/watch?v=bH5APakp0dU"
   ],
   "RIZIN.39": [
    "https://www.youtube.com/watch?v=mQlJd8pFgSI"

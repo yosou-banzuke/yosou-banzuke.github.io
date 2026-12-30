@@ -3,8 +3,8 @@
  "name": "クレベル・コイケ",
  "color": "#8fbc8f",
  "channel": "Kleber Koikeクレベル コイケ",
- "generated": "2026-12-23",
- "videos": 27,
+ "generated": "2026-12-30",
+ "videos": 26,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -350,7 +350,7 @@
    "date": "2023-04-29",
    "no": 3,
    "f1": "スダリオ剛",
-   "f2": "×",
+   "f2": "ロッキー・マルティネス",
    "pick": "スダリオ剛",
    "pick_method": "不明",
    "winner": "スダリオ剛",
@@ -534,7 +534,7 @@
    "f1": "ホベルト・サトシ・ソウザ",
    "f2": "スパイク・カーライル",
    "pick": "ホベルト・サトシ・ソウザ",
-   "pick_method": "不明",
+   "pick_method": "一本",
    "winner": "ホベルト・サトシ・ソウザ",
    "method": "DEC",
    "hit": true,
@@ -1395,7 +1395,6 @@
    "https://www.youtube.com/watch?v=VS6FgNHJrTM"
   ],
   "RIZIN.42": [
-   "https://www.youtube.com/watch?v=qZzRbNjZlM4",
    "https://www.youtube.com/watch?v=vwV7jjMmJZI"
   ],
   "超RIZIN.2": [

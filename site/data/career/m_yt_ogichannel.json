@@ -3,23 +3,10 @@
  "name": "扇久保博正",
  "color": "#0984e3",
  "channel": "扇久保博正 おぎちゃんねる。",
- "generated": "2026-12-23",
- "videos": 151,
+ "generated": "2026-12-30",
+ "videos": 147,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
-  {
-   "event": "RIZIN.25",
-   "date": "2020-11-21",
-   "no": 7,
-   "f1": "竿本樹生",
-   "f2": "北方大地",
-   "pick": "竿本樹生",
-   "pick_method": "判定",
-   "winner": "竿本樹生",
-   "method": "DEC",
-   "hit": true,
-   "how": true
-  },
   {
    "event": "RIZIN.25",
    "date": "2020-11-21",
@@ -205,64 +192,12 @@
   {
    "event": "RIZIN.30",
    "date": "2021-09-19",
-   "no": 2,
-   "f1": "昇侍",
-   "f2": "鈴木千裕",
-   "pick": "鈴木千裕",
-   "pick_method": "不明",
-   "winner": "昇侍",
-   "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
    "no": 3,
    "f1": "太田忍",
    "f2": "久保優太",
    "pick": "太田忍",
    "pick_method": "一本",
    "winner": "太田忍",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
-   "no": 4,
-   "f1": "佐々木憂流迦",
-   "f2": "堀江圭功",
-   "pick": "堀江圭功",
-   "pick_method": "不明",
-   "winner": "堀江圭功",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
-   "no": 5,
-   "f1": "武田光司",
-   "f2": "矢地祐介",
-   "pick": "矢地祐介",
-   "pick_method": "不明",
-   "winner": "矢地祐介",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.30",
-   "date": "2021-09-19",
-   "no": 6,
-   "f1": "浜崎朱加",
-   "f2": "藤野恵実",
-   "pick": "浜崎朱加",
-   "pick_method": "不明",
-   "winner": "浜崎朱加",
    "method": "DEC",
    "hit": true,
    "how": false
@@ -465,19 +400,6 @@
   {
    "event": "RIZIN.33",
    "date": "2021-12-31",
-   "no": 1,
-   "f1": "三浦孝太",
-   "f2": "YUSHI",
-   "pick": "三浦孝太",
-   "pick_method": "不明",
-   "winner": "三浦孝太",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.33",
-   "date": "2021-12-31",
    "no": 2,
    "f1": "朝倉海",
    "f2": "瀧澤謙太",
@@ -491,53 +413,14 @@
   {
    "event": "RIZIN.33",
    "date": "2021-12-31",
-   "no": 3,
-   "f1": "扇久保博正",
-   "f2": "井上直樹",
-   "pick": "扇久保博正",
-   "pick_method": "不明",
-   "winner": "扇久保博正",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.33",
-   "date": "2021-12-31",
-   "no": 5,
-   "f1": "祖根寿麻",
-   "f2": "太田忍",
-   "pick": "祖根寿麻",
-   "pick_method": "不明",
-   "winner": "太田忍",
-   "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.33",
-   "date": "2021-12-31",
-   "no": 8,
-   "f1": "萩原京平",
-   "f2": "鈴木博昭",
-   "pick": "萩原京平",
-   "pick_method": "不明",
-   "winner": "萩原京平",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.33",
-   "date": "2021-12-31",
    "no": 16,
    "f1": "朝倉海",
    "f2": "扇久保博正",
-   "pick": "朝倉海",
-   "pick_method": "KO",
+   "pick": "扇久保博正",
+   "pick_method": "一本",
    "winner": "扇久保博正",
    "method": "DEC",
-   "hit": false,
+   "hit": true,
    "how": false
   },
   {
@@ -576,19 +459,6 @@
    "pick_method": "一本",
    "winner": "弥益ドミネーター聡志",
    "method": "SUB",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN TRIGGER 3rd",
-   "date": "2022-04-16",
-   "no": 5,
-   "f1": "征矢貴",
-   "f2": "中務修良",
-   "pick": "征矢貴",
-   "pick_method": "KO",
-   "winner": "征矢貴",
-   "method": "KO",
    "hit": true,
    "how": true
   },
@@ -1026,7 +896,7 @@
    "date": "2023-04-29",
    "no": 3,
    "f1": "スダリオ剛",
-   "f2": "×",
+   "f2": "ロッキー・マルティネス",
    "pick": "スダリオ剛",
    "pick_method": "不明",
    "winner": "スダリオ剛",
@@ -3754,19 +3624,6 @@
   {
    "event": "RIZIN.51",
    "date": "2025-09-28",
-   "no": 11,
-   "f1": "元谷友貴",
-   "f2": "神龍誠",
-   "pick": "元谷友貴",
-   "pick_method": "不明",
-   "winner": "元谷友貴",
-   "method": "DEC",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.51",
-   "date": "2025-09-28",
    "no": 12,
    "f1": "扇久保博正",
    "f2": "アリベク・ガジャマトフ",
@@ -5297,7 +5154,6 @@
  ],
  "event_videos": {
   "RIZIN.25": [
-   "https://www.youtube.com/watch?v=Q8PEN35HeZU",
    "https://www.youtube.com/watch?v=lAS03xwp4sY"
   ],
   "RIZIN.26": [
@@ -5333,10 +5189,7 @@
    "https://www.youtube.com/watch?v=bJqrjCu0waw"
   ],
   "RIZIN.33": [
-   "https://www.youtube.com/watch?v=Hmy7_YEkydQ",
-   "https://www.youtube.com/watch?v=haavfnX8Ebs",
-   "https://www.youtube.com/watch?v=mcp4j36ydE4",
-   "https://www.youtube.com/watch?v=ogCyroQcxwE"
+   "https://www.youtube.com/watch?v=haavfnX8Ebs"
   ],
   "RIZIN TRIGGER 2nd": [
    "https://www.youtube.com/watch?v=fTkYWaP6Ebc"
