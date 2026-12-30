@@ -752,16 +752,17 @@ tr.top .lb-rate { color: var(--gold-hot); }
 :is(.pk-n, .pk-d) .psup.r { color: #ff5a67; } :is(.pk-n, .pk-d) .psup.b { color: #5aa0ff; }
 .pk-side.c2 :is(.pk-h, .pk-row, .pk-n, .pk-d) { flex-direction: row-reverse; }
 .pk-side.c2 :is(.pk-h, .pk-t) { text-align: right; }
-/* 11人目から：顔を重ねて並べる。押すと名前が開く */
-.pk-more { display: block; width: 100%; padding: 10px 0 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); text-align: inherit; cursor: pointer; }
-.pk-faces { display: flex; flex-wrap: wrap; padding-left: 8px; row-gap: 3px; }
+/* 11人目から：顔を重ねて並べる。下の「もっと見る」1つで左右とも名前が開く。開いている間は「たたむ」が画面の下についてくる */
+.pk-faces { display: flex; flex-wrap: wrap; padding: 10px 0 2px 8px; row-gap: 3px; border-top: 1px solid var(--line); }
 .pk-faces .pava { width: 24px; height: 24px; margin: 0 0 0 -8px; box-shadow: 0 0 0 2px var(--panel); }
-.pk-more b { display: block; margin-top: 8px; font: 700 20px/1 var(--num); }
-.pk-more b small { font: 700 11px/1 "Noto Sans JP", sans-serif; color: #c9c9d2; margin-left: 2px; }
-.pk-more b small::after { content: " ▾"; color: var(--muted); }
-.pk-side.c2 .pk-more { text-align: right; }
-.pk-side.c2 .pk-faces { flex-direction: row-reverse; padding: 0 8px 0 0; }
+.pk-side.c2 .pk-faces { flex-direction: row-reverse; padding: 10px 8px 2px 0; }
 .pk-side.c2 .pk-faces .pava { margin: 0 -8px 0 0; }
+.pk-rest, .pk.open .pk-faces { display: none; }
+.pk.open .pk-rest { display: block; }
+.pk-tg { display: block; width: 100%; min-height: 46px; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 14px/1 "Noto Sans JP", sans-serif; cursor: pointer; }
+.pk-tg::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pk.open + .pk-tg { position: sticky; bottom: 0; z-index: 3; }
+.pk.open + .pk-tg::after { margin-bottom: -1px; transform: rotate(-135deg); }
 /* 自分の行：側の色で塗り、外側の端に太い帯、名前の隣に「自分」の札 */
 .pk-row.me { background: color-mix(in srgb, var(--side) 34%, transparent); box-shadow: inset 4px 0 0 #fff; padding: 6px 4px 6px 10px; }
 .pk-side.c2 .pk-row.me { box-shadow: inset -4px 0 0 #fff; padding: 6px 10px 6px 4px; }
@@ -1386,6 +1387,8 @@ span.mav.tri > i { --k: 50cqw; position: relative; top: 7cqh; }
 .vb > .b { background: linear-gradient(270deg, #061328, #123a74 55%, #1f5fbf); padding-right: 8px; justify-content: flex-end;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .vb > .r + .b { margin-left: calc(var(--gap) - var(--cut)); }
+/* 予想が少ない側も必ず数字を出す（12/31 Gaku「エンゾのオッズも出てない」＝8%で消えていた）。数字が入る幅だけは確保する */
+.vb:not(.mini) > i { min-width: 40px; }
 /* 真ん中に薄く「ファン予想」（11/8は「ODDS」＝Gaku「見たら、あ、オッズかと分かる感じ」→ 12/23 Gaku「ODDS ファン予想にしよう」）。割合の数字は両端に寄るので真ん中は空いている */
 .vb { position: relative; }
 .vb:not(.mini)::after { content: "ファン予想"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
@@ -1495,6 +1498,8 @@ body.wiz-open { overflow: hidden; }
 .wiz-opts.list { gap: 8px; }
 .wiz-opts.list .wiz-opt { min-height: 46px; max-height: 84px; font-size: 19px; letter-spacing: .02em; line-height: 1.25; padding: 0 22px;
   word-break: keep-all; overflow-wrap: anywhere; }   /* 技の名前は「・」と「（」の所でだけ折る（語の途中で折らない） */
+.wiz-hint { margin: 0 14px 12px; text-align: left; font-weight: 700; font-size: 14px; color: #e9e9ee; }
+.wiz-hint small { display: block; margin-top: 3px; font-weight: 500; font-size: 12.5px; color: #b4b4be; }
 .wiz-grp { margin: 2px 14px 0; font: 900 12px/1 "Noto Sans JP", sans-serif; letter-spacing: .12em; color: var(--gold-hot); }
 .wiz-opts.grid .wiz-opt { min-height: 0; max-height: none; font-size: 14px; letter-spacing: 0; padding: 0 8px; line-height: 1.25;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }

@@ -2614,7 +2614,12 @@ window.DEMO_SEED = {
       birth_date: "2001-02-08", team: "ROOTS GYM", origin: "日本 大阪府",
       height_cm: 204, reach_cm: 217.5,
       rec_w: 4, rec_ko: 4, rec_sub: 0, rec_dec: 0, rec_l: 0, rec_d: 0,
-      history: [ { d: "2026.08", opp: "上田幹雄", r: "W", how: "2R 顔面への膝でTKO" } ],
+      history: [   // ja.wikipedia の戦績表（12/31 上田戦しか入っていなかったのを補完）
+        { d: "2026.08", opp: "上田幹雄", r: "W", how: "2R 顔面への膝でTKO" },
+        { d: "2025.03", opp: "酒井リョウ", r: "W", how: "2R TKO（パウンド）" },
+        { d: "2024.12", opp: "貴賢神", r: "W", how: "1R TKO（スタンドのパンチ連打）" },
+        { d: "2024.05", opp: "テリー・ワカンダ", r: "W", how: "1R TKO（パウンド）" },
+      ],
     },
     {
       id: "f_sudario",

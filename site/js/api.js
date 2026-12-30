@@ -92,7 +92,7 @@
       const ev = fight && db.events.find(e => e.id === fight.event_id);
       if (!ev) throw new Error("大会が見つかりません");
       if (!ev.no_deadline) {
-        if (ev.open_at && new Date(ev.open_at) > new Date()) throw new Error("予想は計量終了後に開始されます");
+        if (ev.open_at && new Date(ev.open_at) > new Date()) throw new Error("予想の受付はまだ始まっていません");
         if (new Date(ev.lock_at) <= new Date()) throw new Error("予想の締切を過ぎています");
       }
       const i = db.predictions.findIndex(p => p.member_id === pred.member_id && p.fight_id === pred.fight_id);

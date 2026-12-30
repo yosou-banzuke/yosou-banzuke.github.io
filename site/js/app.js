@@ -191,7 +191,7 @@
   //  - 久保優太：「久保はずそう」＝自分の勝敗予想はLANDMARK 15（2026-07）が最後で、以降は直前解説だけ
   // ★ランキングに載せる予想者（YouTuber・格闘家）は名簿で決める（Gaku 12/23「ランキングに載せる人と、各試合の勝敗に載せる人は分けて。
   // 裏で計測していいけど、ランキングに載せると情報量が多すぎる」）。名簿に無い動画の予想者は、ランキング（ランク外の一覧も）と
-  // フォローの候補に出さない。予想そのものは各試合の下（みんなの予想・割合）に残る。登録した一般の人と美食会はこれまでどおり。
+  // グループの候補に出さない。予想そのものは各試合の下（みんなの予想・割合）に残る。登録した一般の人と美食会はこれまでどおり。
   // 名簿＝Gakuが選んだ11人（12/23 ジョビン向け素材と同じ顔ぶれ）＋金原正徳（12/23「ランキングに組み込まないと」）＋伊澤星花（12/23）。北方・細川・久保優太・斎藤裕は載せない／格闘キャストは「また今度」（取り込みは済み・裏で計測・12/23）
   window.RANKED_YT = new Set([
     "m_yt_922c02ef", "m_yt_mmavoyagegi", "m_yt_b91a384d", "m_yt_ogichannel", "m_yt_yusukeyachi", "m_yt_shintaroishiwatari",
@@ -212,11 +212,12 @@
     return !!row.qualified || !!(row.member && window.ALWAYS_RANKED.includes(row.member.id));
   };
 
-  // ---------- 自分で選ぶランキング（フォロー＋マイランキング・2026-11-09） ----------
+  // ---------- 自分で選ぶランキング（グループ・2026-11-09） ----------
+  // 12/31 Gaku「フォロー機能いらない」＝画面からフォローを全部外した（端末に残っている follow の値は消さずに持っておくだけ）
   // Gaku 11/9「ランキングを載せられる人を自分で選べる仕組み。フォローの仕組み。自分だけのランキング他作れる。
   // 友達でもインフルエンサーでも…全く関係のないランキングも作る。初めは総合」。
-  // ・最初に開くのは今までどおり総合（全員）。フォロー中／自分で作った顔ぶれは選んだ時だけ
-  // ・フォロー中＝フォローした人＋自分（名前を選んでいれば）／マイランキング＝選んだ人だけ（自分を入れなくてよい）
+  // ・最初に開くのは今までどおり総合（全員）。自分で作った顔ぶれは選んだ時だけ
+  // ・グループ＝選んだ人だけ（自分を入れなくてよい）
   // ・保存はこの端末（localStorage）。顔ぶれはリンク（ranking.html?l=名前&m=id,id）にも入れるので、
   //   LINEで送ればどの端末でも同じ順位表が開き、Safariが7日でデータを消してもリンクから戻せる。
   //   名前に紐づけたDB保存は後回し（要SQL）
@@ -238,13 +239,6 @@
     },
     save(d) { try { localStorage.setItem(RL_KEY, JSON.stringify(d)); return true; } catch (e) { return false; } },
     cleanName(s) { return String(s || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20) || "マイグループ"; },
-    isFollowing(id) { return this.load().follow.includes(id); },
-    toggleFollow(id) {
-      const d = this.load(), i = d.follow.indexOf(id);
-      if (i >= 0) d.follow.splice(i, 1); else d.follow.push(id);
-      return this.save(d) ? i < 0 : null;   // true＝フォローした／false＝外した／null＝保存できない
-    },
-    setFollow(ids) { const d = this.load(); d.follow = uniq(ids.filter(idOk)).slice(0, this.MAX); return this.save(d); },
     // 新規は id を作って返す。保存できなければ null
     saveList(list) {
       const d = this.load();
@@ -534,7 +528,7 @@
     return `${age}歳（${b.getFullYear()}.${b.getMonth() + 1}.${b.getDate()}）`;
   };
 
-  // 大会の状態：before_open（計量前）→ open（受付中）→ locked（締切・結果待ち）→ finished（結果発表済み）
+  // 大会の状態：before_open（受付開始前。受付はカード発表から＝ふだんは open_at を入れない・12/31 Gaku）→ open（受付中）→ locked（締切・結果待ち）→ finished（結果発表済み）
   // no_deadline=true の大会は締切なし。常に受付中（オープンブック：みんなの予想も常時公開）
   window.eventPhase = (ev) => {
     if (ev.status === "finished") return "finished";
@@ -548,7 +542,7 @@
   // オープンブック＝受付中でも全員の予想を公開する（締切なし大会）
   window.isOpenBook = (ev) => !!ev.no_deadline && ev.status !== "finished";
   window.PHASE_LABEL = {
-    before_open: "計量終了後に予想開始",
+    before_open: "まもなく予想開始",
     open: "予想受付中",
     locked: "締切済み・試合待ち",
     finished: "結果発表",
