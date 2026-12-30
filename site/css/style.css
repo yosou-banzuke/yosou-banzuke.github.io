@@ -733,6 +733,7 @@ tr.top .lb-rate { color: var(--gold-hot); }
 .pk-side { --side: #c4111f; flex: 1 1 0; min-width: 0; }
 .pk-side.c2 { --side: #1f5fbf; }
 .pk-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; min-height: 26px; padding-bottom: 6px; border-bottom: 3px solid var(--side); }
+.pk.two .pk-h { min-height: 42px; }
 .pk-h b { min-width: 0; font-size: 13px; line-height: 1.25; }
 .pk-h b i { font-style: normal; margin: 0 4px; }
 .pk-h > span { flex: none; font: 700 17px/1 var(--num); }
@@ -746,11 +747,21 @@ tr.top .lb-rate { color: var(--gold-hot); }
 .pk-d { font-size: 11px; line-height: 1.4; color: var(--muted); }
 .pk-d > span:not(.psup):not(.ptier) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pk-d .ptier { flex: none; font-weight: 700; color: var(--gold-hot); }
-.pk-d .psup { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-.pk-d .psup .mega { width: 12px; height: 12px; fill: currentColor; vertical-align: -2px; margin-right: 2px; }
-.pk-d .psup.r { color: #ff5a67; } .pk-d .psup.b { color: #5aa0ff; }
+:is(.pk-n, .pk-d) .psup { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+:is(.pk-n, .pk-d) .psup .mega { width: 12px; height: 12px; fill: currentColor; vertical-align: -2px; margin-right: 2px; }
+:is(.pk-n, .pk-d) .psup.r { color: #ff5a67; } :is(.pk-n, .pk-d) .psup.b { color: #5aa0ff; }
 .pk-side.c2 :is(.pk-h, .pk-row, .pk-n, .pk-d) { flex-direction: row-reverse; }
 .pk-side.c2 :is(.pk-h, .pk-t) { text-align: right; }
+/* 11人目から：顔を重ねて並べる。押すと名前が開く */
+.pk-more { display: block; width: 100%; padding: 10px 0 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); text-align: inherit; cursor: pointer; }
+.pk-faces { display: flex; flex-wrap: wrap; padding-left: 8px; row-gap: 3px; }
+.pk-faces .pava { width: 24px; height: 24px; margin: 0 0 0 -8px; box-shadow: 0 0 0 2px var(--panel); }
+.pk-more b { display: block; margin-top: 8px; font: 700 20px/1 var(--num); }
+.pk-more b small { font: 700 11px/1 "Noto Sans JP", sans-serif; color: #c9c9d2; margin-left: 2px; }
+.pk-more b small::after { content: " ▾"; color: var(--muted); }
+.pk-side.c2 .pk-more { text-align: right; }
+.pk-side.c2 .pk-faces { flex-direction: row-reverse; padding: 0 8px 0 0; }
+.pk-side.c2 .pk-faces .pava { margin: 0 -8px 0 0; }
 /* 自分の行：側の色で塗り、外側の端に太い帯、名前の隣に「自分」の札 */
 .pk-row.me { background: color-mix(in srgb, var(--side) 34%, transparent); box-shadow: inset 4px 0 0 #fff; padding: 6px 4px 6px 10px; }
 .pk-side.c2 .pk-row.me { box-shadow: inset -4px 0 0 #fff; padding: 6px 10px 6px 4px; }

@@ -353,10 +353,12 @@ function picksRows(f) {
     // 応援が予想と同じ側なら印だけ、逆の側なら選手名も添える
     const tag = sup ? `<span class="psup ${sup.fighter_id === f.fighter1_id ? "r" : "b"}">${MEGA}${sup.fighter_id === fid ? "" : fnm(FMAP[sup.fighter_id]?.name)}</span>` : "";
     return `<div class="pk-row${mine ? " me" : ""}">${avatarHTML(m, "pava")}<div class="pk-t">
-      <div class="pk-n"><b>${esc(m?.name)}</b>${mine ? `<span class="pk-me">自分</span>` : ""}</div>
-      <div class="pk-d">${tier}<span>${esc(detail)}</span>${tag}</div></div></div>`;
+      <div class="pk-n"><b>${esc(m?.name)}</b>${mine ? `<span class="pk-me">自分</span>` : ""}${sup?.fighter_id === fid ? tag : ""}</div>
+      <div class="pk-d">${tier}<span>${esc(detail)}</span>${sup?.fighter_id === fid ? "" : tag}</div></div></div>`;
   };
-  // たたまずに全員を出す（12/31 Gaku「今は全員見れたい。使ってる人に数をアピールしたい」。前は5人を超える分をたたんでいた）
+  // 片側10人まで名前で出し、残りは顔のアイコンを重ねて並べる＝長くせずに人数を見せる（12/31 Gaku「ある程度いたら畳んでもいいかも」「使ってる人に数をアピールしたい」）。
+  // 押すとその側の全員の名前が開く。顔は3段まで（人が増えても長くならない）
+  const SHOW = 10, FACES = 24;
   const side = (fid, c) => {
     const of = list.filter(x => x.p.winner_id === fid);
     const rows = of.map(({ p, m, s }) => {
@@ -367,12 +369,18 @@ function picksRows(f) {
       .map(s => row(MEMBERS.find(m => m.id === s.member_id), "応援だけ", s, fid)));
     if (cheerOnly.some(s => s.member_id === me && s.fighter_id === fid)) rows.unshift(...rows.splice(of.length, 1));   // 応援だけでも自分は一番上
     const hit = decided ? f.winner_id === fid : null;
+    const who = of.map(x => x.m).concat(cheerOnly.filter(s => s.fighter_id === fid).map(s => MEMBERS.find(m => m.id === s.member_id)));
+    const more = rows.length - SHOW;
+    const fold = more > 0 ? `<button type="button" class="pk-more" aria-label="ほか${more}人の予想を見る" onclick="this.nextElementSibling.hidden=false;this.remove()">
+        <span class="pk-faces">${who.slice(SHOW, SHOW + FACES).map(m => avatarHTML(m, "pava")).join("")}</span><b>＋${more}<small>人を見る</small></b></button><div hidden>${rows.slice(SHOW).join("")}</div>` : "";
     return `<div class="pk-side c${c}${hit === false ? " miss" : ""}">
       <div class="pk-h"><b>${hit === null ? "" : `<i>${hit ? "○" : "×"}</i>`}${fnm(FMAP[fid]?.name)}</b><span>${of.length}<small>人</small></span></div>
-      ${rows.join("")}
+      ${rows.slice(0, SHOW).join("")}${fold}
     </div>`;
   };
-  return `<div class="pk">${side(f.fighter1_id, 1)}${side(f.fighter2_id, 2)}</div>`;
+  // 名前が2段になる試合（ラジャブアリ・シェイドゥラエフ）は、左右の見出しの高さをそろえる
+  const two = [f.fighter1_id, f.fighter2_id].some(id => (FMAP[id]?.name || "").length >= 9);
+  return `<div class="pk${two ? " two" : ""}">${side(f.fighter1_id, 1)}${side(f.fighter2_id, 2)}</div>`;
 }
 
 // その試合で「全員の勝者予想が揃っているか」を判定する。
