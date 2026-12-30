@@ -1622,19 +1622,6 @@
   {
    "event": "RIZIN.42",
    "date": "2023-05-06",
-   "no": 3,
-   "f1": "山本琢也",
-   "f2": "横山武司",
-   "pick": "横山武司",
-   "pick_method": "一本",
-   "winner": "横山武司",
-   "method": "SUB",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.42",
-   "date": "2023-05-06",
    "no": 4,
    "f1": "伊藤裕樹",
    "f2": "山本アーセン",
@@ -2194,19 +2181,6 @@
   {
    "event": "RIZIN.45",
    "date": "2023-12-31",
-   "no": 16,
-   "f1": "フアン・アーチュレッタ",
-   "f2": "朝倉海",
-   "pick": "フアン・アーチュレッタ",
-   "pick_method": "判定",
-   "winner": "朝倉海",
-   "method": "KO",
-   "hit": false,
-   "how": false
-  },
-  {
-   "event": "RIZIN.45",
-   "date": "2023-12-31",
    "no": 17,
    "f1": "堀口恭司",
    "f2": "神龍誠",
@@ -2540,19 +2514,6 @@
    "winner": "伊澤星花",
    "method": "DEC",
    "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.48",
-   "date": "2024-09-29",
-   "no": 8,
-   "f1": "フアン・アーチュレッタ",
-   "f2": "ラジャブアリ・シェイドゥラエフ",
-   "pick": "フアン・アーチュレッタ",
-   "pick_method": "判定",
-   "winner": "ラジャブアリ・シェイドゥラエフ",
-   "method": "SUB",
-   "hit": false,
    "how": false
   },
   {
@@ -2983,19 +2944,6 @@
    "method": "SUB",
    "hit": true,
    "how": true
-  },
-  {
-   "event": "RIZIN.50",
-   "date": "2025-03-30",
-   "no": 4,
-   "f1": "スパイク・カーライル",
-   "f2": "泉武志",
-   "pick": "スパイク・カーライル",
-   "pick_method": "判定",
-   "winner": "泉武志",
-   "method": "DEC",
-   "hit": false,
-   "how": false
   },
   {
    "event": "RIZIN.50",
@@ -3568,19 +3516,6 @@
    "method": "SUB",
    "hit": false,
    "how": false
-  },
-  {
-   "event": "超RIZIN.4 真夏の喧嘩祭り",
-   "date": "2025-07-27",
-   "no": 10,
-   "f1": "伊澤星花",
-   "f2": "シン・ユジン",
-   "pick": "伊澤星花",
-   "pick_method": "一本",
-   "winner": "伊澤星花",
-   "method": "SUB",
-   "hit": true,
-   "how": true
   },
   {
    "event": "超RIZIN.4 真夏の喧嘩祭り",

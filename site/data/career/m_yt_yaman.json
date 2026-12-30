@@ -125,19 +125,6 @@
    "how": false
   },
   {
-   "event": "RIZIN.45",
-   "date": "2023-12-31",
-   "no": 16,
-   "f1": "フアン・アーチュレッタ",
-   "f2": "朝倉海",
-   "pick": "朝倉海",
-   "pick_method": "判定",
-   "winner": "朝倉海",
-   "method": "KO",
-   "hit": true,
-   "how": false
-  },
-  {
    "event": "超RIZIN.3",
    "date": "2024-07-28",
    "no": 6,

@@ -1323,19 +1323,6 @@
   {
    "event": "RIZIN.45",
    "date": "2023-12-31",
-   "no": 16,
-   "f1": "フアン・アーチュレッタ",
-   "f2": "朝倉海",
-   "pick": "朝倉海",
-   "pick_method": "KO",
-   "winner": "朝倉海",
-   "method": "KO",
-   "hit": true,
-   "how": true
-  },
-  {
-   "event": "RIZIN.45",
-   "date": "2023-12-31",
    "no": 17,
    "f1": "堀口恭司",
    "f2": "神龍誠",
@@ -1369,19 +1356,6 @@
    "pick_method": "判定",
    "winner": "神龍誠",
    "method": "SUB",
-   "hit": true,
-   "how": false
-  },
-  {
-   "event": "RIZIN.47",
-   "date": "2024-06-09",
-   "no": 3,
-   "f1": "ジョニー・ケース",
-   "f2": "ベイノア",
-   "pick": "ベイノア",
-   "pick_method": "KO",
-   "winner": "ベイノア",
-   "method": "DEC",
    "hit": true,
    "how": false
   },
