@@ -728,6 +728,36 @@ tr.top .lb-rate { color: var(--gold-hot); }
 .fi-search input::placeholder { color: var(--muted); }
 .fi-search input:focus { outline: none; border-color: var(--red); }
 
+/* みんなの予想：左右に分ける（12/31）。赤＝左・青＝右の鏡写し */
+.pk { display: flex; gap: 12px; }
+.pk-side { --side: #c4111f; flex: 1 1 0; min-width: 0; }
+.pk-side.c2 { --side: #1f5fbf; }
+.pk-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; min-height: 26px; padding-bottom: 6px; border-bottom: 3px solid var(--side); }
+.pk-h b { min-width: 0; font-size: 13px; line-height: 1.25; }
+.pk-h b i { font-style: normal; margin: 0 4px; }
+.pk-h > span { flex: none; font: 700 17px/1 var(--num); }
+.pk-h small { font: 700 10px/1 "Noto Sans JP", sans-serif; color: var(--muted); margin-left: 1px; }
+.pk-row { display: flex; align-items: center; gap: 7px; padding: 6px 1px; border-top: 1px solid var(--line); }
+.pk-h + .pk-row { border-top: 0; }
+.pk-row .pava { width: 26px; height: 26px; margin: 0; }
+.pk-t { flex: 1; min-width: 0; }
+.pk-n, .pk-d { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pk-n b { min-width: 0; font-size: 13px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-d { font-size: 11px; line-height: 1.4; color: var(--muted); }
+.pk-d > span:not(.psup):not(.ptier) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-d .ptier { flex: none; font-weight: 700; color: var(--gold-hot); }
+.pk-d .psup { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.pk-d .psup .mega { width: 12px; height: 12px; fill: currentColor; vertical-align: -2px; margin-right: 2px; }
+.pk-d .psup.r { color: #ff5a67; } .pk-d .psup.b { color: #5aa0ff; }
+.pk-side.c2 :is(.pk-h, .pk-row, .pk-n, .pk-d) { flex-direction: row-reverse; }
+.pk-side.c2 :is(.pk-h, .pk-t) { text-align: right; }
+/* 自分の行：側の色で塗り、外側の端に太い帯、名前の隣に「自分」の札 */
+.pk-row.me { background: color-mix(in srgb, var(--side) 34%, transparent); box-shadow: inset 4px 0 0 #fff; padding: 6px 4px 6px 10px; }
+.pk-side.c2 .pk-row.me { box-shadow: inset -4px 0 0 #fff; padding: 6px 10px 6px 4px; }
+.pk-row.me .pk-d { color: #e4e4ea; }
+.pk-me { flex: none; background: #fff; color: #0a0a0d; font: 900 10px/1 "Noto Sans JP", sans-serif; padding: 3px 5px; border-radius: 3px; }
+.pk-side.miss .pk-row:not(.me) { opacity: .5; }
+
 /* オープンブック：各カード下の「みんなの予想」併記 */
 .ob-picks {
   margin: -6px 0 16px; padding: 10px 14px 4px;

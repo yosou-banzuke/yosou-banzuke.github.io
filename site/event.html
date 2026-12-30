@@ -332,49 +332,49 @@ function resultCard(f) {
     </div>`;
 }
 
-// 1試合分の「全員の予想」行。結果が出ていれば○×・ピタリ・あらますを付ける。
+// 1試合分の「全員の予想」。選んだ選手で左右に分ける（赤＝写真の左・青＝右）＝誰がどちら側かを位置で伝える（12/31 Gaku「左右に分けたほうが視認性高い？」）。
+// 並び＝自分 → YouTuber（動画で予想を公開している人）→ ほかの人（12/31 Gaku「自分がどこにいるかわかる」「YouTuberは自分のすぐ下」）。
+// 自分の行は側の色の帯＋「自分」の札。結果が出ていれば当たった側に○・外れた側に×、行にピタリを付ける。
 // 答え合わせカード（締切後）とオープンブックの各カード下の両方で使う。
 function picksRows(f) {
   const decided = f.winner_id && f.result_method && !f.no_score && !["DRAW", "NC"].includes(f.result_method);
-  const preds = allPreds.filter(p => p.fight_id === f.id)
-    .map(p => ({ p, m: MEMBERS.find(m => m.id === p.member_id), s: decided ? scoreFight(p, f) : null }))
-    // 3人を最上部に固定 → その中/外で見せ場順（あらます>ピタリ>的中）
-    .sort((a, b) => friendRank(a.p.member_id) - friendRank(b.p.member_id) || predRank(b.s) - predRank(a.s));
-  // 応援📣も各行に出す（予想とは別軸）。応援だけして予想していない人も行を出す
+  const me = getMemberId();
   const sups = ALL_SUPPORTS.filter(s => s.fight_id === f.id);
-  const supTag = (mid) => {
-    const sup = sups.find(s => s.member_id === mid);
-    return sup ? `<span class="psup ${sup.fighter_id === f.fighter1_id ? "r" : "b"}">${MEGA}${fnm(FMAP[sup.fighter_id]?.name)}</span>` : "";
-  };
-  const cheerOnly = sups.filter(s => !preds.some(x => x.p.member_id === s.member_id))
-    .map(s => MEMBERS.find(m => m.id === s.member_id)).filter(Boolean)
-    .sort((a, b) => friendRank(a.id) - friendRank(b.id));
+  const preds = allPreds.filter(p => p.fight_id === f.id);
+  // 応援📣だけして予想していない人も、応援している側の最後に出す
+  const cheerOnly = sups.filter(s => !preds.some(p => p.member_id === s.member_id) && MEMBERS.some(m => m.id === s.member_id));
   if (!preds.length && !cheerOnly.length) return `<div class="pred-row"><span class="pdetail">まだ予想なし</span></div>`;
-  const rowsHTML = preds.map(({ p, m, s }) => {
-    const kim = p.method === "DEC" ? "判定" : (p.technique ? TECH_LABEL[p.technique] : null);
-    const detail = [FMAP[p.winner_id]?.name, kim, (p.method !== "DEC" && p.round) ? `${p.round}R` : null].filter(Boolean).join("・");
-    if (!s || !s.counted) return `<div class="pred-row"><span class="pwho">${avatarHTML(m, "pava")}${esc(m?.name)}</span><span class="pdetail">${esc(detail)}</span>${supTag(p.member_id)}</div>`;
-    const tier = s.pitari ? `<span class="ptier pitari">ピタリ!</span>`
-      : s.winnerHit ? `<span class="ptier">的中</span>` : "";
-    return `<div class="pred-row ${s.winnerHit ? "hit" : "miss"}">
-      <span class="hitmark">${s.winnerHit ? "○" : "×"}</span>
-      <span class="pwho">${avatarHTML(m, "pava")}${esc(m?.name)}</span>
-      <span class="pdetail">${esc(detail)}</span>
-      ${supTag(p.member_id)}
-      ${tier}
+  const group = (m) => m?.id === me ? 0 : window.isPublicPredictor(m) ? 1 : 2;
+  const list = preds.map(p => ({ p, m: MEMBERS.find(m => m.id === p.member_id), s: decided ? scoreFight(p, f) : null }))
+    .sort((a, b) => (group(a.m) && group(b.m) ? friendRank(a.p.member_id) - friendRank(b.p.member_id) : 0)
+      || group(a.m) - group(b.m) || predRank(b.s) - predRank(a.s));
+  const row = (m, detail, sup, fid, tier = "") => {
+    const mine = m?.id === me;
+    // 応援が予想と同じ側なら印だけ、逆の側なら選手名も添える
+    const tag = sup ? `<span class="psup ${sup.fighter_id === f.fighter1_id ? "r" : "b"}">${MEGA}${sup.fighter_id === fid ? "" : fnm(FMAP[sup.fighter_id]?.name)}</span>` : "";
+    return `<div class="pk-row${mine ? " me" : ""}">${avatarHTML(m, "pava")}<div class="pk-t">
+      <div class="pk-n"><b>${esc(m?.name)}</b>${mine ? `<span class="pk-me">自分</span>` : ""}</div>
+      <div class="pk-d">${tier}<span>${esc(detail)}</span>${tag}</div></div></div>`;
+  };
+  const SHOW = 4;   // たたんだ時に片側に出す人数（自分＋3人）
+  let rest = 0;
+  const side = (fid, c) => {
+    const of = list.filter(x => x.p.winner_id === fid);
+    const rows = of.map(({ p, m, s }) => {
+      const kim = p.method === "DEC" ? "判定" : (p.technique ? (TECH_LABEL[p.technique] || "").replace(/（.*?）/, "") : null);   // 幅が半分なので「パウンド（削り切り）」は「パウンド」まで＝ラウンドを切らさない
+      const detail = [kim, (p.method !== "DEC" && p.round) ? `${p.round}R` : null].filter(Boolean).join("・") || "勝ち";
+      return row(m, detail, sups.find(x => x.member_id === p.member_id), fid, s && s.counted && s.pitari ? `<span class="ptier pitari">ピタリ!</span>` : "");
+    }).concat(cheerOnly.filter(s => s.fighter_id === fid).sort((a, b) => (b.member_id === me) - (a.member_id === me))
+      .map(s => row(MEMBERS.find(m => m.id === s.member_id), "応援だけ", s, fid)));
+    rest += Math.max(0, rows.length - SHOW);
+    const hit = decided ? f.winner_id === fid : null;
+    return `<div class="pk-side c${c}${hit === false ? " miss" : ""}">
+      <div class="pk-h"><b>${hit === null ? "" : `<i>${hit ? "○" : "×"}</i>`}${fnm(FMAP[fid]?.name)}</b><span>${of.length}<small>人</small></span></div>
+      ${rows.slice(0, SHOW).join("")}${rows.length > SHOW ? `<div class="pk-more" hidden>${rows.slice(SHOW).join("")}</div>` : ""}
     </div>`;
-  }).concat(cheerOnly.map(m =>
-    `<div class="pred-row"><span class="pwho">${avatarHTML(m, "pava")}${esc(m.name)}</span><span class="pdetail">予想なし</span>${supTag(m.id)}</div>`
-  ));
-  // 5人を超える分はたたむ（12/23 見え方の棚卸し：1試合に最大14人並び、19試合でページが約20,000pxになっていた）。
-  // 自分の予想がたたんだ側に入る時は開いたまま
-  const SHOW = 5;
-  if (rowsHTML.length <= SHOW + 1) return rowsHTML.join("");
-  const mineAt = preds.findIndex(x => x.p.member_id === getMemberId());
-  if (mineAt >= SHOW) return rowsHTML.join("");
-  return rowsHTML.slice(0, SHOW).join("") +
-    `<div class="pred-more" hidden>${rowsHTML.slice(SHOW).join("")}</div>` +
-    `<button type="button" class="pred-open" onclick="this.previousElementSibling.hidden=false;this.remove()">ほか${rowsHTML.length - SHOW}人を見る</button>`;
+  };
+  const cols = side(f.fighter1_id, 1) + side(f.fighter2_id, 2);
+  return `<div class="pk">${cols}</div>` + (rest ? `<button type="button" class="pred-open" onclick="this.previousElementSibling.querySelectorAll('.pk-more').forEach(x => x.hidden = false); this.remove()">ほか${rest}人を見る</button>` : "");
 }
 
 // その試合で「全員の勝者予想が揃っているか」を判定する。
