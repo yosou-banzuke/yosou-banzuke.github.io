@@ -21,6 +21,19 @@
    "how": false
   },
   {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
+   "no": 8,
+   "f1": "フアン・アーチュレッタ",
+   "f2": "ラジャブアリ・シェイドゥラエフ",
+   "pick": "ラジャブアリ・シェイドゥラエフ",
+   "pick_method": "判定",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
    "event": "RIZIN LANDMARK 10",
    "date": "2024-11-17",
    "no": 8,

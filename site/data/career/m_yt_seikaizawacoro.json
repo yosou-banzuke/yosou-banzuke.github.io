@@ -569,6 +569,19 @@
   {
    "event": "RIZIN.48",
    "date": "2024-09-29",
+   "no": 8,
+   "f1": "フアン・アーチュレッタ",
+   "f2": "ラジャブアリ・シェイドゥラエフ",
+   "pick": "フアン・アーチュレッタ",
+   "pick_method": "不明",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
    "no": 9,
    "f1": "元谷友貴",
    "f2": "太田忍",
@@ -915,6 +928,19 @@
    "winner": "万智",
    "method": "KO",
    "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.50",
+   "date": "2025-03-30",
+   "no": 4,
+   "f1": "スパイク・カーライル",
+   "f2": "泉武志",
+   "pick": "スパイク・カーライル",
+   "pick_method": "一本",
+   "winner": "泉武志",
+   "method": "DEC",
+   "hit": false,
    "how": false
   },
   {
@@ -1349,6 +1375,19 @@
   {
    "event": "超RIZIN.4 真夏の喧嘩祭り",
    "date": "2025-07-27",
+   "no": 10,
+   "f1": "伊澤星花",
+   "f2": "シン・ユジン",
+   "pick": "伊澤星花",
+   "pick_method": "不明",
+   "winner": "伊澤星花",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
    "no": 11,
    "f1": "井上直樹",
    "f2": "福田龍彌",
@@ -1538,6 +1577,19 @@
    "pick_method": "一本",
    "winner": "ホベルト・サトシ・ソウザ",
    "method": "SUB",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK 12",
+   "date": "2025-11-03",
+   "no": 2,
+   "f1": "トニー・ララミー",
+   "f2": "山内渉",
+   "pick": "トニー・ララミー",
+   "pick_method": "判定",
+   "winner": "トニー・ララミー",
+   "method": "DEC",
    "hit": true,
    "how": true
   },
@@ -1968,6 +2020,19 @@
    "winner": "火の鳥",
    "method": "KO",
    "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 13",
+   "date": "2026-04-12",
+   "no": 3,
+   "f1": "ヌルハン・ズマガジー",
+   "f2": "天弥",
+   "pick": "ヌルハン・ズマガジー",
+   "pick_method": "不明",
+   "winner": "ヌルハン・ズマガジー",
+   "method": "DEC",
+   "hit": true,
    "how": false
   },
   {

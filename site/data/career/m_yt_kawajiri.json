@@ -1037,6 +1037,19 @@
   {
    "event": "RIZIN.50",
    "date": "2025-03-30",
+   "no": 4,
+   "f1": "スパイク・カーライル",
+   "f2": "泉武志",
+   "pick": "スパイク・カーライル",
+   "pick_method": "不明",
+   "winner": "泉武志",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.50",
+   "date": "2025-03-30",
    "no": 5,
    "f1": "前田吉朗",
    "f2": "横内三旺",
@@ -1253,6 +1266,19 @@
    "winner": "神龍誠",
    "method": "DEC",
    "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN男祭り",
+   "date": "2025-05-04",
+   "no": 10,
+   "f1": "マレク・サモチュク",
+   "f2": "ダニエル・ジェームス",
+   "pick": "マレク・サモチュク",
+   "pick_method": "不明",
+   "winner": "マレク・サモチュク",
+   "method": "DEC",
+   "hit": true,
    "how": false
   },
   {
@@ -1739,6 +1765,19 @@
   {
    "event": "超RIZIN.4 真夏の喧嘩祭り",
    "date": "2025-07-27",
+   "no": 10,
+   "f1": "伊澤星花",
+   "f2": "シン・ユジン",
+   "pick": "伊澤星花",
+   "pick_method": "判定",
+   "winner": "伊澤星花",
+   "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
    "no": 11,
    "f1": "井上直樹",
    "f2": "福田龍彌",
@@ -1982,6 +2021,19 @@
    "method": "SUB",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN LANDMARK 12",
+   "date": "2025-11-03",
+   "no": 2,
+   "f1": "トニー・ララミー",
+   "f2": "山内渉",
+   "pick": "トニー・ララミー",
+   "pick_method": "KO",
+   "winner": "トニー・ララミー",
+   "method": "DEC",
+   "hit": true,
+   "how": false
   },
   {
    "event": "RIZIN LANDMARK 12",
