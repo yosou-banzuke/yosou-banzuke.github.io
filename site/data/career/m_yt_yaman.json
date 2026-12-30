@@ -4,7 +4,7 @@
  "color": "#7b68ee",
  "channel": "超やーまんチャンネル",
  "generated": "2026-12-23",
- "videos": 13,
+ "videos": 14,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -114,6 +114,19 @@
   {
    "event": "RIZIN.45",
    "date": "2023-12-31",
+   "no": 14,
+   "f1": "平本蓮",
+   "f2": "YA-MAN",
+   "pick": "YA-MAN",
+   "pick_method": "KO",
+   "winner": "平本蓮",
+   "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.45",
+   "date": "2023-12-31",
    "no": 16,
    "f1": "フアン・アーチュレッタ",
    "f2": "朝倉海",
@@ -186,6 +199,19 @@
    "pick_method": "判定",
    "winner": "平本蓮",
    "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.49",
+   "date": "2024-12-31",
+   "no": 8,
+   "f1": "YA-MAN",
+   "f2": "カルシャガ・ダウトベック",
+   "pick": "YA-MAN",
+   "pick_method": "KO",
+   "winner": "カルシャガ・ダウトベック",
+   "method": "DEC",
    "hit": false,
    "how": false
   },
@@ -467,6 +493,9 @@
   "超RIZIN.3": [
    "https://www.youtube.com/watch?v=cnXoGE5haJo",
    "https://www.youtube.com/watch?v=vziTO-43HtI"
+  ],
+  "RIZIN.49": [
+   "https://www.youtube.com/watch?v=K6dOoBittkM"
   ],
   "RIZIN男祭り": [
    "https://www.youtube.com/watch?v=KP6oJnFYCeM"

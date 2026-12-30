@@ -4,7 +4,7 @@
  "color": "#bfef45",
  "channel": "久保優太ちゃんねる",
  "generated": "2026-12-23",
- "videos": 24,
+ "videos": 25,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -736,6 +736,19 @@
    "how": false
   },
   {
+   "event": "RIZIN LANDMARK 13",
+   "date": "2026-04-12",
+   "no": 12,
+   "f1": "ラジャブアリ・シェイドゥラエフ",
+   "f2": "久保優太",
+   "pick": "久保優太",
+   "pick_method": "不明",
+   "winner": "ラジャブアリ・シェイドゥラエフ",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN LANDMARK 15",
    "date": "2026-07-18",
    "no": 9,
@@ -872,6 +885,9 @@
   "RIZIN.52": [
    "https://www.youtube.com/watch?v=oXQNLtHuc9s",
    "https://www.youtube.com/watch?v=t15Xlaa3o4E"
+  ],
+  "RIZIN LANDMARK 13": [
+   "https://www.youtube.com/watch?v=m9wcPVgr2XI"
   ],
   "RIZIN LANDMARK 15": [
    "https://www.youtube.com/watch?v=93jrIre2IWA"

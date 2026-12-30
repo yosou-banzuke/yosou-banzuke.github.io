@@ -4,7 +4,7 @@
  "color": "#4682b4",
  "channel": "Yusuke Yachi",
  "generated": "2026-12-30",
- "videos": 40,
+ "videos": 42,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -203,6 +203,19 @@
    "how": false
   },
   {
+   "event": "RIZIN.29",
+   "date": "2021-06-27",
+   "no": 7,
+   "f1": "矢地祐介",
+   "f2": "川名TENCHO雄生",
+   "pick": "矢地祐介",
+   "pick_method": "不明",
+   "winner": "矢地祐介",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
    "event": "RIZIN.30",
    "date": "2021-09-19",
    "no": 3,
@@ -224,6 +237,19 @@
    "pick": "堀江圭功",
    "pick_method": "KO",
    "winner": "堀江圭功",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.30",
+   "date": "2021-09-19",
+   "no": 5,
+   "f1": "武田光司",
+   "f2": "矢地祐介",
+   "pick": "矢地祐介",
+   "pick_method": "一本",
+   "winner": "矢地祐介",
    "method": "DEC",
    "hit": true,
    "how": false
@@ -511,6 +537,19 @@
    "pick_method": "判定",
    "winner": "堀口恭司",
    "method": "SUB",
+   "hit": true,
+   "how": false
+  },
+  {
+   "event": "RIZIN.39",
+   "date": "2022-10-23",
+   "no": 10,
+   "f1": "矢地祐介",
+   "f2": "ボイド・アレン",
+   "pick": "矢地祐介",
+   "pick_method": "不明",
+   "winner": "矢地祐介",
+   "method": "DEC",
    "hit": true,
    "how": false
   },
@@ -1448,6 +1487,9 @@
   "RIZIN.27": [
    "https://www.youtube.com/watch?v=oZK9FkwJX5g"
   ],
+  "RIZIN.29": [
+   "https://www.youtube.com/watch?v=IxDgx4syxrg"
+  ],
   "RIZIN.30": [
    "https://www.youtube.com/watch?v=Bnm0ULJ3cAE"
   ],
@@ -1474,6 +1516,9 @@
   ],
   "RIZIN.38": [
    "https://www.youtube.com/watch?v=RsEE0J17DL0"
+  ],
+  "RIZIN.39": [
+   "https://www.youtube.com/watch?v=mKO8PNFFm7k"
   ],
   "RIZIN.40": [
    "https://www.youtube.com/watch?v=PFj0uXDqSf0"

@@ -4,7 +4,7 @@
  "color": "#42d4f4",
  "channel": "ストラッサー起一 [ストチャンネル]",
  "generated": "2026-12-30",
- "videos": 125,
+ "videos": 126,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -608,6 +608,19 @@
   {
    "event": "RIZIN TRIGGER 1st",
    "date": "2021-11-28",
+   "no": 12,
+   "f1": "ストラッサー起一",
+   "f2": "川中孝浩",
+   "pick": "ストラッサー起一",
+   "pick_method": "一本",
+   "winner": "ストラッサー起一",
+   "method": "SUB",
+   "hit": true,
+   "how": true
+  },
+  {
+   "event": "RIZIN TRIGGER 1st",
+   "date": "2021-11-28",
    "no": 14,
    "f1": "昇侍",
    "f2": "萩原京平",
@@ -851,6 +864,19 @@
    "method": "DEC",
    "hit": true,
    "how": true
+  },
+  {
+   "event": "RIZIN.34",
+   "date": "2022-03-20",
+   "no": 13,
+   "f1": "ストラッサー起一",
+   "f2": "阿部大治",
+   "pick": "ストラッサー起一",
+   "pick_method": "一本",
+   "winner": "阿部大治",
+   "method": "DEC",
+   "hit": false,
+   "how": false
   },
   {
    "event": "RIZIN.34",
@@ -1499,6 +1525,19 @@
    "pick_method": "一本",
    "winner": "AJ・マッキー",
    "method": "DEC",
+   "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN.41",
+   "date": "2023-04-01",
+   "no": 8,
+   "f1": "ストラッサー起一",
+   "f2": "中村K太郎",
+   "pick": "ストラッサー起一",
+   "pick_method": "不明",
+   "winner": "中村K太郎",
+   "method": "KO",
    "hit": false,
    "how": false
   },
@@ -4735,6 +4774,9 @@
    "https://www.youtube.com/watch?v=8hLKNUN-76A",
    "https://www.youtube.com/watch?v=I1YnqArEkT0",
    "https://www.youtube.com/watch?v=VaDvQwFwWpw"
+  ],
+  "RIZIN.41": [
+   "https://www.youtube.com/watch?v=ZgjC4ap1iNs"
   ],
   "RIZIN LANDMARK 5": [
    "https://www.youtube.com/watch?v=Q-_bYhCy2ac",

@@ -4,9 +4,22 @@
  "color": "#4363d8",
  "channel": "RIZIN公式の事前番組・ゲスト出演",
  "generated": "2026-12-23",
- "videos": 3,
+ "videos": 4,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
+  {
+   "event": "RIZIN.48",
+   "date": "2024-09-29",
+   "no": 9,
+   "f1": "元谷友貴",
+   "f2": "太田忍",
+   "pick": "太田忍",
+   "pick_method": "不明",
+   "winner": "元谷友貴",
+   "method": "SUB",
+   "hit": false,
+   "how": false
+  },
   {
    "event": "RIZIN 師走の超強者祭り",
    "date": "2025-12-31",
@@ -123,6 +136,9 @@
   }
  ],
  "event_videos": {
+  "RIZIN.48": [
+   "https://www.youtube.com/watch?v=dTL0ebP6_9I"
+  ],
   "RIZIN 師走の超強者祭り": [
    "https://www.youtube.com/watch?v=2woe5rT_XqM"
   ],

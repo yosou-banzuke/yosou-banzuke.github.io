@@ -4,7 +4,7 @@
  "color": "#e17055",
  "channel": "伊藤裕樹のありのまま",
  "generated": "2026-12-23",
- "videos": 4,
+ "videos": 5,
  "method": "公開動画の字幕→Haiku抽出→字幕原文照合＋独立判定→日本語版Wikipedia結果と採点",
  "picks": [
   {
@@ -216,6 +216,19 @@
    "how": false
   },
   {
+   "event": "超RIZIN.4 真夏の喧嘩祭り",
+   "date": "2025-07-27",
+   "no": 3,
+   "f1": "伊藤裕樹",
+   "f2": "エンカジムーロ・ズールー",
+   "pick": "伊藤裕樹",
+   "pick_method": "不明",
+   "winner": "伊藤裕樹",
+   "method": "DEC",
+   "hit": true,
+   "how": false
+  },
+  {
    "event": "RIZIN LANDMARK 16",
    "date": "2026-10-03",
    "no": 9,
@@ -240,6 +253,9 @@
   ],
   "RIZIN LANDMARK 11": [
    "https://www.youtube.com/watch?v=Th3KHVuuBA0"
+  ],
+  "超RIZIN.4 真夏の喧嘩祭り": [
+   "https://www.youtube.com/watch?v=YWwHplWrWPo"
   ],
   "RIZIN LANDMARK 16": [
    "https://www.youtube.com/watch?v=67ozvfXXnFo"

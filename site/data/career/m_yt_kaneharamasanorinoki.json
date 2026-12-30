@@ -34,6 +34,19 @@
    "how": false
   },
   {
+   "event": "RIZIN.21",
+   "date": "2020-02-22",
+   "no": 9,
+   "f1": "ビクター・ヘンリー",
+   "f2": "金原正徳",
+   "pick": "金原正徳",
+   "pick_method": "一本",
+   "winner": "ビクター・ヘンリー",
+   "method": "KO",
+   "hit": false,
+   "how": false
+  },
+  {
    "event": "RIZIN.22 - STARTING OVER -",
    "date": "2020-08-09",
    "no": 9,
@@ -629,6 +642,19 @@
    "winner": "AJ・マッキー",
    "method": "DEC",
    "hit": false,
+   "how": false
+  },
+  {
+   "event": "RIZIN LANDMARK 5",
+   "date": "2023-04-29",
+   "no": 2,
+   "f1": "金原正徳",
+   "f2": "山本空良",
+   "pick": "金原正徳",
+   "pick_method": "不明",
+   "winner": "金原正徳",
+   "method": "DEC",
+   "hit": true,
    "how": false
   },
   {
