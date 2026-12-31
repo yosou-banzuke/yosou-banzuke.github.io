@@ -40,12 +40,15 @@
 // 文字の「予想受付中」と1人だけの割れ具合（0%／100%）をやめ、公式のVSバナーで「何を予想するのか」を見せる。
 // メインを横いっぱいに、続く3試合を小さく並べる。押すと名前の欄へ（goJoin）
 // 大会一覧と同じ系統の煙で包む（.ev-unit・Gaku 11/24「超RIZIN.6の周りが金色にもやかかってない」＝入口の札だけ包みが無かった）
+const lastEvent = (events) => events.filter(e => e.status === "finished").sort((a, b) => (b.event_date || "").localeCompare(a.event_date || ""))[0];
 async function nextEventTeaser() {
   try {
     const events = await DB.listEvents();
+    // 次の大会がまだ無い間は、終わったばかりの大会を「結果」として出す（12/31）
     const up = events.filter(e => e.status !== "finished")
-      .sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""))[0];
+      .sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""))[0] || lastEvent(events);
     if (!up) return "";
+    const fin = up.status === "finished";
     // 選手は名前を出すだけ＝手元の正本（demo-data.js・読み込み済み）で足りる。DBから名鑑を丸ごと取らない（12/9 監査：約56KB）
     const [fights, fighters] = await Promise.all([DB.listFights(up.id), window.DEMO_SEED?.fighters || DB.listFighters()]);
     const live = fights.filter(f => !f.cancelled && !f.event_only).sort((a, b) => b.order_no - a.order_no);
@@ -60,9 +63,9 @@ async function nextEventTeaser() {
     const days = daysToEvent(up);
     const [ttl, sub] = evParts(up.name);
     // 締切のあとは「名前を決めて予想」と言わない。結果の投稿から来た人が、そのまま大会ページ（みんなの予想と結果）を見られる（12/31）
-    const shut = eventPhase(up) === "locked", began = shut && fights.some(f => f.winner_id && f.result_method);
+    const shut = fin || eventPhase(up) === "locked", began = shut && fights.some(f => f.winner_id && f.result_method);
     return `
-      <div class="next-flag"><i></i>NEXT EVENT</div>
+      <div class="next-flag"><i></i>${fin ? "RESULTS" : "NEXT EVENT"}</div>
       <div class="ev-unit tz-unit s-${evSeries(up.name)}"><a class="tz-card" ${shut ? `href="event.html?id=${encodeURIComponent(up.id)}"` : `href="#gname" onclick="event.preventDefault();goJoin()"`}>
         ${ban(main, "tz-main")}
         <div class="tz-head">
@@ -70,7 +73,7 @@ async function nextEventTeaser() {
           ${dateBlock(up.event_date)}
         </div>
         ${rest.length ? `<div class="tz-rest">${rest.slice(0, 3).map(f => ban(f, "tz-sub")).join("")}</div>` : ""}
-        <div class="tz-foot"><span><b>全${live.length}試合</b>${shut ? `<em>${began ? "結果を更新中" : "締切済み"}</em>` : days != null && days >= 0 ? `<em>あと${days}日</em>` : ""}</span><i>${shut ? "みんなの予想と結果 →" : "名前を決めて予想 ↓"}</i></div>
+        <div class="tz-foot"><span><b>全${live.length}試合</b>${shut ? `<em>${fin ? "全結果" : began ? "結果を更新中" : "締切済み"}</em>` : days != null && days >= 0 ? `<em>あと${days}日</em>` : ""}</span><i>${shut ? "みんなの予想と結果 →" : "名前を決めて予想 ↓"}</i></div>
       </a></div>`;
   } catch (e) { return ""; }
 }
@@ -198,7 +201,7 @@ async function joinSample() {
   const go = async () => {
     try {
       const events = await DB.listEvents();
-      const up = events.filter(e => e.status !== "finished").sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""))[0];
+      const up = events.filter(e => e.status !== "finished").sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""))[0] || lastEvent(events);
       if (!up) return;
       const FM = fighterMap(window.DEMO_SEED?.fighters || await DB.listFighters());
       const fs = (await DB.listFights(up.id)).filter(f => !f.cancelled && !f.event_only && FM[f.fighter1_id] && FM[f.fighter2_id])
