@@ -336,6 +336,11 @@ function resultCard(f) {
 // 並び＝自分 → YouTuber（動画で予想を公開している人）→ ほかの人（12/31 Gaku「自分がどこにいるかわかる」「YouTuberは自分のすぐ下」）。
 // 自分の行は側の色の帯＋「自分」の札。結果が出ていれば当たった側に○・外れた側に×、行にピタリを付ける。
 // 答え合わせカード（締切後）とオープンブックの各カード下の両方で使う。
+// YouTuber・格闘家の中の並び＝ランキングに載る13人が先（下の順で固定）、予想ページだけの人（KINGレイナなど）はその後ろ。
+// 予想した試合の数で並べると、全試合を予想した人が前に来て堀口・石渡が後ろになっていた（12/31 Gaku「KINGレイナが前に出てて堀口石渡が後ろになってるのどうにかして」）
+const YT_ORDER = ["m_yt_kyojihoriguchi", "m_yt_b91a384d", "m_yt_922c02ef", "m_yt_mmavoyagegi", "m_yt_shintaroishiwatari", "m_yt_seikaizawacoro", "m_yt_kawajiri",
+  "m_yt_kaneharamasanorinoki", "m_yt_inoue_yusaku", "m_yt_yusukeyachi", "m_yt_shinyaaoki", "m_yt_ogichannel", "m_yt_kyomaakimoto"];
+const ytRank = (m) => { const i = YT_ORDER.indexOf(m?.id); return i < 0 ? 99 : i; };
 const FRONT_MEMBERS = new Set(["m_g_x57fh1x"]);
 const BACK_NAME = /ちんぽ|ちんこ|まんこ|おっぱい/;
 function picksRows(f) {
@@ -352,7 +357,7 @@ function picksRows(f) {
   const nPred = {}; allPreds.forEach(p => { nPred[p.member_id] = (nPred[p.member_id] || 0) + 1; });
   const list = preds.map(p => ({ p, m: MEMBERS.find(m => m.id === p.member_id), s: decided ? scoreFight(p, f) : null }))
     .sort((a, b) => (group(a.m) && group(b.m) ? friendRank(a.p.member_id) - friendRank(b.p.member_id) : 0)
-      || group(a.m) - group(b.m) || order(a.m) - order(b.m) || predRank(b.s) - predRank(a.s)
+      || group(a.m) - group(b.m) || order(a.m) - order(b.m) || ytRank(a.m) - ytRank(b.m) || predRank(b.s) - predRank(a.s)
       || (nPred[b.p.member_id] || 0) - (nPred[a.p.member_id] || 0));
   const row = (m, detail, sup, fid, tier = "") => {
     const mine = m?.id === me;
