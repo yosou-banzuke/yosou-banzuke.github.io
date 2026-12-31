@@ -69,6 +69,7 @@ tr.top .lb-hit { color:var(--gold-hot); }
 .rk-rule { position:relative; margin:0; padding:10px 14px 8px; font:700 11px/1.5 "Noto Sans JP", sans-serif; letter-spacing:.04em; color:var(--muted); }
 .rk-empty { padding:18px 14px; text-align:center; color:var(--muted); font-size:13px; }
 a.lb-name { display:inline-block; border-bottom:1px dashed rgba(255,255,255,.25); }
+.rk-cell.me { background:rgba(255,255,255,.09); box-shadow:inset 3px 0 0 #fff; }
 .rk-card .lb-table .lb-name.long { font-size:12px !important; }
 a.lb-name:active { color:var(--gold-hot); }
 .rk-foot { position:relative; display:flex; justify-content:space-between; align-items:center; padding:10px 14px 12px;
@@ -389,7 +390,8 @@ function render() {
   // 顔ぶれ（自分で作ったグループ）を選んでいたら、その人たちだけで同じ決まりのまま並べる
   const W = whoNow();
   const pool = (W ? MEMBERS.filter(m => W.ids.includes(m.id)) : MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id)))
-    .filter(m => KIND === "all" || window.isPublicPredictor(m));
+    // YouTuberだけの表でも、ログインしている本人は一緒に並べる（12/31 Gaku「YouTuberだけのページは自分も表示してね」）
+    .filter(m => KIND === "all" || window.isPublicPredictor(m) || m.id === getMemberId());
   // 通算は遡り採点（サイト開設前の予想動画）も足す。直近（その大会）には足さない
   const allRows = computeLeaderboard(pool, fights, preds, { scope, extra: single ? null : window.retroExtra(RETRO, fights, preds) });
   // 規定数（通算＝20試合／直近＝結果の出た本戦の半分・rankBase）に届いた人からランクイン。未満は下に「ランク外」（除外はしない）。
@@ -400,6 +402,8 @@ function render() {
   // 選んだのに載らない人（この範囲で予想していない）は名前だけ出す。黙って消えると「選び損ねた？」になる
   const absent = W ? allRows.filter(r => !rows.includes(r) && !unranked.includes(r)) : [];
   const blank = W && !W.ids.length;
+  // ポストの文の1位：YouTuberだけの表では、本人は本人の画面にしか出ないので1位に数えない（開いた人の表と食い違うため）
+  const top1 = rows.find(r => KIND === "all" || window.isPublicPredictor(r.member));
   // ピタリの内訳（どの試合で・誰を・何で当てたか）をメンバー別に用意
   const fById = Object.fromEntries(fights.map(f => [f.id, f]));
   window.PITARI = {};
@@ -448,13 +452,18 @@ function render() {
       <div class="rk-share">${window.shareButton(
         (W ? `【${W.name}】` : "") +
         (single ? single.name + "の勝敗予想ランキング" : "通算の勝敗予想ランキング") +
-        (rows[0] && rows[0].rate !== null ? `　1位 ${rows[0].member.name}（${rows[0].hits}/${rows[0].decided}的中）` : "") +
+        (top1 && top1.rate !== null ? `　1位 ${top1.member.name}（${top1.hits}/${top1.decided}的中）` : "") +
         " #予想番付", W ? RankLists.link(W.name, W.ids, { view: VIEW }) : location.href, "ランキングをポスト")}</div>`}
       <!-- 12/23 見え方の棚卸し：8段落あった説明を要点だけに。細かい決まりは運用哲学のページの「ルール」にある -->
       <p class="rk-note"><b>通算</b>＝このサイトの全大会＋サイト開設前の動画の予想（本人の発言だけ・メンバー限定の動画は含まない）。結果の出た予想が<b>${window.CAREER_MIN}試合</b>からランクイン。<br>
       <b>直近</b>＝その大会だけ。結果の出た<b>本戦の半分以上</b>を予想した人から（前座の予想も的中率には入る）。<br>
       <b>＋ グループを作る</b>＝比べる相手を自分で選べる。<br>
       <a href="philosophy.html#rules" style="color:#e4e4ea;font-weight:700">くわしいルール ›</a></p>`;
+  // 自分の行に白い線（予想の一覧の「自分」と同じ印）
+  const meId = getMemberId();
+  if (meId) document.querySelectorAll("#main .rk-cell .lb-name").forEach(a => {
+    if (a.getAttribute("href") === `predictor.html?id=${meId}`) a.closest(".rk-cell").classList.add("me");
+  });
   fitRankNames(document.getElementById("main"));
 }
 
