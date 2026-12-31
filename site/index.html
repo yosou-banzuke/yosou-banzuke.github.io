@@ -19,20 +19,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231091926">
+<link rel="stylesheet" href="css/style.css?v=20261231144142">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261231091926"></script>
-<script src="js/techniques.js?v=20261231091926"></script>
-<script src="js/demo-data.js?v=20261231091926"></script>
-<script src="js/api.js?v=20261231091926"></script>
-<script src="js/app.js?v=20261231091926"></script>
-<script src="js/share_card.js?v=20261231091926"></script>
-<script src="js/glyph_fit.js?v=20261231091926"></script>
+<script src="js/config.js?v=20261231144142"></script>
+<script src="js/techniques.js?v=20261231144142"></script>
+<script src="js/demo-data.js?v=20261231144142"></script>
+<script src="js/api.js?v=20261231144142"></script>
+<script src="js/app.js?v=20261231144142"></script>
+<script src="js/share_card.js?v=20261231144142"></script>
+<script src="js/glyph_fit.js?v=20261231144142"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -471,6 +471,7 @@ function bigCountdown(el, onExpire) {
   else if (location.hash === "#login") setTimeout(() => goLogin(true), 0);   // 名前があってもログイン欄を出す（別の名前に入り直す人）
   else if (getMemberId()) renderHome();
   else { await renderPlayerSelect(); if (location.hash === "#join") setTimeout(() => goJoin(true), 60); }
+  watchLiveEvent(null, reloadIfIdle);   // 大会の途中は、新しい結果が出たら順位も読み直す
 })();
 // 右上の「新規登録」「ログイン」＝TOPの中の欄へ。TOP で押された時はページが変わらず # だけ変わるので、そこでも降ろす（Gaku 11/18・12/9）
 addEventListener("hashchange", () => { if (location.hash === "#join") goJoin(); else if (location.hash === "#login") goLogin(); });

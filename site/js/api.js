@@ -244,13 +244,51 @@
       return signingIn;
     };
 
+    // 勝敗を入れたら、その場で両選手の戦績（通算・直近）にも出す（12/31 Gaku「勝敗入れたら全て戦績とかも更新される仕組みに」）。
+    // 管理画面・スクリプトのどこから入れても効く。直近2週間の大会だけ見て、選手の history にまだ無い試合を画面の上で足す
+    // ＝DBの戦績を書き終えたら（history に載ったら）何も足さない。二重に数えない。管理画面では足さない（足した値を保存してしまうため）
+    async function freshResults() {
+      if (/admin/.test(location.pathname)) return [];
+      const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+      const evs = await q(client.from("events").select("id,event_date").gte("event_date", day(-14)).lte("event_date", day(1)));
+      if (!evs.length) return [];
+      const fs = await q(client.from("fights").select("*").in("event_id", evs.map(e => e.id)).not("result_method", "is", null));
+      return fs.filter(f => !f.cancelled && !/甲子園/.test(f.title_label || ""))   // 甲子園はアマチュア＝通算に数えない
+        .map(f => ({ ...f, d: evs.find(e => e.id === f.event_id).event_date.slice(0, 7).replace("-", ".") }));
+    }
+    function addFresh(rows, fights) {
+      const by = Object.fromEntries(rows.map(r => [r.id, r]));
+      for (const f of fights) for (const [me, op] of [[by[f.fighter1_id], by[f.fighter2_id]], [by[f.fighter2_id], by[f.fighter1_id]]]) {
+        if (!me || !op) continue;
+        const hist = Array.isArray(me.history) ? me.history : [];
+        if (hist.some(x => x.d === f.d && x.opp === op.name)) continue;   // もう載っている
+        const M = f.result_method, none = M === "NC" || M === "DRAW", kick = f.event_only || /キック/.test(f.title_label || "");
+        if (!none && !f.winner_id) continue;
+        const r = M === "NC" ? "NC" : M === "DRAW" ? "D" : f.winner_id === me.id ? "W" : "L";
+        const tech = f.result_technique && typeof TECH_LABEL !== "undefined" ? (TECH_LABEL[f.result_technique] || "").replace(/（.*?）/, "") : "";
+        const how = M === "NC" ? "ノーコンテスト" : M === "DRAW" ? "ドロー" : M === "DEC" ? "判定"
+          : `${f.result_round ? f.result_round + "R " : ""}${M === "SUB" ? "一本" : "KO"}${tech ? `（${tech}）` : ""}`;
+        me.history = [{ d: f.d, opp: op.name, r, how: (kick ? "キックルール " : "") + how }, ...hist];
+        if (kick || me.rec_w == null || me.rec_l == null) continue;   // 通算が空欄の人は、合計が分からないので直近だけ
+        const up = (k) => { if (me[k] != null) me[k] += 1; };
+        if (r === "W") { up("rec_w"); up({ KO: "rec_ko", SUB: "rec_sub", DEC: "rec_dec" }[M]); }
+        else up({ L: "rec_l", NC: "rec_nc", D: "rec_d" }[r]);
+      }
+      return rows;
+    }
+
     return {
       isDemo: false,
       client,
       async listMembers() { return q(client.from("members").select("*").order("name")); },
       async listFighters() {
-        const rows = await q(client.from("fighters").select("*").order("name"));
-        return fillFromSeed(rows, window.DEMO_SEED?.fighters);
+        const [rows, fresh] = await Promise.all([q(client.from("fighters").select("*").order("name")),
+          freshResults().catch(e => { console.warn("今大会の結果を戦績に足せませんでした", e); return []; })]);
+        return addFresh(fillFromSeed(rows, window.DEMO_SEED?.fighters), fresh);
+      },
+      // 結果だけを軽く読む（開いたままのページが、新しい結果が出たかを見るため。js/app.js の watchResults）
+      async listResults(eventId) {
+        return q(client.from("fights").select("id,winner_id,result_method,result_round,result_technique,no_score,cancelled").eq("event_id", eventId).order("id"));
       },
       async listEvents() { return q(client.from("events").select("*").order("event_date", { ascending: false })); },
       async getEvent(id) { return q(client.from("events").select("*").eq("id", id).single()); },
@@ -647,6 +685,7 @@
     // 中身が変わりにくい一覧だけ、同じ引数なら最初の取得を使い回す。書き込みをしたら捨てる
     const MEMO = new Set(["listMembers", "listEvents", "listFights", "listFighters"]);
     const memo = new Map();
+    db.forget = () => memo.clear();   // 読み直す前に、使い回している一覧を捨てる（watchResults）
     for (const name of READS) {
       if (typeof supa[name] !== "function") continue;
       const fetchOnce = async function (...args) {

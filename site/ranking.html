@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231091926">
+<link rel="stylesheet" href="css/style.css?v=20261231144142">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -162,12 +162,12 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261231091926"></script>
-<script src="js/techniques.js?v=20261231091926"></script>
-<script src="js/demo-data.js?v=20261231091926"></script>
-<script src="js/api.js?v=20261231091926"></script>
-<script src="js/app.js?v=20261231091926"></script>
-<script src="js/glyph_fit.js?v=20261231091926"></script>
+<script src="js/config.js?v=20261231144142"></script>
+<script src="js/techniques.js?v=20261231144142"></script>
+<script src="js/demo-data.js?v=20261231144142"></script>
+<script src="js/api.js?v=20261231144142"></script>
+<script src="js/app.js?v=20261231144142"></script>
+<script src="js/glyph_fit.js?v=20261231144142"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 // 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
@@ -394,7 +394,8 @@ function render() {
   // 規定数（通算＝20試合／直近＝結果の出た本戦の半分・rankBase）に届いた人からランクイン。未満は下に「ランク外」（除外はしない）。
   // 直近はその大会を予想した人だけ（美食会の3人はいつでも載せる）
   const rows = allRows.filter(r => window.isRanked(r, scope) && (r.answered > 0 || window.ALWAYS_RANKED.includes(r.member.id)));
-  const unranked = allRows.filter(r => !window.isRanked(r, scope) && r.answered > 0);
+  // 結果の出た予想がまだ1つも無い人（0/0）は並べない（12/31 Gaku「予想ゼロなら入れない」）。当たり外れが1つでも付いたら出る
+  const unranked = allRows.filter(r => !window.isRanked(r, scope) && r.decided > 0);
   // 選んだのに載らない人（この範囲で予想していない）は名前だけ出す。黙って消えると「選び損ねた？」になる
   const absent = W ? allRows.filter(r => !rows.includes(r) && !unranked.includes(r)) : [];
   const blank = W && !W.ids.length;
@@ -488,7 +489,7 @@ window.showPitari = function (mid) {
   el.scrollIntoView({ behavior: "smooth", block: "nearest" });
 };
 
-load();
+load().then(() => watchLiveEvent(null, load));
 </script>
 </body>
 </html>

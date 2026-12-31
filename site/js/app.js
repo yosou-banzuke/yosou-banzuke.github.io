@@ -604,6 +604,38 @@
     return "";
   };
 
+  // 大会の途中は、開いたままのページにも新しい結果を届ける（12/31 Gaku「答え合わせ更新されてない」＝開き直すまで古いままだった）。
+  // 1分ごと＋画面に戻ってきた時に結果だけを軽く読み、変わっていたら onChange。見ていない間は読まない
+  window.watchResults = function (ev, fights, onChange) {
+    if (!ev || !DB.listResults || eventPhase(ev) !== "locked" || window._watching) return;
+    window._watching = true;
+    const sig = (fs) => fs.map(f => [f.id, f.winner_id, f.result_method, f.result_round, f.result_technique, !!f.no_score, !!f.cancelled].join()).sort().join("|");
+    let last = sig(fights), busy = false, at = Date.now();
+    const look = async () => {
+      if (document.hidden || busy) return;
+      busy = true; at = Date.now();
+      try { const s = sig(await DB.listResults(ev.id)); if (s !== last) { DB.forget?.(); if ((await onChange()) !== false) last = s; } }
+      catch (e) { console.warn("結果の更新を確かめられませんでした", e); }
+      finally { busy = false; }
+    };
+    setInterval(look, 60000);
+    const back = () => { if (Date.now() - at > 5000) look(); };
+    document.addEventListener("visibilitychange", back); window.addEventListener("pageshow", back);
+  };
+  // いま締切後で結果待ちの大会（ランキング・トップなど、大会を指定しないページ用）
+  window.watchLiveEvent = async function (events, onChange) {
+    if (!DB.listResults) return;   // 接続できない時の退避モード
+    try {
+      const ev = (events || await DB.listEvents()).find(e => eventPhase(e) === "locked");
+      if (ev) window.watchResults(ev, await DB.listResults(ev.id), onChange);
+    } catch (e) { console.warn("結果の見張りを始められませんでした", e); }
+  };
+  // 書きかけの入力が無い時だけ読み直す
+  window.reloadIfIdle = () => {
+    if ([...document.querySelectorAll("input,textarea")].some(i => i.type !== "hidden" && i.value && i.value !== i.defaultValue)) return false;
+    location.reload();
+  };
+
   window.fighterMap = (fighters) => Object.fromEntries(fighters.map(f => [f.id, f]));
 
   // 未選択ならプレイヤー選択（index）へ戻す
