@@ -178,7 +178,7 @@ async function load() {
   const me = members.find(m => m.id === memId);
   if (!ev || !me) { card.innerHTML = "<div class='pk-empty'>見つかりませんでした。</div>"; return; }
   // 中止試合も残す（予想していた記録が消えるのは不誠実。「中止」と出す）
-  const fights = (await DB.listFights(evId)).sort((a, b) => b.order_no - a.order_no);
+  const fights = (await DB.listFights(evId)).sort((a, b) => (b.segment !== "opening") - (a.segment !== "opening") || b.order_no - a.order_no);   // 本戦→オープニングの順。番号だけで並べると混ざる
   const fightIds = fights.map(f => f.id);
   const preds = await DB.listPredictions({ fightIds, memberId: memId });
   const predBy = Object.fromEntries(preds.map(p => [p.fight_id, p]));

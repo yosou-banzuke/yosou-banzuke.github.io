@@ -412,7 +412,7 @@ async function renderHome() {
         </div>`, " soon");
     }
     const phase = eventPhase(ev), openBook = isOpenBook(ev);
-    const tag = openBook ? `<span class="tag open">予想受付中・締切なし</span>` : `<span class="tag ${phase}">${PHASE_LABEL[phase]}</span>`;
+    const tag = openBook ? `<span class="tag open">予想受付中・締切なし</span>` : `<span class="tag ${phase}">${phase === "locked" && fights.some(f => f.winner_id && f.result_method) ? "試合中・結果を更新中" : PHASE_LABEL[phase]}</span>`;
     // 残り時間は文言を置かず、枠いっぱいの数字だけで見せる（Gaku 11/7「予想締切まで」「大会まで」は長い・数字で伝わる）。
     // 締切＝大会の開始時刻（11/7〜）なので、締切と大会までの2つは1つにまとまる
     const countdown = (phase === "open" && !openBook) ? `
