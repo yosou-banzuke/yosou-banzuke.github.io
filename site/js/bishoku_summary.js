@@ -55,6 +55,7 @@ const CSS = `
   .odds > .b { background:linear-gradient(270deg, #061328, #123a74 55%, #1f5fbf); padding-right:calc(12px * var(--u)); justify-content:flex-end;
                clip-path:polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
   .odds > .r + .b { margin-left:calc(var(--gap) - var(--cut)); }
+  .odds > i:not(.n) { min-width:calc(54px * var(--u) + 4px); }   /* 少ない側も必ず数字を出す＝字が入る幅を確保（12/31 Gaku） */
   .odds > .n { flex:1; background:#1a1a20; }   /* まだ誰も予想していない */
   /* 真ん中に薄く「ファン予想」（11/8「ODDS」→ 12/23 Gaku「ODDS ファン予想にしよう」・各カードの .vb と同じ） */
   .odds { position:relative; }
@@ -240,12 +241,12 @@ const scrimOf = f => { const c = D.zones?.[f.id]?.chroma; return c == null ? .45
 const predOf = (m, f) => D.preds.find(p => p.member_id === m.id && p.fight_id === f.id);
 const supOf = (m, f) => D.supports.find(s => s.member_id === m.id && s.fight_id === f.id);
 
-// オッズのバー（大会ページだけ・D.odds＝{fight_id:[左の人数, 右の人数]}）。割合の数字は15%以上の側だけ（細い側に字は入らない）
+// オッズのバー（大会ページだけ・D.odds＝{fight_id:[左の人数, 右の人数]}）。割合の数字は少ない側も必ず出す（12/31 Gaku）
 function odds(f) {
   const [a, b] = D.odds[f.id] || [0, 0], n = a + b;
   if (!n) return `<div class="odds"><i class="n"></i></div>`;
   const p1 = Math.round(a / n * 100), p2 = 100 - p1;
-  return `<div class="odds">${p1 ? `<i class="r" style="flex:${p1}">${p1 >= 15 ? p1 + "%" : ""}</i>` : ""}${p2 ? `<i class="b" style="flex:${p2}">${p2 >= 15 ? p2 + "%" : ""}</i>` : ""}</div>`;
+  return `<div class="odds">${p1 ? `<i class="r" style="flex:${p1}">${p1}%</i>` : ""}${p2 ? `<i class="b" style="flex:${p2}">${p2}%</i>` : ""}</div>`;
 }
 function fightCard(f) {
   const picks = D.members.map(m => ({ m, p: predOf(m, f) })).filter(x => x.p);

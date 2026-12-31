@@ -11,3 +11,9 @@ window.PORTAL_CONFIG = {
   SUPABASE_URL: "https://rdlhhnbwjomlejszmkbv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_cvxikKeodmwyBZI9X5kLNQ_KU87pMHq",
 };
+// 公開前の試し：?xtest=1 で開いたブラウザにだけ「Xでつなぐ」を出す（?xtest=0 で戻す）
+try {
+  const t = new URLSearchParams(location.search).get("xtest");
+  if (t !== null) localStorage.setItem("yb_xtest", t);
+  if (localStorage.getItem("yb_xtest") === "1") window.PORTAL_CONFIG.X_LOGIN = true;
+} catch (e) {}

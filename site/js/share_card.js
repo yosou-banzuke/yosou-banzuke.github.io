@@ -123,18 +123,22 @@
     if (!n) { ctx.fillStyle = "#1a1a20"; ctx.fillRect(x, y, w, h); return; }
     const p1 = Math.round(a / n * 100), p2 = 100 - p1, cut = h * 0.62, gap = Math.max(3, h * 0.2);
     const span = p1 && p2 ? w - gap + cut : w;
-    const wr = span * p1 / 100, wb = span - wr, bx = x + wr + gap - cut;
     ifont(ctx, 400, Math.round(h * 0.72), DISP); ctx.textBaseline = "middle";
+    // 少ない側も必ず数字を出す＝字が入る幅だけは確保（12/31 Gaku）
+    const need = p => ctx.measureText(p + "%").width + h * 0.4 + cut + 4;
+    let wr = span * p1 / 100;
+    if (p1 && p2) wr = Math.min(Math.max(wr, need(p1)), span - need(p2));
+    const bx = x + wr + gap - cut;
     if (p1) {
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + wr, y); ctx.lineTo(x + wr - (p2 ? cut : 0), y + h); ctx.lineTo(x, y + h); ctx.closePath();
       ctx.fillStyle = "#b50d1a"; ctx.fill();
-      if (p1 >= 15) { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left"; ctx.fillText(p1 + "%", x + h * 0.4, y + h / 2 + 1); }
+      { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left"; ctx.fillText(p1 + "%", x + h * 0.4, y + h / 2 + 1); }
     }
     if (p2) {
       const sx = p1 ? bx : x;
       ctx.beginPath(); ctx.moveTo(sx + (p1 ? cut : 0), y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h); ctx.lineTo(sx, y + h); ctx.closePath();
       ctx.fillStyle = "#1a4fa6"; ctx.fill();
-      if (p2 >= 15) { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "right"; ctx.fillText(p2 + "%", x + w - h * 0.4, y + h / 2 + 1); }
+      { ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "right"; ctx.fillText(p2 + "%", x + w - h * 0.4, y + h / 2 + 1); }
     }
     // 真ん中に薄く「ファン予想」（12/23 Gaku「ODDS ファン予想にしよう」）。字が入る太さの時だけ
     if (h >= 18) { font(ctx, 700, Math.round(h * 0.5), JP); ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.textAlign = "center"; ctx.fillText("ファン予想", x + w / 2, y + h / 2 + 1); }

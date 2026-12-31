@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231081322">
+<link rel="stylesheet" href="css/style.css?v=20261231091926">
 </head>
 <body>
 <div id="app-header"></div>
@@ -30,14 +30,14 @@
 <div class="pg-spot" id="pg-spot" hidden></div><div class="pick-guide" id="pick-guide" aria-hidden="true"><span class="pg-t"></span><span class="pg-a"></span><span class="pg-x">予想を入れる<i class="pg-arw"></i></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261230170720"></script>
-<script src="js/techniques.js?v=20261230170720"></script>
-<script src="js/demo-data.js?v=20261230170720"></script>
-<script src="js/api.js?v=20261231001805"></script>
-<script src="js/app.js?v=20261231081844"></script>
-<script src="js/glyph_fit.js?v=20261230170720"></script>
-<script src="js/stats.js?v=20261230170720"></script>
-<script src="js/bishoku_summary.js?v=20261231003000"></script>
+<script src="js/config.js?v=20261231091926"></script>
+<script src="js/techniques.js?v=20261231091926"></script>
+<script src="js/demo-data.js?v=20261231091926"></script>
+<script src="js/api.js?v=20261231091926"></script>
+<script src="js/app.js?v=20261231091926"></script>
+<script src="js/glyph_fit.js?v=20261231091926"></script>
+<script src="js/stats.js?v=20261231091926"></script>
+<script src="js/bishoku_summary.js?v=20261231091926"></script>
 <script>
 let EV, PHASE, FIGHTS, FMAP, MEMBERS, myPreds = {}, allPreds = [], ALL_SUPPORTS = [];
 // 勝敗の割合（得票率の横グラフ）だけは美食会の3人の予想も数に入れる（Gaku 12/23「メインサイトの勝敗の割合にも美食会の予想も反映させたい」）。
@@ -211,7 +211,7 @@ function predictCard(f) {
     </div>`;
 }
 
-// ---------- 受付前（計量待ち）：カードだけ見せる ----------
+// ---------- 受付前：カードだけ見せる ----------
 function previewCard(f) {
   const f1 = FMAP[f.fighter1_id], f2 = FMAP[f.fighter2_id];
   return `
@@ -226,7 +226,7 @@ function previewCard(f) {
         <span class="vs-mark">VS</span>
         ${cornerBox(f, 2, { cls: "disabled" })}
       </div>
-      <div class="fight-foot"><span class="save-note">計量終了後に予想開始</span></div>
+      <div class="fight-foot"><span class="save-note">まもなく予想開始</span></div>
       ${supportRow(f)}
       </div>
     </div>`;
@@ -363,8 +363,9 @@ function picksRows(f) {
       <div class="pk-d">${tier}<span>${esc(detail)}</span>${sup?.fighter_id === fid ? "" : tag}</div></div></div>`;
   };
   // 片側10人まで名前で出し、残りは顔のアイコンを重ねて並べる＝長くせずに人数を見せる（12/31 Gaku「ある程度いたら畳んでもいいかも」「使ってる人に数をアピールしたい」）。
-  // 押すとその側の全員の名前が開く。顔は3段まで（人が増えても長くならない）
+  // 下の「もっと見る」1つで左右とも全員の名前が開き、「たたむ」で戻る（12/31 Gaku「もっと見る でいい。左右共通。人数表記いらない。畳むボタンも欲しい」）。顔は3段まで
   const SHOW = 10, FACES = 24;
+  let folded = false;
   const side = (fid, c) => {
     const of = list.filter(x => x.p.winner_id === fid);
     const rows = of.map(({ p, m, s }) => {
@@ -377,8 +378,8 @@ function picksRows(f) {
     const hit = decided ? f.winner_id === fid : null;
     const who = of.map(x => x.m).concat(cheerOnly.filter(s => s.fighter_id === fid).map(s => MEMBERS.find(m => m.id === s.member_id)));
     const more = rows.length - SHOW;
-    const fold = more > 0 ? `<button type="button" class="pk-more" aria-label="ほか${more}人の予想を見る" onclick="this.nextElementSibling.hidden=false;this.remove()">
-        <span class="pk-faces">${who.slice(SHOW, SHOW + FACES).map(m => avatarHTML(m, "pava")).join("")}</span><b>＋${more}<small>人を見る</small></b></button><div hidden>${rows.slice(SHOW).join("")}</div>` : "";
+    if (more > 0) folded = true;
+    const fold = more > 0 ? `<div class="pk-faces">${who.slice(SHOW, SHOW + FACES).map(m => avatarHTML(m, "pava")).join("")}</div><div class="pk-rest">${rows.slice(SHOW).join("")}</div>` : "";
     return `<div class="pk-side c${c}${hit === false ? " miss" : ""}">
       <div class="pk-h"><b>${hit === null ? "" : `<i>${hit ? "○" : "×"}</i>`}${fnm(FMAP[fid]?.name)}</b><span>${of.length}<small>人</small></span></div>
       ${rows.slice(0, SHOW).join("")}${fold}
@@ -386,7 +387,17 @@ function picksRows(f) {
   };
   // 名前が2段になる試合（ラジャブアリ・シェイドゥラエフ）は、左右の見出しの高さをそろえる
   const two = [f.fighter1_id, f.fighter2_id].some(id => (FMAP[id]?.name || "").length >= 9);
-  return `<div class="pk${two ? " two" : ""}">${side(f.fighter1_id, 1)}${side(f.fighter2_id, 2)}</div>`;
+  const sides = side(f.fighter1_id, 1) + side(f.fighter2_id, 2), open = PK_OPEN.has(f.id);
+  return `<div class="pk${two ? " two" : ""}${open ? " open" : ""}">${sides}</div>` + (folded
+    ? `<button type="button" class="pk-tg" aria-expanded="${open}" onclick="togglePicks(this, '${f.id}')">${open ? "たたむ" : "もっと見る"}</button>` : "");
+}
+// 開いた試合は覚えておく（描き直しても開いたまま）。たたんだ時は、その試合の予想の頭が画面の外なら戻す
+const PK_OPEN = new Set();
+function togglePicks(b, id) {
+  const pk = b.previousElementSibling, on = pk.classList.toggle("open");
+  on ? PK_OPEN.add(id) : PK_OPEN.delete(id);
+  b.textContent = on ? "たたむ" : "もっと見る"; b.setAttribute("aria-expanded", on);
+  if (!on && pk.getBoundingClientRect().top < 0) pk.scrollIntoView({ block: "center" });
 }
 
 // その試合で「全員の勝者予想が揃っているか」を判定する。
@@ -411,7 +422,7 @@ function voteBar(f) {
   const p1 = Math.round(n1 / n * 100), p2 = 100 - p1;
   return `
     <div class="votebar" style="margin:6px 0 4px">
-      <div class="vb">${p1 ? `<i class="r" style="flex:${p1}">${p1 >= 12 ? p1 + "%" : ""}</i>` : ""}${p2 ? `<i class="b" style="flex:${p2}">${p2 >= 12 ? p2 + "%" : ""}</i>` : ""}</div>
+      <div class="vb">${p1 ? `<i class="r" style="flex:${p1}">${p1}%</i>` : ""}${p2 ? `<i class="b" style="flex:${p2}">${p2}%</i>` : ""}</div>
     </div>`;
 }
 
@@ -478,7 +489,7 @@ function render() {
   drawBishokuSummary();
 }
 
-// 美食会3人の予想まとめ（LINEで送る画像と同じ描き方＝js/bishoku_summary.js?v=20261231003000）を ALL PICKS の上に出す（Gaku指示11/7）
+// 美食会3人の予想まとめ（LINEで送る画像と同じ描き方＝js/bishoku_summary.js）を ALL PICKS の上に出す（Gaku指示11/7）
 // 画像ファイルを貼らずにその場で組む＝予想や応援が入るたびに最新になる。幅1080pxの1枚を画面幅まで縮めて見せる。
 // サイトのCSSと class 名がぶつからないよう Shadow DOM に入れる。丸の縁の強さに使うバナーの測定値は data/zones/<大会>.json（build_data.py が書く）
 let BSUM_ZONES = null;
@@ -629,6 +640,8 @@ addEventListener("resize", refreshGuide);
 // 予想の画面：1試合ずつ質問に答えていく（Gaku 11/7）
 //   どっちが勝つ？ → どう勝つ？（KO/TKO・一本・判定）→ 決まり手は？ → ラウンドは？ → これでいい？ → 決定
 //   判定ならその先は無い。決まり手を入れない人は各段の「入れない」で「これでいい？」へ。勝者だけは押した時点で保存（wizSaveWin）
+// 決定打の決まり（正本＝README「決定打ルール」）が予想する人に見えていなかった（12/31 Gaku「左フック⇨パウンドとかの場合はどうするんだっけ？」）
+const koHint = (p) => p.method === "KO" ? `<p class="wiz-hint">倒した一撃で選ぶ<small>左フック→パウンドなら左フック</small></p>` : "";
 const WIZ = { list: [], i: 0, step: "win", trail: [], pend: null, one: false, grp: null };   // one＝カードから1試合だけ開いた／grp＝決まり手の種類
 const WIZ_KEYS = ["winner_id", "method", "technique", "round"];
 const wizSaved = (f) => myPreds[f.id]?.winner_id || null;
@@ -688,13 +701,13 @@ function drawWiz(pop) {
   } else if (WIZ.step === "tech") {
     // 1段目＝種類（12/23 Gaku「選ぶときパンパンに詰まってる」→ 13〜15個を2列に詰めるのをやめた）
     const gs = wizGroups(p.method);
-    w.innerHTML = head("決まり手は？") + (gs.length
+    w.innerHTML = head("決まり手は？") + koHint(p) + (gs.length
       ? `<div class="wiz-opts">${gs.map(g => opt(g.ids.includes(p.technique), `wizGrp('${g.id}')`, g.label)).join("")}</div>`
       : `<div class="wiz-opts grid">${techsFor(p.method).map(t => opt(p.technique === t.id, `wizTech('${t.id}')`, fnm(t.label).replace("（", "<wbr>（"))).join("")}</div>`) + nav(skip);
   } else if (WIZ.step === "tech2") {
     // 2段目＝その種類の技を縦に1列
     const g = wizGroups(p.method).find(x => x.id === WIZ.grp) || { label: "", ids: [] };
-    w.innerHTML = head("決まり手は？") + `<div class="wiz-grp">${esc(g.label)}</div>` +
+    w.innerHTML = head("決まり手は？") + koHint(p) + `<div class="wiz-grp">${esc(g.label)}</div>` +
       `<div class="wiz-opts list">${g.ids.map(id => opt(p.technique === id, `wizTech('${id}')`,
         esc(TECH_LABEL[id] || id).replace(/（/g, "<wbr>（").replace(/・/g, "・<wbr>"))).join("")}</div>` + nav(skip);
   } else if (WIZ.step === "rnd") {

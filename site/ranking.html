@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261230170720">
+<link rel="stylesheet" href="css/style.css?v=20261231091926">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -98,7 +98,7 @@ a.lb-name:active { color:var(--gold-hot); }
 /* 注記は本文の大きさで5段を食っていた（素の文字のまま #main に置かれていた）。小さく1かたまりに */
 .rk-note { margin:6px 2px 0; font-size:11.5px; line-height:1.65; color:var(--muted); }
 .rk-note b { color:#c9c9d2; }
-/* 顔ぶれの札（2026-11-09）：総合／★フォロー中／自分で作った顔ぶれ／＋作る。横に流れる1段。面は塗らない（選んだ札だけ赤の縁） */
+/* 顔ぶれの札（2026-11-09）：総合／自分で作った顔ぶれ／＋作る。横に流れる1段。面は塗らない（選んだ札だけ赤の縁） */
 .rk-who { display:flex; gap:6px; overflow-x:auto; margin:0 -14px 6px; padding:2px 14px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .rk-who::-webkit-scrollbar { display:none; }
 .rk-chip { flex:none; display:inline-flex; align-items:center; gap:5px; max-width:62vw; padding:7px 13px; border-radius:999px;
@@ -162,12 +162,12 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261230170720"></script>
-<script src="js/techniques.js?v=20261230170720"></script>
-<script src="js/demo-data.js?v=20261230170720"></script>
-<script src="js/api.js?v=20261231001805"></script>
-<script src="js/app.js?v=20261231001805"></script>
-<script src="js/glyph_fit.js?v=20261230170720"></script>
+<script src="js/config.js?v=20261231091926"></script>
+<script src="js/techniques.js?v=20261231091926"></script>
+<script src="js/demo-data.js?v=20261231091926"></script>
+<script src="js/api.js?v=20261231091926"></script>
+<script src="js/app.js?v=20261231091926"></script>
+<script src="js/glyph_fit.js?v=20261231091926"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 // 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
@@ -182,11 +182,11 @@ let MODE = "win";          // win＝勝敗ランキング（本体）／pitari�
 let KIND = qp("kind") === "yt" ? "yt" : "all";
 window.PITARI = {};        // member_id → ピタリの内訳（どこで何が）
 // 誰で比べるか（2026-11-09・Gaku「ランキングを載せられる人を自分で選べる仕組み…初めは総合」）。
-// all＝総合（最初はいつもこれ）／follow＝フォロー中＋自分／l…＝自分で作った顔ぶれ／shared＝送られてきたリンクの顔ぶれ
+// all＝総合（最初はいつもこれ）／l…＝自分で作った顔ぶれ／shared＝送られてきたリンクの顔ぶれ
 let WHO = "all";
 let SHARED = null;         // 送られてきた顔ぶれ { name, m:[id] }（保存するまでこの画面だけ）
 let CAREER = {};           // 選ぶ画面に添える通算の数字（member_id → 行）
-let ED = null;             // 選ぶ画面の状態 { mode: follow|new|edit, id, sel:Set }
+let ED = null;             // 選ぶ画面の状態 { mode: new|edit, id, sel:Set }
 
 async function load() {
   await renderHeader("ranking");
@@ -209,7 +209,7 @@ async function load() {
   if (SHARED && !w) {
     const same = RankLists.load().lists.find(l => l.m.length === SHARED.m.length && l.m.every(id => SHARED.m.includes(id)));
     if (same) { WHO = same.id; SHARED = null; setUrl(); } else WHO = "shared";
-  } else if (w === "follow" || /^l[a-z0-9]{1,16}$/.test(w || "")) WHO = w;
+  } else if (/^l[a-z0-9]{1,16}$/.test(w || "")) WHO = w;
   render();
 }
 
@@ -218,10 +218,6 @@ function whoNow() {
   const d = RankLists.load();
   const ok = new Set(MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id)).map(m => m.id));
   const meId = getMemberId(), me = MEMBERS.find(m => m.id === meId && ok.has(m.id));
-  if (WHO === "follow") {
-    const ids = d.follow.filter(id => ok.has(id));
-    return { kind: "follow", name: me ? `${me.name}のフォロー` : "フォロー中", ids: me && !ids.includes(me.id) ? [...ids, me.id] : ids, n: ids.length, me };
-  }
   if (WHO === "shared" && SHARED) return { kind: "shared", name: SHARED.name, ids: SHARED.m.filter(id => ok.has(id)) };
   const l = d.lists.find(x => x.id === WHO);
   if (l) return { kind: "list", name: l.name, ids: l.m.filter(id => ok.has(id)), list: l };
@@ -252,10 +248,10 @@ function saveShared() {
 function openEditor(mode) {
   const d = RankLists.load();
   const l = mode === "edit" ? d.lists.find(x => x.id === WHO) : null;
-  ED = { mode, id: l ? l.id : null, sel: new Set(mode === "follow" ? d.follow : l ? l.m : []) };
+  ED = { mode, id: l ? l.id : null, sel: new Set(l ? l.m : []) };
   const meId = getMemberId();
-  // ランキングに出さない人（RANK_HIDDEN）は候補にも出さない。フォローでは自分は選ばなくても入る
-  const pool = MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id) && !(mode === "follow" && m.id === meId));
+  // ランキングに出さない人（RANK_HIDDEN）は候補にも出さない
+  const pool = MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id));
   const byN = (a, b) => (CAREER[b.id]?.decided || 0) - (CAREER[a.id]?.decided || 0) || String(a.name).localeCompare(String(b.name), "ja");
   // 「美食会」の段は美食会の3人が見ている時だけ。一般の人には3人も「登録した人」の1人（Gaku 11/11）
   const grp = window.isBishokuViewer() ? window.BISHOKU : [];
@@ -271,15 +267,14 @@ function openEditor(mode) {
       <span class="ed-n">${c && c.decided ? `${c.hits}/${c.decided} 的中` : "通算の結果なし"}</span><i class="ed-ck"></i></button>`;
   };
   // 呼び名は「グループ」に統一（12/23 Gaku「グループを作るみたいなところがある中で、名前を統一した方がいい」。予想カードの順位の札も同じ名前）
-  const ttl = mode === "follow" ? "フォローする人を選ぶ" : mode === "edit" ? "グループを編集" : "グループを作る";
+  const ttl = mode === "edit" ? "グループを編集" : "グループを作る";
   const el = document.createElement("div");
   el.className = "ed-wrap"; el.id = "ed";
   el.onclick = (e) => { if (e.target === el) closeEditor(); };
   el.innerHTML = `<div class="ed-sheet" role="dialog" aria-label="${ttl}">
     <div class="ed-head"><b>${ttl}</b><button class="ed-x" onclick="closeEditor()" aria-label="閉じる">✕</button></div>
     <div class="ed-top">
-      ${mode === "follow" ? `<p class="ed-note">フォローした人＋自分（名前を選んでいれば）だけの順位表が「★ フォロー中」に出ます。</p>`
-        : `<input class="ed-in" id="ed-name" maxlength="20" placeholder="グループの名前（例：会社の格オタ・推しのYouTuber）" value="${esc(l ? l.name : "")}">`}
+      <input class="ed-in" id="ed-name" maxlength="20" placeholder="グループの名前（例：会社の格オタ・推しのYouTuber）" value="${esc(l ? l.name : "")}">
       <input class="ed-in" id="ed-q" type="search" placeholder="名前で探す" oninput="edFilter(this.value)">
     </div>
     <div class="ed-body">
@@ -319,8 +314,8 @@ function edToggle(b) {
 }
 function edCount() {
   const n = ED.sel.size;
-  document.getElementById("ed-cnt").textContent = ED.mode === "follow" ? `${n}人をフォロー` : `${n}人を選択中`;
-  document.getElementById("ed-save").disabled = ED.mode !== "follow" && n === 0;
+  document.getElementById("ed-cnt").textContent = `${n}人を選択中`;
+  document.getElementById("ed-save").disabled = n === 0;
 }
 function edFilter(q) {
   q = String(q || "").trim().toLowerCase();
@@ -329,10 +324,6 @@ function edFilter(q) {
 }
 function edSave() {
   const ids = [...ED.sel];
-  if (ED.mode === "follow") {
-    if (!RankLists.setFollow(ids)) { flashMsg("この端末に保存できません（プライベートブラウズ等）"); return; }
-    closeEditor(); setWho("follow"); return;
-  }
   const name = RankLists.cleanName(document.getElementById("ed-name").value);
   const id = RankLists.saveList({ id: ED.id, name, m: ids });
   closeEditor();
@@ -350,18 +341,16 @@ function edDelete() {
   closeEditor(); setWho("all");
 }
 
-// 顔ぶれの札（総合／★フォロー中／自分で作った顔ぶれ／＋作る）
+// 顔ぶれの札（総合／自分で作った顔ぶれ／＋作る）
 function whoBar(W) {
   const d = RankLists.load();
   const chip = (k, label) => `<button class="rk-chip${WHO === k ? " on" : ""}" onclick="setWho('${k}')">${label}</button>`;
-  const bar = !W || (W.kind === "follow" && !W.n) ? "" : W.kind === "follow"
-      ? `<div class="rk-who-bar"><span>${W.n}人をフォロー${W.me ? "＋自分" : ""}</span><button onclick="openEditor('follow')">✎ 選ぶ</button><button onclick="sendWho()">🔗 送る</button></div>`
+  const bar = !W ? ""
     : W.kind === "list"
       ? `<div class="rk-who-bar"><span>${W.ids.length}人・この端末に保存</span><button onclick="openEditor('edit')">✎ 編集</button><button onclick="sendWho()">🔗 送る</button></div>`
       : `<div class="rk-who-bar"><span>送られてきたグループ・${W.ids.length}人</span><button onclick="saveShared()">＋ 保存する</button></div>`;
   return `<div class="rk-who">
       ${chip("all", "総合")}
-      ${chip("follow", `★ フォロー中${d.follow.length ? `<small>${d.follow.length}</small>` : ""}`)}
       ${d.lists.map(l => chip(l.id, esc(l.name))).join("")}
       ${SHARED ? chip("shared", `🔗 ${esc(SHARED.name)}`) : ""}
       <button class="rk-chip add" onclick="openEditor('new')">＋ グループを作る</button>
@@ -396,7 +385,7 @@ function render() {
   // 直近は「その大会の的中数」＝event、通算は的中率＝career。
   // event_only（キック等）は career では数えない（Gaku確定・2026-08-21）。
   const scope = single ? "event" : "career";
-  // 顔ぶれ（フォロー中・自分で作った顔ぶれ）を選んでいたら、その人たちだけで同じ決まりのまま並べる
+  // 顔ぶれ（自分で作ったグループ）を選んでいたら、その人たちだけで同じ決まりのまま並べる
   const W = whoNow();
   const pool = (W ? MEMBERS.filter(m => W.ids.includes(m.id)) : MEMBERS.filter(m => !window.RANK_HIDDEN.includes(m.id)))
     .filter(m => KIND === "all" || window.isPublicPredictor(m));
@@ -408,7 +397,7 @@ function render() {
   const unranked = allRows.filter(r => !window.isRanked(r, scope) && r.answered > 0);
   // 選んだのに載らない人（この範囲で予想していない）は名前だけ出す。黙って消えると「選び損ねた？」になる
   const absent = W ? allRows.filter(r => !rows.includes(r) && !unranked.includes(r)) : [];
-  const blank = W && (W.kind === "follow" ? !W.n : !W.ids.length);
+  const blank = W && !W.ids.length;
   // ピタリの内訳（どの試合で・誰を・何で当てたか）をメンバー別に用意
   const fById = Object.fromEntries(fights.map(f => [f.id, f]));
   window.PITARI = {};
@@ -436,12 +425,10 @@ function render() {
       <button class="${MODE === "pitari" ? "on" : ""}" onclick="setMode('pitari')">🎯 ピタリ</button>
     </div>` : ""}
     ${whoBar(W)}
-    ${blank ? `<div class="rk-blank">${W.kind === "follow"
-        ? `<b>まだ誰もフォローしていません</b><p>気になる予想者・友達・YouTuberを選ぶと、<br>その人たち＋自分だけの順位表になります。</p><button onclick="openEditor('follow')">フォローする人を選ぶ</button>`
-        : `<b>このグループの予想者が見つかりません</b><p>総合に戻るか、自分で選び直してください。</p><button onclick="setWho('all')">総合に戻る</button>`}</div>` : `
+    ${blank ? `<div class="rk-blank"><b>このグループの予想者が見つかりません</b><p>総合に戻るか、自分で選び直してください。</p><button onclick="setWho('all')">総合に戻る</button></div>` : `
     <div class="rk-card${FLIPPED ? " anim" : ""}">
       <div class="rk-head">
-        ${W ? `<div class="rk-who-tag">${W.kind === "follow" ? "★" : "👥"} ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
+        ${W ? `<div class="rk-who-tag">👥 ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
         <div class="rk-ttl">${single ? esc(single.name) + (MODE === "pitari" ? " ピタリ" : "") : "通算ランキング"}${KIND === "yt" ? `<small class="rk-kind">YouTuber</small>` : ""}</div>
         <p class="rk-scope">${single ? `${esc(fmtDate(single.event_date))}・直近の大会の成績`
           : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前の動画の予想も含む`}</p>
@@ -464,7 +451,7 @@ function render() {
       <!-- 12/23 見え方の棚卸し：8段落あった説明を要点だけに。細かい決まりは運用哲学のページの「ルール」にある -->
       <p class="rk-note"><b>通算</b>＝このサイトの全大会＋サイト開設前の動画の予想（本人の発言だけ・メンバー限定の動画は含まない）。結果の出た予想が<b>${window.CAREER_MIN}試合</b>からランクイン。<br>
       <b>直近</b>＝その大会だけ。結果の出た<b>本戦の半分以上</b>を予想した人から（前座の予想も的中率には入る）。<br>
-      <b>★ フォロー中・＋ グループを作る</b>＝比べる相手を自分で選べる。<br>
+      <b>＋ グループを作る</b>＝比べる相手を自分で選べる。<br>
       <a href="philosophy.html#rules" style="color:#e4e4ea;font-weight:700">くわしいルール ›</a></p>`;
   fitRankNames(document.getElementById("main"));
 }
