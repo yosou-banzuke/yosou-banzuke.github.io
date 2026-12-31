@@ -60,10 +60,14 @@ function toast(msg) {
 }
 
 async function load() {
-  if (!requireMember()) return;
-  await renderHeader("home");
   const id = qp("id");
-  EV = id ? await DB.getEvent(id) : null;
+  // 名前を決める前の人は、締切のあとだけ見られる（12/31・結果の投稿から来た人が「みんなの予想」を見られるように）。受付中は今まで通り名前が先
+  if (!getMemberId()) {
+    EV = id ? await DB.getEvent(id) : null;
+    if (!EV || !["locked", "finished"].includes(eventPhase(EV))) { requireMember(); return; }
+  }
+  await renderHeader("home");
+  EV = EV || (id ? await DB.getEvent(id) : null);
   if (!EV) { document.getElementById("main").innerHTML = "<p class='page-sub'>大会が見つかりません。</p>"; return; }
   PHASE = eventPhase(EV);
   FIGHTS = (await DB.listFights(EV.id)).sort((a, b) =>
@@ -105,6 +109,7 @@ function supportRow(f) {
 }
 async function toggleSupport(fightId, fighterId) {
   const mid = getMemberId();
+  if (!mid) { location.href = "index.html#join"; return; }   // 見るだけの人（締切後）が押したら、名前を決める所へ
   const cur = ALL_SUPPORTS.find(s => s.fight_id === fightId && s.member_id === mid);
   try {
     if (cur && cur.fighter_id === fighterId) await DB.deleteSupport(mid, fightId);
