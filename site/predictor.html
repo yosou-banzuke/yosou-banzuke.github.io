@@ -284,7 +284,7 @@ async function load() {
   const share = `${C.name}の通算予想成績：的中率${pct(hit, n)}%（${n}試合・${evs.length}大会） #予想番付`;
   document.getElementById("acts").innerHTML =
     window.shareButton(share, location.href, "この成績カードをポスト") +
-    ` <a href="ranking.html">ランキングへ</a>`;
+    ` <a href="ranking.html?view=career">ランキングへ</a>`;
   if (id === getMemberId()) groupRanks(id).catch(e => console.warn("[group]", e));
 
   // 明細

@@ -170,12 +170,13 @@ a.lb-name:active { color:var(--gold-hot); }
 <script src="js/glyph_fit.js?v=20261231144142"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
-// 表＝通算／裏＝直近の大会（Gaku確定・2026-12-15「勝敗予想の結果は全て通算にしよう」）。
+// 最初に開くのは直近の大会（Gaku 2026-12-31「直近の試合を前に出して」）。通算はボタンで裏返す・リンクは ?view=career。
+// 旧（12/15〜12/31）：表＝通算／裏＝直近（「勝敗予想の結果は全て通算にしよう」）。
 // 通算＝サイトの全大会＋サイト開設前の予想動画の遡り採点（data/career）＝戦績ページ・Xのランキング画像と同じ数字（app.js loadRetro/retroExtra）。
 // 旧（11/8〜12/14）：表＝直近／裏＝RIZIN.54からの通算（「条件揃えよう」）・遡りは戦績ページだけ。
 // 大会を選ぶチェック欄は廃止（場所を食っていた）。各大会の順位は大会ページにもある
 let RECENT = null;         // 直近の大会＝結果が1つでも入った一番新しい大会（大会中は入力した端から切り替わる）
-let VIEW = qp("view") === "recent" ? "recent" : "career";   // career＝通算（表）／recent＝直近（裏）
+let VIEW = qp("view") === "career" ? "career" : "recent";   // recent＝直近（最初に開く）／career＝通算
 let FLIPPED = false;       // 押した直後だけ札を裏返す動きを付ける
 let MODE = "win";          // win＝勝敗ランキング（本体）／pitari＝ピタリランキング（おまけ）。ピタリは大会ごと（直近）だけ＝通算には無い（12/22 Gaku「ピタリは大会ごとに集計するのみで通算ではいらない」）
 // 誰を並べるか（12/22 Gaku「YouTuberだけの表示と全ユーザーの表示を分けよう。ボタンで」）：all＝全ユーザー／yt＝YouTuber（動画で予想を公開している人）だけ
@@ -234,7 +235,7 @@ function setUrl() {
 function setWho(k) { WHO = k; setUrl(); render(); }
 function sendWho() {
   const W = whoNow(); if (!W) return;
-  sendLink(RankLists.link(W.name, W.ids, VIEW === "recent" ? { view: "recent" } : null), `${W.name}のランキング｜予想番付`);
+  sendLink(RankLists.link(W.name, W.ids, { view: VIEW }), `${W.name}のランキング｜予想番付`);
 }
 function saveShared() {
   if (!SHARED) return;
@@ -368,7 +369,7 @@ function setKind(k) {
 function flipView() {
   VIEW = VIEW === "recent" ? "career" : "recent";
   const u = new URL(location.href);
-  if (VIEW === "recent") u.searchParams.set("view", "recent"); else u.searchParams.delete("view");
+  if (VIEW === "career") u.searchParams.set("view", "career"); else u.searchParams.delete("view");
   history.replaceState(null, "", u);
   FLIPPED = true;
   render();
@@ -448,7 +449,7 @@ function render() {
         (W ? `【${W.name}】` : "") +
         (single ? single.name + "の勝敗予想ランキング" : "通算の勝敗予想ランキング") +
         (rows[0] && rows[0].rate !== null ? `　1位 ${rows[0].member.name}（${rows[0].hits}/${rows[0].decided}的中）` : "") +
-        " #予想番付", W ? RankLists.link(W.name, W.ids, VIEW === "recent" ? { view: "recent" } : null) : location.href, "ランキングをポスト")}</div>`}
+        " #予想番付", W ? RankLists.link(W.name, W.ids, { view: VIEW }) : location.href, "ランキングをポスト")}</div>`}
       <!-- 12/23 見え方の棚卸し：8段落あった説明を要点だけに。細かい決まりは運用哲学のページの「ルール」にある -->
       <p class="rk-note"><b>通算</b>＝このサイトの全大会＋サイト開設前の動画の予想（本人の発言だけ・メンバー限定の動画は含まない）。結果の出た予想が<b>${window.CAREER_MIN}試合</b>からランクイン。<br>
       <b>直近</b>＝その大会だけ。結果の出た<b>本戦の半分以上</b>を予想した人から（前座の予想も的中率には入る）。<br>
