@@ -279,9 +279,8 @@
     catch (e) { window.prompt("このリンクを送ってください", url); }
   };
 
-  // ---------- 順位表（2列×5段の塊・ranking.html と event.html の「この大会の成績」で共用） ----------
-  // Gaku 11/8「1−5、6−10位で上部2列／11−15、16−20位で下部2列」。塊の中は縦に流す（左＝1〜5位・右＝6〜10位）。
-  // 1段1人の表は横が空いて縦に長かった。11/9 大会ページも同じ形に（「ランキングの出し方変わってない」）
+  // ---------- 順位表（ranking.html・event.html の「この大会の成績」・TOPの「いまの番付」で共用） ----------
+  // Gaku 11/8「1−5、6−10位で上部2列／11−15、16−20位で下部2列」＝2列・塊ごとに縦に流す。11/9 大会ページも同じ形に
   // 同じ成績は同じ順位（1,1,3…）
   window.rankOf = function (list, i, same) {
     let j = i;
@@ -309,22 +308,31 @@
     }
     return out;
   };
-  window.rankGrid = function (rows) {
+  // 1/1 Gaku「パーセントの方を目立たせたいし、なんかデザインが微妙」→ OK済みのXの順位画像と同じ並びにした：
+  // 的中率をいちばん大きい斜めの数字に、的中数は小さく。3位までは1段に1人で大きく、4位からは2列（塊は5段ずつ・縦に流す）。
+  // 同じ順位の人を大きい行と小さい行に分けない（3位までが6人以上なら、大きい行は1つ上の順位まで）。
+  // tail＝最後に足す1マス（TOPの「あなた」の席）
+  window.rankGrid = function (rows, tail = "") {
     if (!rows.length) return `<div class="rk-empty">まだ結果の出た予想がありません</div>`;
     const same = (a, b) => a.hits === b.hits && a.decided === b.decided;
     const rl = window.rateLabels(rows);
-    const cell = (r, i) => {
-      const rk = r.rate === null ? "—" : window.rankOf(rows, i, same);
-      return `<div class="rk-cell${rk === 1 ? " top" : ""}">
-            <span class="lb-rank">${rk}</span>${window.avatarHTML(r.member, "lb-ava")}
-            <span class="rk-body"><a class="lb-name" href="predictor.html?id=${esc(r.member.id)}">${esc(r.member.name)}</a>
-              <span class="rk-nums"><span><span class="lb-hit">${r.hits}</span><span class="lb-of">/${r.decided}</span></span><span class="lb-rate${r.decided < window.RATE_MIN ? " thin" : ""}">${rl[i]}</span></span></span>
+    const rk = rows.map((r, i) => r.rate === null ? null : window.rankOf(rows, i, same));
+    let big = 0;
+    for (const k of [1, 2, 3]) { const n = rk.filter(x => x !== null && x <= k).length; if (n <= 5) big = n; }
+    const cell = (r, i) => `<div class="rk-cell${i < big ? " big" : ""}${rk[i] === 1 ? " top" : ""}">
+            <b class="lb-rank">${rk[i] ?? "—"}</b>${window.avatarHTML(r.member, "lb-ava")}
+            <a class="lb-name" href="predictor.html?id=${esc(r.member.id)}">${esc(r.member.name)}</a>
+            <span class="lb-of">${i < big ? `${r.decided}試合中${r.hits}` : `${r.hits}/${r.decided}`}</span>
+            <b class="lb-rate${r.decided < window.RATE_MIN ? " thin" : ""}">${rl[i].replace("%", "<small>%</small>")}</b>
           </div>`;
-    };
+    const all = rows.map(cell), rest = all.slice(big);
+    if (tail) rest.push(tail);
     const blocks = [];
-    for (let i = 0; i < rows.length; i += 10)
-      blocks.push(`<div class="rk-blk">${rows.slice(i, i + 10).map((r, k) => cell(r, i + k)).join("")}</div>`);
-    return `<div class="rk-grid">${blocks.join("")}</div>`;
+    for (let i = 0; i < rest.length; i += 10) {
+      const c = rest.slice(i, i + 10);
+      blocks.push(`<div class="rk-blk" style="grid-template-rows:repeat(${Math.ceil(c.length / 2)},auto)">${c.join("")}</div>`);
+    }
+    return `<div class="rk-grid">${big ? `<div class="rk-bigs">${all.slice(0, big).join("")}</div>` : ""}${blocks.join("")}</div>`;
   };
   // ランク外（規定数に届かない人）も2列に詰める
   window.unrankedGrid = function (rows, min, label) {
@@ -338,15 +346,17 @@
           <span class="rk-un-n">${r.hits}/${r.decided}<b>あと${min - r.base}</b></span></div>`).join("")}</div>
       </div>`;
   };
-  // 長い名前は欄に収まるまで字を小さくする（…で切らない・最小10px）。2列にして名前の幅が約100pxになった
-  window.fitRankNames = function (root) {
-    const run = () => (root || document).querySelectorAll(".rk-cell .lb-name").forEach(a => {
+  // 長い名前は欄に収まるまで字を小さくする（…で切らない・最小10px）。大きい行と小さい行で元の字の大きさが違うので、そこから下げる
+  window.fitText = function (sel, root) {
+    const run = () => (root || document).querySelectorAll(sel).forEach(a => {
       a.style.fontSize = "";
-      for (let px = 12; a.scrollWidth > a.clientWidth && px >= 10; px -= .5) a.style.fontSize = `${px}px`;
+      const base = parseFloat(getComputedStyle(a).fontSize) || 12;
+      for (let px = base - .5; a.scrollWidth > a.clientWidth && px >= 10; px -= .5) a.style.fontSize = `${px}px`;
     });
     run();
     document.fonts.ready.then(run);
   };
+  window.fitRankNames = (root) => window.fitText(".rk-cell .lb-name", root);
 
   // ---------- 共通ヘッダー ----------
   // 右上の自分の名前の札＝自分の色だけを渡す（質感は CSS の .member-chip。字はいつも白・寮の縁は使わない＝11/8 作り直し）

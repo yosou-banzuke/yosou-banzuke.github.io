@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231144142">
+<link rel="stylesheet" href="css/style.css?v=20270101125700">
 <style>
 /* ランキングを1枚のカードにする（2026-10-20）：スクショ単体でXに貼れるよう、
    ブランド・集計対象・サイトURLをカードの中に入れる。名前をタップ→その人の戦績へ。 */
@@ -45,31 +45,31 @@
 /* 11人並んでもスマホ1画面（812px）に収まる行の高さに詰める */
 .rk-card .lb-table td { padding-top:5px !important; padding-bottom:5px !important; }
 .rk-card .lb-table th { padding-top:4px !important; padding-bottom:4px !important; font-size:10px; }
-.rk-card .lb-rank { font-size:18px; width:30px; }
+.rk-card .lb-table .lb-rank { font-size:18px; width:30px; }
 .rk-card .lb-pt { font-size:20px; }
 .rk-card .lb-table .lb-rate { font-size:19px !important; }
 .rk-card .lb-table .lb-rate.thin { font-size:15px !important; }
 .rk-card .lb-sub { font-size:9.5px; line-height:1.3; }
 .rk-card .lb-table .lb-name { font-size:14px !important; line-height:1.3; }
-.rk-card .pit-btn { transform:scale(.85); }
 /* 2026-11-07 勝敗だけのランキングへ：数字は大きく2つ（的中数・的中率）だけ。小さい字を減らす */
 .rk-card .lb-table td { padding-top:9px !important; padding-bottom:9px !important; }
 .rk-card .lb-table th { font-size:11px; }
 tr.top .lb-hit { color:var(--gold-hot); }
 .rk-card .lb-table .lb-rate { font-size:17px !important; color:#c9c9d2; }
 .rk-card .lb-table .lb-rate.thin { color:var(--muted); }
-.rk-mode { display:flex; gap:6px; margin:4px 0 8px; }
-.rk-mode button { flex:1; padding:9px 0; border-radius:8px; border:1px solid #2a2a33; background:#121217;
-  color:#9a9aa2; font-weight:900; font-size:14px; cursor:pointer; }
-.rk-mode.sub { margin-top:0; }
-.rk-mode.sub button { padding:7px 0; font-size:13px; }
-.rk-ttl .rk-kind { margin-left:8px; font:900 11px/1 "Noto Sans JP", sans-serif; letter-spacing:.08em; color:var(--gold-hot); border:1px solid var(--gold); border-radius:4px; padding:3px 6px; vertical-align:middle; }
-.rk-mode button.on { border-color:var(--gold); color:var(--gold-hot); background:#17150d; }
+/* 切り替えは1段にまとめる（1/1 Gaku「デザインが微妙」：2段のボタンと札で表が下に押し出されていた）。
+   選んでいる方は地を明るく・字を白く。金はやめて、画面の色は1位の赤だけにする */
+.rk-modes { display:flex; gap:8px; margin:4px 0 8px; }
+.rk-mode { flex:1.55 1 0; display:flex; gap:2px; padding:3px; border-radius:10px; background:#15151a; }
+.rk-mode + .rk-mode { flex-grow:1; }
+.rk-mode button { flex:1 1 auto; padding:8px 2px; border:none; border-radius:8px; background:none;
+  color:#9a9aa2; font-weight:900; font-size:13px; line-height:1.3; white-space:nowrap; cursor:pointer; }
+.rk-mode button.on { color:#fff; background:#34343f; }
 /* 順位の決まり方は表の後に1行だけ（説明は最後に1行・黄色で面を塗らない） */
 .rk-rule { position:relative; margin:0; padding:10px 14px 8px; font:700 11px/1.5 "Noto Sans JP", sans-serif; letter-spacing:.04em; color:var(--muted); }
 .rk-empty { padding:18px 14px; text-align:center; color:var(--muted); font-size:13px; }
 a.lb-name { display:inline-block; border-bottom:1px dashed rgba(255,255,255,.25); }
-.rk-cell.me { background:rgba(255,255,255,.09); box-shadow:inset 3px 0 0 #fff; }
+.rk-cell.me { background:rgba(255,255,255,.17); box-shadow:inset 3px 0 0 #fff; }
 .rk-card .lb-table .lb-name.long { font-size:12px !important; }
 a.lb-name:active { color:var(--gold-hot); }
 .rk-foot { position:relative; display:flex; justify-content:space-between; align-items:center; padding:10px 14px 12px;
@@ -163,12 +163,12 @@ a.lb-name:active { color:var(--gold-hot); }
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261231144142"></script>
-<script src="js/techniques.js?v=20261231144142"></script>
-<script src="js/demo-data.js?v=20261231144142"></script>
-<script src="js/api.js?v=20261231144142"></script>
-<script src="js/app.js?v=20261231144142"></script>
-<script src="js/glyph_fit.js?v=20261231144142"></script>
+<script src="js/config.js?v=20270101125700"></script>
+<script src="js/techniques.js?v=20270101125700"></script>
+<script src="js/demo-data.js?v=20270101125700"></script>
+<script src="js/api.js?v=20270101125700"></script>
+<script src="js/app.js?v=20270101125700"></script>
+<script src="js/glyph_fit.js?v=20270101125700"></script>
 <script>
 let EVENTS, MEMBERS, ALL_FIGHTS, ALL_PREDS, RETRO = [], FMAP = {};
 // 最初に開くのは直近の大会（Gaku 2026-12-31「直近の試合を前に出して」）。通算はボタンで裏返す・リンクは ?view=career。
@@ -422,22 +422,24 @@ function render() {
         ? `<span class="fl-k">通算ランキングはこちら</span><span class="fl-go">›</span>`
         : `<span class="fl-k">直近の大会はこちら</span><span class="fl-s">${esc(RECENT ? RECENT.name : "")}</span><span class="fl-go">›</span>`}
     </button>
-    <div class="rk-mode">
-      <button class="${KIND === "all" ? "on" : ""}" onclick="setKind('all')">全ユーザー</button>
-      <button class="${KIND === "yt" ? "on" : ""}" onclick="setKind('yt')">YouTuberだけ</button>
+    <div class="rk-modes">
+      <div class="rk-mode">
+        <button class="${KIND === "all" ? "on" : ""}" onclick="setKind('all')">全ユーザー</button>
+        <button class="${KIND === "yt" ? "on" : ""}" onclick="setKind('yt')">YouTuberだけ</button>
+      </div>
+      ${single ? `<div class="rk-mode">
+        <button class="${MODE === "win" ? "on" : ""}" onclick="setMode('win')">勝敗</button>
+        <button class="${MODE === "pitari" ? "on" : ""}" onclick="setMode('pitari')">🎯 ピタリ</button>
+      </div>` : ""}
     </div>
-    ${single ? `<div class="rk-mode sub">
-      <button class="${MODE === "win" ? "on" : ""}" onclick="setMode('win')">勝敗</button>
-      <button class="${MODE === "pitari" ? "on" : ""}" onclick="setMode('pitari')">🎯 ピタリ</button>
-    </div>` : ""}
     ${whoBar(W)}
     ${blank ? `<div class="rk-blank"><b>このグループの予想者が見つかりません</b><p>総合に戻るか、自分で選び直してください。</p><button onclick="setWho('all')">総合に戻る</button></div>` : `
     <div class="rk-card${FLIPPED ? " anim" : ""}">
       <div class="rk-head">
         ${W ? `<div class="rk-who-tag">👥 ${esc(W.name)}<small>${W.ids.length}人</small></div>` : ""}
-        <div class="rk-ttl">${single ? esc(single.name) + (MODE === "pitari" ? " ピタリ" : "") : "通算ランキング"}${KIND === "yt" ? `<small class="rk-kind">YouTuber</small>` : ""}</div>
-        <p class="rk-scope">${single ? `${esc(fmtDate(single.event_date))}・直近の大会の成績`
-          : `${RECENT ? esc(RECENT.name) + "まで・" : ""}サイト開設前の動画の予想も含む`}</p>
+        <div class="rk-ttl"><span>${single ? `${esc(window.evParts(single.name)[0])}<wbr> ${MODE === "pitari" ? "ピタリ" : "予想ランキング"}` : "通算ランキング"}</span></div>
+        <p class="rk-scope">${KIND === "yt" ? "YouTuberだけ・" : ""}${single ? `${esc(fmtDate(single.event_date))}${KIND === "yt" ? "" : "・直近の大会の成績"}`
+          : `${RECENT ? esc(window.evParts(RECENT.name)[0]) + "まで・" : ""}サイト開設前の動画の予想も含む`}</p>
       </div>
       ${MODE === "win"
         ? `${rankGrid(rows)}<p class="rk-rule">勝敗の的中率で順位（同じ率なら当てた数）</p>`
@@ -473,31 +475,15 @@ function pitariTable(allRows) {
                     String(a.member.name).localeCompare(String(b.member.name), "ja"));
   if (!rows.length) return `<div class="rk-empty">この範囲ではまだピタリが出ていません</div>`;
   const same = (a, b) => a.pitari === b.pitari;
-  return `
-      <table class="lb-table">
-        <tr><th></th><th></th><th>ピタリ</th></tr>
-        ${rows.map((r, i) => `
-          <tr class="${rankOf(rows, i, same) === 1 ? "top" : ""}">
-            <td class="lb-rank">${rankOf(rows, i, same)}</td>
-            <td><span class="lb-who">${avatarHTML(r.member, "lb-ava")}<a class="lb-name${String(r.member.name).length >= 9 ? " long" : ""}" href="predictor.html?id=${esc(r.member.id)}">${esc(r.member.name)}</a></span></td>
-            <td><span class="pit-cell" tabindex="0" onclick="this.classList.toggle('open')">
-                  <span class="pit-btn">${r.pitari}</span>
-                  <span class="pit-pop"><b class="pit-head">🎯 ${esc(r.member.name)} のピタリ</b>${(window.PITARI[r.member.id] || []).map(s => `<span class="pit-row">${s}</span>`).join("")}</span>
-                </span></td>
-          </tr>`).join("")}
-      </table>`;
+  // 勝敗の表と同じ板（1/1）。何を当てたかは押さないと見えなかったので、名前の下に最初から書く
+  return `<div class="rk-grid"><div class="rk-bigs">${rows.map((r, i) => `
+      <div class="rk-cell big pit${rankOf(rows, i, same) === 1 ? " top" : ""}">
+        <b class="lb-rank">${rankOf(rows, i, same)}</b>${avatarHTML(r.member, "lb-ava")}
+        <a class="lb-name" href="predictor.html?id=${esc(r.member.id)}">${esc(r.member.name)}</a>
+        <span class="lb-of">${(window.PITARI[r.member.id] || []).map(s => `<i>${s.replace(/^第\d+ ◎ /, "")}</i>`).join("")}</span>
+        <b class="lb-rate">${r.pitari}<small>試合</small></b>
+      </div>`).join("")}</div></div>`;
 }
-
-window.showPitari = function (mid) {
-  const list = (window.PITARI[mid] || []);
-  const m = MEMBERS.find(x => x.id === mid);
-  const el = document.getElementById("pitari-detail");
-  if (!el) return;
-  el.innerHTML = list.length
-    ? `<div class="pit-head">🎯 ${esc(m ? m.name : "")} のピタリ（${list.length}）</div>${list.map(s => `<div class="pit-row">${s}</div>`).join("")}`
-    : "";
-  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-};
 
 load().then(() => watchLiveEvent(null, load));
 </script>

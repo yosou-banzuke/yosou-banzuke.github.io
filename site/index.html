@@ -19,20 +19,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261231144142">
+<link rel="stylesheet" href="css/style.css?v=20270101125700">
 </head>
 <body>
 <div id="app-header"></div>
 <div class="wrap" id="main"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=20261231144142"></script>
-<script src="js/techniques.js?v=20261231144142"></script>
-<script src="js/demo-data.js?v=20261231144142"></script>
-<script src="js/api.js?v=20261231144142"></script>
-<script src="js/app.js?v=20261231144142"></script>
-<script src="js/share_card.js?v=20261231144142"></script>
-<script src="js/glyph_fit.js?v=20261231144142"></script>
+<script src="js/config.js?v=20270101125700"></script>
+<script src="js/techniques.js?v=20270101125700"></script>
+<script src="js/demo-data.js?v=20270101125700"></script>
+<script src="js/api.js?v=20270101125700"></script>
+<script src="js/app.js?v=20270101125700"></script>
+<script src="js/share_card.js?v=20270101125700"></script>
+<script src="js/glyph_fit.js?v=20270101125700"></script>
 <script>
 // Xから来た人に「いま何をやっているか」を最初に見せる。
 // 監査（2026-08-31）で、入口に大会情報がゼロのまま登録を求めていて離脱する形だったため追加。
@@ -49,6 +49,8 @@ async function nextEventTeaser() {
       .sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""))[0] || lastEvent(events);
     if (!up) return "";
     const fin = up.status === "finished";
+    // 次の大会が顔になっても、終わった大会の結果と順位表へ行ける入口を残す（1/1。結果の投稿から来た人の行き先が無くなるため）
+    const last = !fin && lastEvent(events);
     // 選手は名前を出すだけ＝手元の正本（demo-data.js・読み込み済み）で足りる。DBから名鑑を丸ごと取らない（12/9 監査：約56KB）
     const [fights, fighters] = await Promise.all([DB.listFights(up.id), window.DEMO_SEED?.fighters || DB.listFighters()]);
     const live = fights.filter(f => !f.cancelled && !f.event_only).sort((a, b) => b.order_no - a.order_no);
@@ -74,7 +76,8 @@ async function nextEventTeaser() {
         </div>
         ${rest.length ? `<div class="tz-rest">${rest.slice(0, 3).map(f => ban(f, "tz-sub")).join("")}</div>` : ""}
         <div class="tz-foot"><span><b>全${live.length}試合</b>${shut ? `<em>${fin ? "全結果" : began ? "結果を更新中" : "締切済み"}</em>` : days != null && days >= 0 ? `<em>あと${days}日</em>` : ""}</span><i>${shut ? "みんなの予想と結果 →" : "名前を決めて予想 ↓"}</i></div>
-      </a></div>`;
+      </a></div>${last ? `
+      <div class="rs-more tz-more"><a href="event.html?id=${encodeURIComponent(last.id)}">${esc(evParts(last.name)[0])}の結果<i>›</i></a><a href="ranking.html">予想ランキング<i>›</i></a></div>` : ""}`;
   } catch (e) { return ""; }
 }
 
@@ -97,8 +100,8 @@ async function bishokuDevice() {
 }
 
 // 登録欄の「いまの番付」（Gaku 11/10「ランキングの内容スクショにランキングに参加しよう！みたいなキャッチ画像あっていい」
-// 「ジョビンとかストラッサーとかがいる想定だった」）。ランキングの通算と同じ式・同じ見た目（rankGrid）で上位9人を出し、
-// 10番目の席を空けて「あなた」にする。数字は毎回DBから計算する（画像にすると古くなる）。失敗したら札ごと出さない
+// 「ジョビンとかストラッサーとかがいる想定だった」）。ランキングの通算と同じ式・同じ見た目（rankGrid）で上位10人を出し、
+// 最後の席を空けて「あなた」にする（大きい3人＋小さい8マス＝空きが出ない数・1/1）。数字は毎回DBから計算する（画像にすると古くなる）。失敗したら札ごと出さない
 async function joinRankCard() {
   try {
     // 通算＝サイトの全大会＋サイト開設前の予想動画の遡り採点（12/15 Gaku「勝敗予想の結果は全て通算にしよう」・ランキングの通算と同じ）
@@ -112,13 +115,13 @@ async function joinRankCard() {
     await window.AVATARS_READY;
     const pool = members.filter(m => !window.RANK_HIDDEN.includes(m.id));
     const rows = computeLeaderboard(pool, fs, ps, { scope: "career", extra: window.retroExtra(retro, fs, ps) })
-      .filter(r => window.isRanked(r, "career") && r.decided > 0).slice(0, 9);
+      .filter(r => window.isRanked(r, "career") && r.decided > 0).slice(0, 10);
     if (!rows.length) return "";
-    const you = `<div class="rk-cell you"><span class="lb-rank">?</span><span class="lb-ava you-ava">?</span>
-        <span class="rk-body"><span class="you-nm">あなた</span><span class="rk-nums"><span class="lb-hit">—</span></span></span></div>`;
-    const grid = window.rankGrid(rows).replace(/<\/div><\/div>$/, you + "</div></div>");
+    const you = `<div class="rk-cell you"><b class="lb-rank">?</b><span class="lb-ava you-ava">?</span>
+        <span class="lb-name">あなた</span><span class="lb-of"></span><b class="lb-rate">?<small>%</small></b></div>`;
+    const grid = window.rankGrid(rows, you);
     // 12/23 短く：「・サイト開設前のYouTube予想も含む」はランキングのページの見出しと説明に任せる
-    const scope = evs.length ? `通算ランキング（${esc(evs[evs.length - 1].name)}まで）` : "通算ランキング";
+    const scope = evs.length ? `通算ランキング（${esc(evParts(evs[evs.length - 1].name)[0])}まで）` : "通算ランキング";
     return `<div class="jr-card">
         <div class="jr-head"><h3 class="jr-ttl"><span>予想通りに全くいかない。</span><span class="jr-hot">だから面白い。</span></h3><p class="jr-scope">${scope}</p></div>
         ${grid}
@@ -373,26 +376,6 @@ async function renderHome() {
   // 煙はカードの外に出るので、clip-path のあるカードを .ev-unit で包む
   const unit = (ev, html, cls = "") => `<div class="ev-unit s-${evSeries(ev.name)}${cls}">${html}</div>`;
 
-  // 半分サイズの結果ダイジェスト（メイン結果を匂わせて「結果＆ランキングを見る」へ誘導）
-  const compactCard = async (ev) => {
-    const fights = await DB.listFights(ev.id);
-    const done = fights.filter(f => f.winner_id && f.result_method && !f.cancelled)
-      .sort((a, b) => b.order_no - a.order_no);
-    const main = done[0];
-    const mainTxt = main
-      ? `<span class="cm-w">WIN</span>${esc(FMAP[main.winner_id]?.name || "")}　${METHOD_LABEL[main.result_method] || ""}`
-      : "結果発表";
-    return unit(ev, `
-      <a class="event-card compact result" href="event.html?id=${ev.id}">
-        ${ev.poster_url ? `<div class="eposter mini" style="background-image:url('${esc(ev.poster_url)}')"></div>` : ""}
-        <div class="ebody">
-          <div class="ename small">${evNameHTML(ev.name)}<span class="result-flag">結果発表</span></div>
-          <div class="compact-main">${mainTxt}</div>
-          <div class="compact-hook">全結果＆ランキングを見る ›</div>
-        </div>
-      </a>`, " compact");
-  };
-
   // 大会カードの名前の段（Gaku 11/7「ここも手抜き」）：日付・何試合入れたかを文で並べず、数字と形で見せる。
   // 日付＝右端に大きく「11.8」＋小さく年と曜日（ポスターと同じ英字）。受付中のタグは下の残り時間が言うので出さない
   // 大会名は「主題＋副題」に割る（「超RIZIN.6｜師走の尾張名古屋下剋上祭り」「RIZIN LANDMARK 16｜in NAGASAKI」）。
@@ -401,6 +384,47 @@ async function renderHome() {
     const m = String(name).match(/^(.+?)\s+((?:in\s|[^\x00-\x7F]).*)$/);
     const main = m ? m[1] : name, sub = m ? m[2] : "";
     return `<div class="ename${main.length > 12 ? " long" : ""}"><span class="en-m">${evNameHTML(main)}</span>${tag}${sub ? `<small class="en-s">${esc(sub)}</small>` : ""}</div>`;
+  };
+  // 直近の結果（1/1 Gaku「もう少し見せ方ない？多分一列なのが良くないのかも。見にくい」）。横1行をやめて公式のVSバナーを並べる：
+  // メインを大きく、続く4試合を小さく。敗れた側を暗く落とすのは、OK済みの結果画像と同じ見せ方。WIN の札は写真に重ねない（小さい写真では勝った選手の顔が隠れた）。
+  // 横の大きい数字＝勝者を当てた人の割合。大会ページの「ファン予想」と同じ数え方（右の選手は100から引く・美食会も数える）
+  const HOW = { KO: "KO", SUB: "一本", DEC: "判定" };
+  const nm = (id) => FMAP[id]?.name || "";
+  const resultCard = async (ev) => {
+    const done = (await DB.listFights(ev.id)).filter(f => f.result_method && f.image_url && !f.cancelled && !f.event_only)
+      .sort((a, b) => b.order_no - a.order_no).slice(0, 5);
+    const picks = done.length ? await DB.listPredictions({ fightIds: done.map(f => f.id), includeHidden: true }) : [];
+    const href = `event.html?id=${encodeURIComponent(ev.id)}`;
+    const tile = (f, i) => {
+      const w = f.winner_id, left = w === f.fighter1_id, vs = `${nm(f.fighter1_id)} vs ${nm(f.fighter2_id)}`;
+      const ps = picks.filter(p => p.fight_id === f.id);
+      const p1 = ps.length && Math.round(ps.filter(p => p.winner_id === f.fighter1_id).length / ps.length * 100);
+      const how = w ? `${HOW[f.result_method] || ""}${f.result_method !== "DEC" && f.result_round ? ` ${f.result_round}R` : ""}` : METHOD_LABEL[f.result_method];
+      return `<a class="rs-t${i ? "" : " main"}${w ? (left ? " wl" : " wr") : ""}" href="${href}">
+          <span class="rs-p"><img src="${esc(f.image_url)}" alt="${esc(vs)}"></span>
+          <span class="rs-c"><span class="rs-n"><b class="fit1">${esc(w ? nm(w) : vs)}</b><small>${w ? "<i>WIN</i>" : ""}${how}</small></span>
+            ${w && ps.length ? `<span class="rs-k"><small>当てた人</small><b>${left ? p1 : 100 - p1}<i>%</i></b></span>` : ""}</span>
+        </a>`;
+    };
+    return unit(ev, `
+      <div class="event-card rs">
+        <div class="eb-top">${nameBlock(ev.name, "")}${dateBlock(ev.event_date)}</div>
+        <div class="rs-grid">${done.map(tile).join("")}
+          <div class="rs-more"><a href="${href}">全試合の結果<i>›</i></a><a href="ranking.html">予想ランキング<i>›</i></a></div>
+        </div>
+      </div>`);
+  };
+  // 次の次から先の大会（1/1 Gaku「次の大会のカードいくつか出てるから登録して、ポスターがないのなら今出てるカードをサムネにしていい」）。
+  // まだ1〜数試合しか出ていないので、写真・大会名・日付・カードだけの小さい札にする。5試合出たら通常の札（fullCard）に変わる。
+  // 参戦発表だけの大会の一言（teaser）は手元の正本にだけ持つ（DBの列ではない）
+  const soonCard = (ev, fights) => {
+    const fs = fights.filter(f => !f.cancelled).sort((a, b) => b.order_no - a.order_no), m = fs[0];
+    const line = m ? `${esc(nm(m.fighter1_id))} <i>vs</i> ${esc(nm(m.fighter2_id))}${fs.length > 1 ? ` ほか${fs.length - 1}試合` : ""}`
+      : esc((window.DEMO_SEED?.events || []).find(e => e.id === ev.id)?.teaser || "対戦カードはこれから");
+    const body = `${ev.poster_url ? `<span class="up-p"><img src="${esc(ev.poster_url)}" alt=""></span>` : ""}
+        <span class="up-c"><span class="up-n">${nameBlock(ev.name, "")}${dateBlock(ev.event_date)}</span>
+          <span class="up-l">${line}</span>${m && eventPhase(ev) === "open" ? `<span class="tag open">予想受付中</span>` : ""}</span>`;
+    return m ? `<a class="up-t s-${evSeries(ev.name)}" href="event.html?id=${encodeURIComponent(ev.id)}">${body}</a>` : `<div class="up-t s-${evSeries(ev.name)}">${body}</div>`;
   };
   // 通常サイズ（受付中・COMING SOON・過去）
   const fullCard = async (ev) => {
@@ -416,6 +440,9 @@ async function renderHome() {
           </div>
         </div>`, " soon");
     }
+    // 縦長のポスターがまだ無い大会は、メインのVSバナーを顔にして、ほかの出ているカードを下に並べる（1/1）
+    const bans = fights.filter(f => f.image_url && !f.cancelled).sort((a, b) => b.order_no - a.order_no);
+    const rest = bans.some(f => f.image_url === ev.poster_url) ? bans.filter(f => f.image_url !== ev.poster_url).slice(0, 6) : [];
     const phase = eventPhase(ev), openBook = isOpenBook(ev);
     const tag = openBook ? `<span class="tag open">予想受付中・締切なし</span>` : `<span class="tag ${phase}">${phase === "locked" && fights.some(f => f.winner_id && f.result_method) ? "試合中・結果を更新中" : PHASE_LABEL[phase]}</span>`;
     // 残り時間は文言を置かず、枠いっぱいの数字だけで見せる（Gaku 11/7「予想締切まで」「大会まで」は長い・数字で伝わる）。
@@ -425,6 +452,7 @@ async function renderHome() {
     return unit(ev, `
       <a class="event-card" href="event.html?id=${ev.id}">
         ${ev.poster_url ? `<div class="eposter" style="background-image:url('${esc(ev.poster_url)}')"><img src="${esc(ev.poster_url)}" alt=""></div>` : ""}
+        ${rest.length ? `<div class="ev-bans">${rest.map(f => `<img src="${esc(f.image_url)}" alt="${esc(`${nm(f.fighter1_id)} vs ${nm(f.fighter2_id)}`)}" loading="lazy">`).join("")}</div>` : ""}
         <div class="ebody">
           <div class="eb-top">
             ${nameBlock(ev.name, phase === "open" && !openBook ? "" : tag)}
@@ -436,20 +464,24 @@ async function renderHome() {
       </a>`);
   };
 
-  const recentHtml = (await Promise.all(recentFinished.map(compactCard))).join("");
-  const liveCards = await Promise.all(live.map(fullCard));
+  const recentHtml = (await Promise.all(recentFinished.map(resultCard))).join("");
   // 先頭の未来大会＝次大会。札は「NEXT EVENT」（Gaku 11/8「NEXT EVENT で」）。
-  const liveHtml = liveCards.map((html, i) =>
-    i === 0 ? `<div class="next-flag"><i></i>NEXT EVENT</div>${html}` : html).join("");
+  // その先は、5試合以上出ていれば同じ大きさの札、まだ少なければ「今後の大会」に小さく並べる（1/1）
+  const liveFights = await Promise.all(live.map(e => DB.listFights(e.id)));
+  const big = live.filter((e, i) => i === 0 || liveFights[i].length >= 5), soon = live.filter(e => !big.includes(e));
+  const liveHtml = (await Promise.all(big.map(fullCard))).map((html, i) =>
+    i === 0 ? `<div class="next-flag"><i></i>NEXT EVENT</div>${html}` : html).join("")
+    + (soon.length ? `<div class="section-label">今後の大会</div><div class="up-grid">${soon.map(e => soonCard(e, liveFights[live.indexOf(e)])).join("")}</div>` : "");
   const pastHtml = (await Promise.all(pastFinished.map(fullCard))).join("");
 
   // 頭の「大会 / EVENTS」の見出しは外した（Gaku 11/8「上部の大会－EVENT取りだな」）＝ヘッダーのロゴの真下から次の大会の札で始める
   document.getElementById("main").innerHTML = `
-    ${recentHtml ? `<div class="section-label">直近の結果</div>${recentHtml}` : ""}
+    ${recentHtml ? `<div class="next-flag"><i></i>RESULTS</div>${recentHtml}` : ""}
     ${liveHtml}
     ${pastHtml ? `<div class="section-label">これまでの大会</div>${pastHtml}` : ""}
     ${PH_LINK}`;
   document.querySelectorAll(".cd-big").forEach(el => bigCountdown(el, () => location.reload()));
+  fitText(".fit1");
 }
 
 // 日・時間・分・秒を枠いっぱいの数字で。1日を切ったら日の欄が消えて残りの数字が大きくなり、1時間を切ったら赤くなる
