@@ -351,9 +351,10 @@ img { max-width: 100%; display: block; }
 .up-l i { font-style: normal; color: var(--muted); font-size: .85em; }
 @media (max-width: 639px) {
   .up-t { flex-direction: row; border-top: none; border-left: 3px solid var(--bar); }
-  .up-p { flex: none; width: 128px; }
-  .up-p img { height: 100%; aspect-ratio: auto; min-height: 84px; }
-  .up-c { justify-content: center; gap: 6px; min-width: 0; }
+  .up-p { flex: none; align-self: center; width: 138px; margin: 7px 0 7px 7px; }   /* 公式の写真は左右を切らない（選手名が欠ける） */
+  .up-p img { border-radius: 3px; }
+  .up-c { justify-content: center; gap: 6px; min-width: 0; padding: 8px 10px; }
+  .up-n .ename.long { font-size: 14px; }
 }
 
 /* 次大会の匂わせラベル。絵文字で飾らない（Gaku 11/7「スマホの文字で打った感がダメ」）＝英字の組みと斜めの3本線だけ */
