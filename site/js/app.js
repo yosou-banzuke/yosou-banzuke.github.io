@@ -347,12 +347,23 @@
       </div>`;
   };
   // 長い名前は欄に収まるまで字を小さくする（…で切らない・最小10px）。大きい行と小さい行で元の字の大きさが違うので、そこから下げる
+  // 幅は小数まで測る（scrollWidth は整数に丸まるので、1px未満のはみ出しを見落として「…」で切れた・1/1）
   window.fitText = function (sel, root) {
-    const run = () => (root || document).querySelectorAll(sel).forEach(a => {
-      a.style.fontSize = "";
-      const base = parseFloat(getComputedStyle(a).fontSize) || 12;
-      for (let px = base - .5; a.scrollWidth > a.clientWidth && px >= 10; px -= .5) a.style.fontSize = `${px}px`;
-    });
+    const w = a => a.getBoundingClientRect().width;
+    const run = () => {
+      const els = [...(root || document).querySelectorAll(sel)];
+      els.forEach(a => { a.style.fontSize = ""; });
+      const one = els.filter(a => getComputedStyle(a).whiteSpace === "nowrap");
+      const room = one.map(w);
+      one.forEach(a => { a.style.width = "max-content"; });
+      const need = one.map(w);
+      one.forEach((a, i) => {
+        a.style.width = "";
+        if (!room[i] || need[i] <= room[i]) return;
+        const px = Math.floor(parseFloat(getComputedStyle(a).fontSize) * (room[i] - .5) / need[i] * 2) / 2;
+        a.style.fontSize = `${Math.max(10, px)}px`;
+      });
+    };
     run();
     document.fonts.ready.then(run);
   };
